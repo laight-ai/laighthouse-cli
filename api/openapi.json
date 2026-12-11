@@ -9,6 +9,217 @@
         "title": "ActingTier",
         "type": "string"
       },
+      "AdControlError": {
+        "properties": {
+          "conn_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conn Id"
+          },
+          "media": {
+            "enum": [
+              "meta_ads",
+              "google_ads"
+            ],
+            "title": "Media",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media",
+          "message"
+        ],
+        "title": "AdControlError",
+        "type": "object"
+      },
+      "AdControlObject": {
+        "properties": {
+          "account_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Name"
+          },
+          "adset_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adset Name"
+          },
+          "campaign_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campaign Name"
+          },
+          "can_toggle": {
+            "title": "Can Toggle",
+            "type": "boolean"
+          },
+          "clicks": {
+            "title": "Clicks",
+            "type": "integer"
+          },
+          "conn_id": {
+            "title": "Conn Id",
+            "type": "integer"
+          },
+          "conversions": {
+            "title": "Conversions",
+            "type": "number"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "effective_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Status"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "impressions": {
+            "title": "Impressions",
+            "type": "integer"
+          },
+          "level": {
+            "enum": [
+              "campaign",
+              "adset",
+              "ad"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "media": {
+            "enum": [
+              "meta_ads",
+              "google_ads"
+            ],
+            "title": "Media",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reach": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reach"
+          },
+          "spend": {
+            "title": "Spend",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media",
+          "conn_id",
+          "id",
+          "level",
+          "name",
+          "status",
+          "can_toggle",
+          "impressions",
+          "clicks",
+          "spend",
+          "conversions"
+        ],
+        "title": "AdControlObject",
+        "type": "object"
+      },
+      "AdControlObjectsResponse": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/AdControlError"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdControlObject"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "truncated",
+          "errors"
+        ],
+        "title": "AdControlObjectsResponse",
+        "type": "object"
+      },
       "ApprovalFilingInput": {
         "additionalProperties": false,
         "properties": {
@@ -379,14 +590,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -399,8 +609,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -412,12 +622,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "type": "string"
             },
@@ -521,55 +732,33 @@
       },
       "CollectionAlert": {
         "properties": {
-          "connection_id": {
-            "title": "Connection Id",
-            "type": "integer"
+          "dates": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Dates",
+            "type": "array"
           },
-          "last_data_date": {
+          "logo_url": {
             "anyOf": [
               {
-                "format": "date",
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Last Data Date"
+            "title": "Logo Url"
           },
           "media": {
             "title": "Media",
             "type": "string"
           },
-          "since": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Since"
-          },
-          "threshold_days": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Threshold Days"
-          },
           "type": {
             "enum": [
-              "credentials_rejected",
-              "collection_failed",
-              "upload_overdue",
-              "collection_delayed"
+              "data_missing",
+              "data_error"
             ],
             "title": "Type",
             "type": "string"
@@ -578,7 +767,7 @@
         "required": [
           "type",
           "media",
-          "connection_id"
+          "dates"
         ],
         "title": "CollectionAlert",
         "type": "object"
@@ -653,6 +842,17 @@
             },
             "title": "Days",
             "type": "array"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
           },
           "media": {
             "title": "Media",
@@ -1246,6 +1446,35 @@
         "title": "ExtendedBindingsOutput",
         "type": "object"
       },
+      "Feature": {
+        "enum": [
+          "report_enabled",
+          "dashboard_enabled",
+          "live_dashboard_enabled",
+          "creative_draft_enabled",
+          "ad_library_enabled",
+          "banner_resizing_enabled",
+          "ready_made_creative_enabled",
+          "brainstorming_creative_enabled",
+          "creative_mypage_enabled",
+          "ai_presentation_enabled",
+          "monthly_mediamix_enabled",
+          "raw_data_enabled",
+          "media_integration_enabled",
+          "mcp_service_enabled",
+          "promotion_calendar_enabled",
+          "data_upload_enabled",
+          "collection_status_enabled",
+          "target_setting_enabled",
+          "ad_analysis_enabled",
+          "taxonomy_enabled",
+          "messenger_alert_enabled",
+          "ad_control_enabled",
+          "dv360_connector_enabled"
+        ],
+        "title": "Feature",
+        "type": "string"
+      },
       "FeatureDisabledErrorResponse": {
         "properties": {
           "detail": {
@@ -1323,28 +1552,7 @@
           },
           "enabled_features": {
             "items": {
-              "enum": [
-                "report_enabled",
-                "dashboard_enabled",
-                "live_dashboard_enabled",
-                "creative_draft_enabled",
-                "ad_library_enabled",
-                "banner_resizing_enabled",
-                "ready_made_creative_enabled",
-                "brainstorming_creative_enabled",
-                "creative_mypage_enabled",
-                "ai_presentation_enabled",
-                "monthly_mediamix_enabled",
-                "raw_data_enabled",
-                "media_integration_enabled",
-                "mcp_service_enabled",
-                "promotion_calendar_enabled",
-                "data_upload_enabled",
-                "collection_status_enabled",
-                "budget_setting_enabled",
-                "youtube_connector_enabled"
-              ],
-              "type": "string"
+              "$ref": "#/components/schemas/Feature"
             },
             "title": "Enabled Features",
             "type": "array"
@@ -1684,14 +1892,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -1704,8 +1911,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -1717,12 +1924,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "type": "string"
             },
@@ -1750,6 +1958,22 @@
           "permission_keys"
         ],
         "title": "HeldScopeOutput",
+        "type": "object"
+      },
+      "HistoryImportSourcesResponse": {
+        "properties": {
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sources"
+        ],
+        "title": "HistoryImportSourcesResponse",
         "type": "object"
       },
       "InviteAcceptanceStatus": {
@@ -2060,28 +2284,7 @@
           },
           "enabled_features": {
             "items": {
-              "enum": [
-                "report_enabled",
-                "dashboard_enabled",
-                "live_dashboard_enabled",
-                "creative_draft_enabled",
-                "ad_library_enabled",
-                "banner_resizing_enabled",
-                "ready_made_creative_enabled",
-                "brainstorming_creative_enabled",
-                "creative_mypage_enabled",
-                "ai_presentation_enabled",
-                "monthly_mediamix_enabled",
-                "raw_data_enabled",
-                "media_integration_enabled",
-                "mcp_service_enabled",
-                "promotion_calendar_enabled",
-                "data_upload_enabled",
-                "collection_status_enabled",
-                "budget_setting_enabled",
-                "youtube_connector_enabled"
-              ],
-              "type": "string"
+              "$ref": "#/components/schemas/Feature"
             },
             "title": "Enabled Features",
             "type": "array"
@@ -2478,6 +2681,11 @@
             ],
             "title": "Calendar Timezone"
           },
+          "collect_schedule": {
+            "default": true,
+            "title": "Collect Schedule",
+            "type": "boolean"
+          },
           "display_name": {
             "anyOf": [
               {
@@ -2488,6 +2696,11 @@
               }
             ],
             "title": "Display Name"
+          },
+          "import_history": {
+            "default": true,
+            "title": "Import History",
+            "type": "boolean"
           },
           "source": {
             "title": "Source",
@@ -2536,6 +2749,7 @@
           "code": {
             "enum": [
               "media_connection_unavailable",
+              "media_connection_busy",
               "media_credentials_rejected",
               "media_connection_not_found",
               "custom_source_deletion_disabled",
@@ -2543,13 +2757,34 @@
               "unsupported_excel_media",
               "excel_blocked_by_api",
               "api_blocked_by_excel",
-              "excel_connection_inactive",
               "media_operator_connection_required",
-              "instagram_not_connected",
-              "media_insights_not_offered"
+              "ad_control_rate_limited",
+              "ad_control_refused"
             ],
             "title": "Code",
             "type": "string"
+          },
+          "error_user_msg": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error User Msg"
+          },
+          "error_user_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error User Title"
           },
           "message": {
             "anyOf": [
@@ -2624,6 +2859,21 @@
         "title": "MediaConnectionLastCollection",
         "type": "object"
       },
+      "MediaConnectionManualTargetInput": {
+        "properties": {
+          "target_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_id"
+        ],
+        "title": "MediaConnectionManualTargetInput",
+        "type": "object"
+      },
       "MediaConnectionResponse": {
         "properties": {
           "account_ref": {
@@ -2663,6 +2913,11 @@
               }
             ],
             "title": "Display Name"
+          },
+          "history_import_running": {
+            "default": false,
+            "title": "History Import Running",
+            "type": "boolean"
           },
           "id": {
             "title": "Id",
@@ -2762,6 +3017,16 @@
       },
       "MediaConnectionSessionCompleteInput": {
         "properties": {
+          "collect_schedule": {
+            "default": true,
+            "title": "Collect Schedule",
+            "type": "boolean"
+          },
+          "import_history": {
+            "default": true,
+            "title": "Import History",
+            "type": "boolean"
+          },
           "target_ids": {
             "items": {
               "type": "string"
@@ -3042,75 +3307,6 @@
         "title": "MetaAdAction",
         "type": "object"
       },
-      "MetaAdDailyResponse": {
-        "properties": {
-          "filtered_by_source": {
-            "title": "Filtered By Source",
-            "type": "boolean"
-          },
-          "metric_roles": {
-            "additionalProperties": {
-              "enum": [
-                "cost",
-                "impressions",
-                "clicks"
-              ],
-              "type": "string"
-            },
-            "title": "Metric Roles",
-            "type": "object"
-          },
-          "metric_units": {
-            "additionalProperties": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": "Metric Units",
-            "type": "object"
-          },
-          "period": {
-            "enum": [
-              "7d",
-              "28d",
-              "90d"
-            ],
-            "title": "Period",
-            "type": "string"
-          },
-          "series": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInsightSeries"
-            },
-            "title": "Series",
-            "type": "array"
-          },
-          "since": {
-            "title": "Since",
-            "type": "string"
-          },
-          "until": {
-            "title": "Until",
-            "type": "string"
-          }
-        },
-        "required": [
-          "period",
-          "since",
-          "until",
-          "series",
-          "metric_units",
-          "metric_roles",
-          "filtered_by_source"
-        ],
-        "title": "MetaAdDailyResponse",
-        "type": "object"
-      },
       "MetaAdInsights": {
         "properties": {
           "account_currency": {
@@ -3178,6 +3374,95 @@
           }
         },
         "title": "MetaAdInsights",
+        "type": "object"
+      },
+      "MetaAdObjectSnapshot": {
+        "properties": {
+          "effective_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Status"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "MetaAdObjectSnapshot",
+        "type": "object"
+      },
+      "MetaAdObjectStatusRequest": {
+        "properties": {
+          "level": {
+            "enum": [
+              "campaign",
+              "adset",
+              "ad"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "PAUSED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "level"
+        ],
+        "title": "MetaAdObjectStatusRequest",
+        "type": "object"
+      },
+      "MetaAdObjectStatusResponse": {
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/MetaAdObjectSnapshot"
+          },
+          "before": {
+            "$ref": "#/components/schemas/MetaAdObjectSnapshot"
+          }
+        },
+        "required": [
+          "before",
+          "after"
+        ],
+        "title": "MetaAdObjectStatusResponse",
         "type": "object"
       },
       "MetaAdResponse": {
@@ -3354,427 +3639,6 @@
           "name"
         ],
         "title": "MetaAvailablePageResponse",
-        "type": "object"
-      },
-      "MetaInsightSeries": {
-        "properties": {
-          "metric": {
-            "title": "Metric",
-            "type": "string"
-          },
-          "values": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInsightValue"
-            },
-            "title": "Values",
-            "type": "array"
-          }
-        },
-        "required": [
-          "metric",
-          "values"
-        ],
-        "title": "MetaInsightSeries",
-        "type": "object"
-      },
-      "MetaInsightTotal": {
-        "properties": {
-          "metric": {
-            "title": "Metric",
-            "type": "string"
-          },
-          "value": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Value"
-          }
-        },
-        "required": [
-          "metric"
-        ],
-        "title": "MetaInsightTotal",
-        "type": "object"
-      },
-      "MetaInsightValue": {
-        "properties": {
-          "date": {
-            "title": "Date",
-            "type": "string"
-          },
-          "value": {
-            "title": "Value",
-            "type": "number"
-          }
-        },
-        "required": [
-          "date",
-          "value"
-        ],
-        "title": "MetaInsightValue",
-        "type": "object"
-      },
-      "MetaInsightsResponse": {
-        "properties": {
-          "fetched_at": {
-            "title": "Fetched At",
-            "type": "string"
-          },
-          "period": {
-            "enum": [
-              "7d",
-              "28d",
-              "90d"
-            ],
-            "title": "Period",
-            "type": "string"
-          },
-          "series": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInsightSeries"
-            },
-            "title": "Series",
-            "type": "array"
-          },
-          "since": {
-            "title": "Since",
-            "type": "string"
-          },
-          "totals": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInsightTotal"
-            },
-            "title": "Totals",
-            "type": "array"
-          },
-          "until": {
-            "title": "Until",
-            "type": "string"
-          }
-        },
-        "required": [
-          "period",
-          "since",
-          "until",
-          "series",
-          "totals",
-          "fetched_at"
-        ],
-        "title": "MetaInsightsResponse",
-        "type": "object"
-      },
-      "MetaInstagramAccountResponse": {
-        "properties": {
-          "connected_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Connected At"
-          },
-          "followers_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Followers Count"
-          },
-          "ig_user_id": {
-            "title": "Ig User Id",
-            "type": "string"
-          },
-          "media_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Media Count"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Name"
-          },
-          "page_id": {
-            "title": "Page Id",
-            "type": "string"
-          },
-          "page_name": {
-            "title": "Page Name",
-            "type": "string"
-          },
-          "profile_picture_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Profile Picture Url"
-          },
-          "username": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Username"
-          }
-        },
-        "required": [
-          "page_id",
-          "page_name",
-          "ig_user_id"
-        ],
-        "title": "MetaInstagramAccountResponse",
-        "type": "object"
-      },
-      "MetaInstagramAccountSummary": {
-        "properties": {
-          "connected_at": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Connected At"
-          },
-          "ig_user_id": {
-            "title": "Ig User Id",
-            "type": "string"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Name"
-          },
-          "page_id": {
-            "title": "Page Id",
-            "type": "string"
-          },
-          "page_name": {
-            "title": "Page Name",
-            "type": "string"
-          },
-          "profile_picture_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Profile Picture Url"
-          },
-          "username": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Username"
-          }
-        },
-        "required": [
-          "page_id",
-          "page_name",
-          "ig_user_id"
-        ],
-        "title": "MetaInstagramAccountSummary",
-        "type": "object"
-      },
-      "MetaInstagramMedia": {
-        "properties": {
-          "caption": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Caption"
-          },
-          "comments_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Comments Count"
-          },
-          "like_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Like Count"
-          },
-          "media_id": {
-            "title": "Media Id",
-            "type": "string"
-          },
-          "media_product_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Media Product Type"
-          },
-          "media_type": {
-            "title": "Media Type",
-            "type": "string"
-          },
-          "media_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Media Url"
-          },
-          "permalink": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Permalink"
-          },
-          "thumbnail_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Thumbnail Url"
-          },
-          "timestamp": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Timestamp"
-          }
-        },
-        "required": [
-          "media_id",
-          "media_type"
-        ],
-        "title": "MetaInstagramMedia",
-        "type": "object"
-      },
-      "MetaInstagramMediaInsightsResponse": {
-        "properties": {
-          "media_id": {
-            "title": "Media Id",
-            "type": "string"
-          },
-          "media_product_type": {
-            "title": "Media Product Type",
-            "type": "string"
-          },
-          "totals": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInsightTotal"
-            },
-            "title": "Totals",
-            "type": "array"
-          }
-        },
-        "required": [
-          "media_id",
-          "media_product_type",
-          "totals"
-        ],
-        "title": "MetaInstagramMediaInsightsResponse",
-        "type": "object"
-      },
-      "MetaInstagramMediaResponse": {
-        "properties": {
-          "ig_user_id": {
-            "title": "Ig User Id",
-            "type": "string"
-          },
-          "media": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInstagramMedia"
-            },
-            "title": "Media",
-            "type": "array"
-          }
-        },
-        "required": [
-          "ig_user_id",
-          "media"
-        ],
-        "title": "MetaInstagramMediaResponse",
         "type": "object"
       },
       "MetaPageDetail": {
@@ -3975,27 +3839,6 @@
           "page_ids"
         ],
         "title": "MetaPagesConnectRequest",
-        "type": "object"
-      },
-      "MetaPostInsightsResponse": {
-        "properties": {
-          "post_id": {
-            "title": "Post Id",
-            "type": "string"
-          },
-          "totals": {
-            "items": {
-              "$ref": "#/components/schemas/MetaInsightTotal"
-            },
-            "title": "Totals",
-            "type": "array"
-          }
-        },
-        "required": [
-          "post_id",
-          "totals"
-        ],
-        "title": "MetaPostInsightsResponse",
         "type": "object"
       },
       "MyTeamOutput": {
@@ -4262,14 +4105,13 @@
                     "level3.archive",
                     "report.read",
                     "report.export",
-                    "dashboard.manage",
+                    "ad_asset.manage",
                     "share_link.create",
                     "share_link.revoke",
                     "share_link.read_log",
                     "member.read",
                     "member.invite",
                     "member.remove",
-                    "member.change_team",
                     "member.assign_role",
                     "team.create",
                     "team.update",
@@ -4282,8 +4124,8 @@
                     "audit.read",
                     "permission.inspect",
                     "datasource.read",
-                    "datasource.connect",
-                    "datasource.map",
+                    "datasource.manage",
+                    "storage.manage",
                     "tenant.settings_manage",
                     "tenant.ownership_transfer",
                     "report.generate",
@@ -4295,12 +4137,13 @@
                     "alert.manage",
                     "raw_data.export",
                     "raw_data.manage",
-                    "abtest.read",
-                    "abtest.manage",
                     "workflow.read",
-                    "workflow.manage",
                     "media_mix.read",
-                    "media_mix.manage"
+                    "media_mix.manage",
+                    "fee.read",
+                    "fee.manage",
+                    "ad_control.manage",
+                    "creative.use"
                   ],
                   "type": "string"
                 },
@@ -4493,14 +4336,13 @@
               "level3.archive",
               "report.read",
               "report.export",
-              "dashboard.manage",
+              "ad_asset.manage",
               "share_link.create",
               "share_link.revoke",
               "share_link.read_log",
               "member.read",
               "member.invite",
               "member.remove",
-              "member.change_team",
               "member.assign_role",
               "team.create",
               "team.update",
@@ -4513,8 +4355,8 @@
               "audit.read",
               "permission.inspect",
               "datasource.read",
-              "datasource.connect",
-              "datasource.map",
+              "datasource.manage",
+              "storage.manage",
               "tenant.settings_manage",
               "tenant.ownership_transfer",
               "report.generate",
@@ -4526,12 +4368,13 @@
               "alert.manage",
               "raw_data.export",
               "raw_data.manage",
-              "abtest.read",
-              "abtest.manage",
               "workflow.read",
-              "workflow.manage",
               "media_mix.read",
-              "media_mix.manage"
+              "media_mix.manage",
+              "fee.read",
+              "fee.manage",
+              "ad_control.manage",
+              "creative.use"
             ],
             "title": "Key",
             "type": "string"
@@ -5014,14 +4857,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -5034,8 +4876,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -5047,12 +4889,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "type": "string"
             },
@@ -5191,14 +5034,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -5211,8 +5053,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -5224,12 +5066,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "type": "string"
             },
@@ -5610,14 +5453,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -5630,8 +5472,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -5643,12 +5485,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "type": "string"
             },
@@ -5700,14 +5543,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -5720,8 +5562,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -5733,12 +5575,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "type": "string"
             },
@@ -7257,14 +7100,13 @@
                 "level3.archive",
                 "report.read",
                 "report.export",
-                "dashboard.manage",
+                "ad_asset.manage",
                 "share_link.create",
                 "share_link.revoke",
                 "share_link.read_log",
                 "member.read",
                 "member.invite",
                 "member.remove",
-                "member.change_team",
                 "member.assign_role",
                 "team.create",
                 "team.update",
@@ -7277,8 +7119,8 @@
                 "audit.read",
                 "permission.inspect",
                 "datasource.read",
-                "datasource.connect",
-                "datasource.map",
+                "datasource.manage",
+                "storage.manage",
                 "tenant.settings_manage",
                 "tenant.ownership_transfer",
                 "report.generate",
@@ -7290,12 +7132,13 @@
                 "alert.manage",
                 "raw_data.export",
                 "raw_data.manage",
-                "abtest.read",
-                "abtest.manage",
                 "workflow.read",
-                "workflow.manage",
                 "media_mix.read",
-                "media_mix.manage"
+                "media_mix.manage",
+                "fee.read",
+                "fee.manage",
+                "ad_control.manage",
+                "creative.use"
               ],
               "title": "Permission",
               "type": "string"
@@ -16261,6 +16104,121 @@
         ]
       }
     },
+    "/api/media-connections/history-import/sources": {
+      "get": {
+        "operationId": "list_history_import_sources",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryImportSourcesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 401 List History Import Sources"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 List History Import Sources"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 List History Import Sources"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 4Xx List History Import Sources"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 5Xx List History Import Sources"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "media-connections"
+        ]
+      }
+    },
     "/api/report/daily/{report_id}/status": {
       "get": {
         "operationId": "get_daily_report_status",
@@ -17256,6 +17214,149 @@
         ],
         "tags": [
           "brands"
+        ]
+      }
+    },
+    "/api/resources/{resource_id}/ad-control/objects": {
+      "get": {
+        "operationId": "list_ad_control_objects_route",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "level",
+            "required": true,
+            "schema": {
+              "enum": [
+                "campaign",
+                "adset",
+                "ad"
+              ],
+              "title": "Level",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdControlObjectsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 401 List Ad Control Objects Route"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 List Ad Control Objects Route"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 List Ad Control Objects Route"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 4Xx List Ad Control Objects Route"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 5Xx List Ad Control Objects Route"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "media-connections"
         ]
       }
     },
@@ -18543,9 +18644,6 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
                     {
@@ -18681,9 +18779,6 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
                     {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
@@ -19373,6 +19468,151 @@
         ]
       }
     },
+    "/api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual": {
+      "post": {
+        "operationId": "add_media_connection_manual_target",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaConnectionManualTargetInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaConnectionTarget"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 401 Add Media Connection Manual Target"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 Add Media Connection Manual Target"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 Add Media Connection Manual Target"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 4Xx Add Media Connection Manual Target"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 5Xx Add Media Connection Manual Target"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "media-connections"
+        ]
+      }
+    },
     "/api/resources/{resource_id}/media-connections/{conn_id}": {
       "delete": {
         "operationId": "delete_media_connection",
@@ -19409,6 +19649,16 @@
                 }
               ],
               "title": "Confirm Display Name"
+            }
+          },
+          {
+            "in": "query",
+            "name": "delete_data",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Delete Data",
+              "type": "boolean"
             }
           }
         ],
@@ -19659,9 +19909,9 @@
         ]
       }
     },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-performance/daily": {
-      "get": {
-        "operationId": "get_meta_ad_daily_route",
+    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status": {
+      "post": {
+        "operationId": "update_meta_ad_object_status_route",
         "parameters": [
           {
             "in": "path",
@@ -19674,35 +19924,40 @@
           },
           {
             "in": "path",
+            "name": "object_id",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d+$",
+              "title": "Object Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
             "name": "resource_id",
             "required": true,
             "schema": {
               "title": "Resource Id",
               "type": "string"
             }
-          },
-          {
-            "in": "query",
-            "name": "period",
-            "required": false,
-            "schema": {
-              "default": "28d",
-              "enum": [
-                "7d",
-                "28d",
-                "90d"
-              ],
-              "title": "Period",
-              "type": "string"
-            }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetaAdObjectStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MetaAdDailyResponse"
+                  "$ref": "#/components/schemas/MetaAdObjectStatusResponse"
                 }
               }
             }
@@ -19722,7 +19977,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 401 Get Meta Ad Daily Route"
+                  "title": "Response 401 Update Meta Ad Object Status Route"
                 }
               }
             }
@@ -19742,7 +19997,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 404 Get Meta Ad Daily Route"
+                  "title": "Response 404 Update Meta Ad Object Status Route"
                 }
               }
             }
@@ -19759,7 +20014,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 422 Get Meta Ad Daily Route"
+                  "title": "Response 422 Update Meta Ad Object Status Route"
                 }
               }
             }
@@ -19776,7 +20031,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 4Xx Get Meta Ad Daily Route"
+                  "title": "Response 4Xx Update Meta Ad Object Status Route"
                 }
               }
             }
@@ -19793,7 +20048,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 5Xx Get Meta Ad Daily Route"
+                  "title": "Response 5Xx Update Meta Ad Object Status Route"
                 }
               }
             }
@@ -20100,148 +20355,6 @@
                     }
                   ],
                   "title": "Response 5Xx Update Meta Ad Status Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/instagram-accounts": {
-      "get": {
-        "operationId": "list_meta_instagram_accounts_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MetaInstagramAccountSummary"
-                  },
-                  "title": "Response List Meta Instagram Accounts Route",
-                  "type": "array"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 List Meta Instagram Accounts Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 List Meta Instagram Accounts Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 List Meta Instagram Accounts Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx List Meta Instagram Accounts Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx List Meta Instagram Accounts Route"
                 }
               }
             }
@@ -20834,1082 +20947,6 @@
         ]
       }
     },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/insights": {
-      "get": {
-        "operationId": "get_meta_page_insights_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "period",
-            "required": false,
-            "schema": {
-              "default": "28d",
-              "enum": [
-                "7d",
-                "28d",
-                "90d"
-              ],
-              "title": "Period",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaInsightsResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Get Meta Page Insights Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Get Meta Page Insights Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Get Meta Page Insights Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Get Meta Page Insights Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Get Meta Page Insights Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram": {
-      "delete": {
-        "operationId": "disconnect_meta_instagram_account_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Disconnect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Disconnect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Disconnect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Disconnect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Disconnect Meta Instagram Account Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      },
-      "get": {
-        "operationId": "get_meta_instagram_account_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaInstagramAccountResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Get Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Get Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Get Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Get Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Get Meta Instagram Account Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      },
-      "post": {
-        "operationId": "connect_meta_instagram_account_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaInstagramAccountResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Connect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Connect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Connect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Connect Meta Instagram Account Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Connect Meta Instagram Account Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/insights": {
-      "get": {
-        "operationId": "get_meta_instagram_insights_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "period",
-            "required": false,
-            "schema": {
-              "default": "28d",
-              "enum": [
-                "7d",
-                "28d",
-                "90d"
-              ],
-              "title": "Period",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaInsightsResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Get Meta Instagram Insights Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Get Meta Instagram Insights Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Get Meta Instagram Insights Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Get Meta Instagram Insights Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Get Meta Instagram Insights Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media": {
-      "get": {
-        "operationId": "list_meta_instagram_media_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 25,
-              "maximum": 50,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaInstagramMediaResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 List Meta Instagram Media Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 List Meta Instagram Media Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 List Meta Instagram Media Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx List Meta Instagram Media Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx List Meta Instagram Media Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media/{media_id}/insights": {
-      "get": {
-        "operationId": "get_meta_instagram_media_insights_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "media_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Media Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaInstagramMediaInsightsResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Get Meta Instagram Media Insights Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Get Meta Instagram Media Insights Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Get Meta Instagram Media Insights Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Get Meta Instagram Media Insights Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Get Meta Instagram Media Insights Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
     "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts": {
       "get": {
         "operationId": "get_meta_page_posts_route",
@@ -22058,164 +21095,6 @@
         ]
       }
     },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts/{post_id}/insights": {
-      "get": {
-        "operationId": "get_meta_post_insights_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "page_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Page Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "post_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+_\\d+$",
-              "title": "Post Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaPostInsightsResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Get Meta Post Insights Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Get Meta Post Insights Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Get Meta Post Insights Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Get Meta Post Insights Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Get Meta Post Insights Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
     "/api/resources/{resource_id}/media-connections/{source}/start": {
       "post": {
         "operationId": "start_media_connection",
@@ -22284,9 +21163,6 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
                     {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },

@@ -36,6 +36,63 @@ func (e ActingTier) Valid() bool {
 	}
 }
 
+// Defines values for AdControlErrorMedia.
+const (
+	AdControlErrorMediaGoogleAds AdControlErrorMedia = "google_ads"
+	AdControlErrorMediaMetaAds   AdControlErrorMedia = "meta_ads"
+)
+
+// Valid indicates whether the value is a known member of the AdControlErrorMedia enum.
+func (e AdControlErrorMedia) Valid() bool {
+	switch e {
+	case AdControlErrorMediaGoogleAds:
+		return true
+	case AdControlErrorMediaMetaAds:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdControlObjectLevel.
+const (
+	AdControlObjectLevelAd       AdControlObjectLevel = "ad"
+	AdControlObjectLevelAdset    AdControlObjectLevel = "adset"
+	AdControlObjectLevelCampaign AdControlObjectLevel = "campaign"
+)
+
+// Valid indicates whether the value is a known member of the AdControlObjectLevel enum.
+func (e AdControlObjectLevel) Valid() bool {
+	switch e {
+	case AdControlObjectLevelAd:
+		return true
+	case AdControlObjectLevelAdset:
+		return true
+	case AdControlObjectLevelCampaign:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdControlObjectMedia.
+const (
+	AdControlObjectMediaGoogleAds AdControlObjectMedia = "google_ads"
+	AdControlObjectMediaMetaAds   AdControlObjectMedia = "meta_ads"
+)
+
+// Valid indicates whether the value is a known member of the AdControlObjectMedia enum.
+func (e AdControlObjectMedia) Valid() bool {
+	switch e {
+	case AdControlObjectMediaGoogleAds:
+		return true
+	case AdControlObjectMediaMetaAds:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApprovalStatus.
 const (
 	ApprovalStatusExecuted    ApprovalStatus = "executed"
@@ -164,18 +221,19 @@ func (e BindingSource) Valid() bool {
 
 // Defines values for BrandPermissionsResponsePermissionKeys.
 const (
-	BrandPermissionsResponsePermissionKeysAbtestManage            BrandPermissionsResponsePermissionKeys = "abtest.manage"
-	BrandPermissionsResponsePermissionKeysAbtestRead              BrandPermissionsResponsePermissionKeys = "abtest.read"
+	BrandPermissionsResponsePermissionKeysAdAssetManage           BrandPermissionsResponsePermissionKeys = "ad_asset.manage"
+	BrandPermissionsResponsePermissionKeysAdControlManage         BrandPermissionsResponsePermissionKeys = "ad_control.manage"
 	BrandPermissionsResponsePermissionKeysAlertManage             BrandPermissionsResponsePermissionKeys = "alert.manage"
 	BrandPermissionsResponsePermissionKeysAlertRead               BrandPermissionsResponsePermissionKeys = "alert.read"
 	BrandPermissionsResponsePermissionKeysApprovalApprove         BrandPermissionsResponsePermissionKeys = "approval.approve"
 	BrandPermissionsResponsePermissionKeysApprovalRead            BrandPermissionsResponsePermissionKeys = "approval.read"
 	BrandPermissionsResponsePermissionKeysAuditRead               BrandPermissionsResponsePermissionKeys = "audit.read"
 	BrandPermissionsResponsePermissionKeysBudgetManage            BrandPermissionsResponsePermissionKeys = "budget.manage"
-	BrandPermissionsResponsePermissionKeysDashboardManage         BrandPermissionsResponsePermissionKeys = "dashboard.manage"
-	BrandPermissionsResponsePermissionKeysDatasourceConnect       BrandPermissionsResponsePermissionKeys = "datasource.connect"
-	BrandPermissionsResponsePermissionKeysDatasourceMap           BrandPermissionsResponsePermissionKeys = "datasource.map"
+	BrandPermissionsResponsePermissionKeysCreativeUse             BrandPermissionsResponsePermissionKeys = "creative.use"
+	BrandPermissionsResponsePermissionKeysDatasourceManage        BrandPermissionsResponsePermissionKeys = "datasource.manage"
 	BrandPermissionsResponsePermissionKeysDatasourceRead          BrandPermissionsResponsePermissionKeys = "datasource.read"
+	BrandPermissionsResponsePermissionKeysFeeManage               BrandPermissionsResponsePermissionKeys = "fee.manage"
+	BrandPermissionsResponsePermissionKeysFeeRead                 BrandPermissionsResponsePermissionKeys = "fee.read"
 	BrandPermissionsResponsePermissionKeysLevel1Archive           BrandPermissionsResponsePermissionKeys = "level1.archive"
 	BrandPermissionsResponsePermissionKeysLevel1Create            BrandPermissionsResponsePermissionKeys = "level1.create"
 	BrandPermissionsResponsePermissionKeysLevel1Update            BrandPermissionsResponsePermissionKeys = "level1.update"
@@ -188,7 +246,6 @@ const (
 	BrandPermissionsResponsePermissionKeysMediaMixManage          BrandPermissionsResponsePermissionKeys = "media_mix.manage"
 	BrandPermissionsResponsePermissionKeysMediaMixRead            BrandPermissionsResponsePermissionKeys = "media_mix.read"
 	BrandPermissionsResponsePermissionKeysMemberAssignRole        BrandPermissionsResponsePermissionKeys = "member.assign_role"
-	BrandPermissionsResponsePermissionKeysMemberChangeTeam        BrandPermissionsResponsePermissionKeys = "member.change_team"
 	BrandPermissionsResponsePermissionKeysMemberInvite            BrandPermissionsResponsePermissionKeys = "member.invite"
 	BrandPermissionsResponsePermissionKeysMemberRead              BrandPermissionsResponsePermissionKeys = "member.read"
 	BrandPermissionsResponsePermissionKeysMemberRemove            BrandPermissionsResponsePermissionKeys = "member.remove"
@@ -205,6 +262,7 @@ const (
 	BrandPermissionsResponsePermissionKeysShareLinkCreate         BrandPermissionsResponsePermissionKeys = "share_link.create"
 	BrandPermissionsResponsePermissionKeysShareLinkReadLog        BrandPermissionsResponsePermissionKeys = "share_link.read_log"
 	BrandPermissionsResponsePermissionKeysShareLinkRevoke         BrandPermissionsResponsePermissionKeys = "share_link.revoke"
+	BrandPermissionsResponsePermissionKeysStorageManage           BrandPermissionsResponsePermissionKeys = "storage.manage"
 	BrandPermissionsResponsePermissionKeysTargetManage            BrandPermissionsResponsePermissionKeys = "target.manage"
 	BrandPermissionsResponsePermissionKeysTeamCreate              BrandPermissionsResponsePermissionKeys = "team.create"
 	BrandPermissionsResponsePermissionKeysTeamDelete              BrandPermissionsResponsePermissionKeys = "team.delete"
@@ -212,16 +270,15 @@ const (
 	BrandPermissionsResponsePermissionKeysTeamUpdate              BrandPermissionsResponsePermissionKeys = "team.update"
 	BrandPermissionsResponsePermissionKeysTenantOwnershipTransfer BrandPermissionsResponsePermissionKeys = "tenant.ownership_transfer"
 	BrandPermissionsResponsePermissionKeysTenantSettingsManage    BrandPermissionsResponsePermissionKeys = "tenant.settings_manage"
-	BrandPermissionsResponsePermissionKeysWorkflowManage          BrandPermissionsResponsePermissionKeys = "workflow.manage"
 	BrandPermissionsResponsePermissionKeysWorkflowRead            BrandPermissionsResponsePermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the BrandPermissionsResponsePermissionKeys enum.
 func (e BrandPermissionsResponsePermissionKeys) Valid() bool {
 	switch e {
-	case BrandPermissionsResponsePermissionKeysAbtestManage:
+	case BrandPermissionsResponsePermissionKeysAdAssetManage:
 		return true
-	case BrandPermissionsResponsePermissionKeysAbtestRead:
+	case BrandPermissionsResponsePermissionKeysAdControlManage:
 		return true
 	case BrandPermissionsResponsePermissionKeysAlertManage:
 		return true
@@ -235,13 +292,15 @@ func (e BrandPermissionsResponsePermissionKeys) Valid() bool {
 		return true
 	case BrandPermissionsResponsePermissionKeysBudgetManage:
 		return true
-	case BrandPermissionsResponsePermissionKeysDashboardManage:
+	case BrandPermissionsResponsePermissionKeysCreativeUse:
 		return true
-	case BrandPermissionsResponsePermissionKeysDatasourceConnect:
-		return true
-	case BrandPermissionsResponsePermissionKeysDatasourceMap:
+	case BrandPermissionsResponsePermissionKeysDatasourceManage:
 		return true
 	case BrandPermissionsResponsePermissionKeysDatasourceRead:
+		return true
+	case BrandPermissionsResponsePermissionKeysFeeManage:
+		return true
+	case BrandPermissionsResponsePermissionKeysFeeRead:
 		return true
 	case BrandPermissionsResponsePermissionKeysLevel1Archive:
 		return true
@@ -266,8 +325,6 @@ func (e BrandPermissionsResponsePermissionKeys) Valid() bool {
 	case BrandPermissionsResponsePermissionKeysMediaMixRead:
 		return true
 	case BrandPermissionsResponsePermissionKeysMemberAssignRole:
-		return true
-	case BrandPermissionsResponsePermissionKeysMemberChangeTeam:
 		return true
 	case BrandPermissionsResponsePermissionKeysMemberInvite:
 		return true
@@ -301,6 +358,8 @@ func (e BrandPermissionsResponsePermissionKeys) Valid() bool {
 		return true
 	case BrandPermissionsResponsePermissionKeysShareLinkRevoke:
 		return true
+	case BrandPermissionsResponsePermissionKeysStorageManage:
+		return true
 	case BrandPermissionsResponsePermissionKeysTargetManage:
 		return true
 	case BrandPermissionsResponsePermissionKeysTeamCreate:
@@ -314,8 +373,6 @@ func (e BrandPermissionsResponsePermissionKeys) Valid() bool {
 	case BrandPermissionsResponsePermissionKeysTenantOwnershipTransfer:
 		return true
 	case BrandPermissionsResponsePermissionKeysTenantSettingsManage:
-		return true
-	case BrandPermissionsResponsePermissionKeysWorkflowManage:
 		return true
 	case BrandPermissionsResponsePermissionKeysWorkflowRead:
 		return true
@@ -374,22 +431,16 @@ func (e BrandType) Valid() bool {
 
 // Defines values for CollectionAlertType.
 const (
-	CollectionDelayed   CollectionAlertType = "collection_delayed"
-	CollectionFailed    CollectionAlertType = "collection_failed"
-	CredentialsRejected CollectionAlertType = "credentials_rejected"
-	UploadOverdue       CollectionAlertType = "upload_overdue"
+	DataError   CollectionAlertType = "data_error"
+	DataMissing CollectionAlertType = "data_missing"
 )
 
 // Valid indicates whether the value is a known member of the CollectionAlertType enum.
 func (e CollectionAlertType) Valid() bool {
 	switch e {
-	case CollectionDelayed:
+	case DataError:
 		return true
-	case CollectionFailed:
-		return true
-	case CredentialsRejected:
-		return true
-	case UploadOverdue:
+	case DataMissing:
 		return true
 	default:
 		return false
@@ -540,6 +591,87 @@ func (e DataUploadItemStatus) Valid() bool {
 	}
 }
 
+// Defines values for Feature.
+const (
+	AdAnalysisEnabled            Feature = "ad_analysis_enabled"
+	AdControlEnabled             Feature = "ad_control_enabled"
+	AdLibraryEnabled             Feature = "ad_library_enabled"
+	AiPresentationEnabled        Feature = "ai_presentation_enabled"
+	BannerResizingEnabled        Feature = "banner_resizing_enabled"
+	BrainstormingCreativeEnabled Feature = "brainstorming_creative_enabled"
+	CollectionStatusEnabled      Feature = "collection_status_enabled"
+	CreativeDraftEnabled         Feature = "creative_draft_enabled"
+	CreativeMypageEnabled        Feature = "creative_mypage_enabled"
+	DashboardEnabled             Feature = "dashboard_enabled"
+	DataUploadEnabled            Feature = "data_upload_enabled"
+	Dv360ConnectorEnabled        Feature = "dv360_connector_enabled"
+	LiveDashboardEnabled         Feature = "live_dashboard_enabled"
+	McpServiceEnabled            Feature = "mcp_service_enabled"
+	MediaIntegrationEnabled      Feature = "media_integration_enabled"
+	MessengerAlertEnabled        Feature = "messenger_alert_enabled"
+	MonthlyMediamixEnabled       Feature = "monthly_mediamix_enabled"
+	PromotionCalendarEnabled     Feature = "promotion_calendar_enabled"
+	RawDataEnabled               Feature = "raw_data_enabled"
+	ReadyMadeCreativeEnabled     Feature = "ready_made_creative_enabled"
+	ReportEnabled                Feature = "report_enabled"
+	TargetSettingEnabled         Feature = "target_setting_enabled"
+	TaxonomyEnabled              Feature = "taxonomy_enabled"
+)
+
+// Valid indicates whether the value is a known member of the Feature enum.
+func (e Feature) Valid() bool {
+	switch e {
+	case AdAnalysisEnabled:
+		return true
+	case AdControlEnabled:
+		return true
+	case AdLibraryEnabled:
+		return true
+	case AiPresentationEnabled:
+		return true
+	case BannerResizingEnabled:
+		return true
+	case BrainstormingCreativeEnabled:
+		return true
+	case CollectionStatusEnabled:
+		return true
+	case CreativeDraftEnabled:
+		return true
+	case CreativeMypageEnabled:
+		return true
+	case DashboardEnabled:
+		return true
+	case DataUploadEnabled:
+		return true
+	case Dv360ConnectorEnabled:
+		return true
+	case LiveDashboardEnabled:
+		return true
+	case McpServiceEnabled:
+		return true
+	case MediaIntegrationEnabled:
+		return true
+	case MessengerAlertEnabled:
+		return true
+	case MonthlyMediamixEnabled:
+		return true
+	case PromotionCalendarEnabled:
+		return true
+	case RawDataEnabled:
+		return true
+	case ReadyMadeCreativeEnabled:
+		return true
+	case ReportEnabled:
+		return true
+	case TargetSettingEnabled:
+		return true
+	case TaxonomyEnabled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeatureDisabledErrorResponseReason.
 const (
 	FeatureDisabled FeatureDisabledErrorResponseReason = "feature_disabled"
@@ -549,75 +681,6 @@ const (
 func (e FeatureDisabledErrorResponseReason) Valid() bool {
 	switch e {
 	case FeatureDisabled:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetBrandOutputEnabledFeatures.
-const (
-	GetBrandOutputEnabledFeaturesAdLibraryEnabled             GetBrandOutputEnabledFeatures = "ad_library_enabled"
-	GetBrandOutputEnabledFeaturesAiPresentationEnabled        GetBrandOutputEnabledFeatures = "ai_presentation_enabled"
-	GetBrandOutputEnabledFeaturesBannerResizingEnabled        GetBrandOutputEnabledFeatures = "banner_resizing_enabled"
-	GetBrandOutputEnabledFeaturesBrainstormingCreativeEnabled GetBrandOutputEnabledFeatures = "brainstorming_creative_enabled"
-	GetBrandOutputEnabledFeaturesBudgetSettingEnabled         GetBrandOutputEnabledFeatures = "budget_setting_enabled"
-	GetBrandOutputEnabledFeaturesCollectionStatusEnabled      GetBrandOutputEnabledFeatures = "collection_status_enabled"
-	GetBrandOutputEnabledFeaturesCreativeDraftEnabled         GetBrandOutputEnabledFeatures = "creative_draft_enabled"
-	GetBrandOutputEnabledFeaturesCreativeMypageEnabled        GetBrandOutputEnabledFeatures = "creative_mypage_enabled"
-	GetBrandOutputEnabledFeaturesDashboardEnabled             GetBrandOutputEnabledFeatures = "dashboard_enabled"
-	GetBrandOutputEnabledFeaturesDataUploadEnabled            GetBrandOutputEnabledFeatures = "data_upload_enabled"
-	GetBrandOutputEnabledFeaturesLiveDashboardEnabled         GetBrandOutputEnabledFeatures = "live_dashboard_enabled"
-	GetBrandOutputEnabledFeaturesMcpServiceEnabled            GetBrandOutputEnabledFeatures = "mcp_service_enabled"
-	GetBrandOutputEnabledFeaturesMediaIntegrationEnabled      GetBrandOutputEnabledFeatures = "media_integration_enabled"
-	GetBrandOutputEnabledFeaturesMonthlyMediamixEnabled       GetBrandOutputEnabledFeatures = "monthly_mediamix_enabled"
-	GetBrandOutputEnabledFeaturesPromotionCalendarEnabled     GetBrandOutputEnabledFeatures = "promotion_calendar_enabled"
-	GetBrandOutputEnabledFeaturesRawDataEnabled               GetBrandOutputEnabledFeatures = "raw_data_enabled"
-	GetBrandOutputEnabledFeaturesReadyMadeCreativeEnabled     GetBrandOutputEnabledFeatures = "ready_made_creative_enabled"
-	GetBrandOutputEnabledFeaturesReportEnabled                GetBrandOutputEnabledFeatures = "report_enabled"
-	GetBrandOutputEnabledFeaturesYoutubeConnectorEnabled      GetBrandOutputEnabledFeatures = "youtube_connector_enabled"
-)
-
-// Valid indicates whether the value is a known member of the GetBrandOutputEnabledFeatures enum.
-func (e GetBrandOutputEnabledFeatures) Valid() bool {
-	switch e {
-	case GetBrandOutputEnabledFeaturesAdLibraryEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesAiPresentationEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesBannerResizingEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesBrainstormingCreativeEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesBudgetSettingEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesCollectionStatusEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesCreativeDraftEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesCreativeMypageEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesDashboardEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesDataUploadEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesLiveDashboardEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesMcpServiceEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesMediaIntegrationEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesMonthlyMediamixEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesPromotionCalendarEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesRawDataEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesReadyMadeCreativeEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesReportEnabled:
-		return true
-	case GetBrandOutputEnabledFeaturesYoutubeConnectorEnabled:
 		return true
 	default:
 		return false
@@ -653,18 +716,19 @@ func (e GrantReason) Valid() bool {
 
 // Defines values for HeldScopeOutputPermissionKeys.
 const (
-	HeldScopeOutputPermissionKeysAbtestManage            HeldScopeOutputPermissionKeys = "abtest.manage"
-	HeldScopeOutputPermissionKeysAbtestRead              HeldScopeOutputPermissionKeys = "abtest.read"
+	HeldScopeOutputPermissionKeysAdAssetManage           HeldScopeOutputPermissionKeys = "ad_asset.manage"
+	HeldScopeOutputPermissionKeysAdControlManage         HeldScopeOutputPermissionKeys = "ad_control.manage"
 	HeldScopeOutputPermissionKeysAlertManage             HeldScopeOutputPermissionKeys = "alert.manage"
 	HeldScopeOutputPermissionKeysAlertRead               HeldScopeOutputPermissionKeys = "alert.read"
 	HeldScopeOutputPermissionKeysApprovalApprove         HeldScopeOutputPermissionKeys = "approval.approve"
 	HeldScopeOutputPermissionKeysApprovalRead            HeldScopeOutputPermissionKeys = "approval.read"
 	HeldScopeOutputPermissionKeysAuditRead               HeldScopeOutputPermissionKeys = "audit.read"
 	HeldScopeOutputPermissionKeysBudgetManage            HeldScopeOutputPermissionKeys = "budget.manage"
-	HeldScopeOutputPermissionKeysDashboardManage         HeldScopeOutputPermissionKeys = "dashboard.manage"
-	HeldScopeOutputPermissionKeysDatasourceConnect       HeldScopeOutputPermissionKeys = "datasource.connect"
-	HeldScopeOutputPermissionKeysDatasourceMap           HeldScopeOutputPermissionKeys = "datasource.map"
+	HeldScopeOutputPermissionKeysCreativeUse             HeldScopeOutputPermissionKeys = "creative.use"
+	HeldScopeOutputPermissionKeysDatasourceManage        HeldScopeOutputPermissionKeys = "datasource.manage"
 	HeldScopeOutputPermissionKeysDatasourceRead          HeldScopeOutputPermissionKeys = "datasource.read"
+	HeldScopeOutputPermissionKeysFeeManage               HeldScopeOutputPermissionKeys = "fee.manage"
+	HeldScopeOutputPermissionKeysFeeRead                 HeldScopeOutputPermissionKeys = "fee.read"
 	HeldScopeOutputPermissionKeysLevel1Archive           HeldScopeOutputPermissionKeys = "level1.archive"
 	HeldScopeOutputPermissionKeysLevel1Create            HeldScopeOutputPermissionKeys = "level1.create"
 	HeldScopeOutputPermissionKeysLevel1Update            HeldScopeOutputPermissionKeys = "level1.update"
@@ -677,7 +741,6 @@ const (
 	HeldScopeOutputPermissionKeysMediaMixManage          HeldScopeOutputPermissionKeys = "media_mix.manage"
 	HeldScopeOutputPermissionKeysMediaMixRead            HeldScopeOutputPermissionKeys = "media_mix.read"
 	HeldScopeOutputPermissionKeysMemberAssignRole        HeldScopeOutputPermissionKeys = "member.assign_role"
-	HeldScopeOutputPermissionKeysMemberChangeTeam        HeldScopeOutputPermissionKeys = "member.change_team"
 	HeldScopeOutputPermissionKeysMemberInvite            HeldScopeOutputPermissionKeys = "member.invite"
 	HeldScopeOutputPermissionKeysMemberRead              HeldScopeOutputPermissionKeys = "member.read"
 	HeldScopeOutputPermissionKeysMemberRemove            HeldScopeOutputPermissionKeys = "member.remove"
@@ -694,6 +757,7 @@ const (
 	HeldScopeOutputPermissionKeysShareLinkCreate         HeldScopeOutputPermissionKeys = "share_link.create"
 	HeldScopeOutputPermissionKeysShareLinkReadLog        HeldScopeOutputPermissionKeys = "share_link.read_log"
 	HeldScopeOutputPermissionKeysShareLinkRevoke         HeldScopeOutputPermissionKeys = "share_link.revoke"
+	HeldScopeOutputPermissionKeysStorageManage           HeldScopeOutputPermissionKeys = "storage.manage"
 	HeldScopeOutputPermissionKeysTargetManage            HeldScopeOutputPermissionKeys = "target.manage"
 	HeldScopeOutputPermissionKeysTeamCreate              HeldScopeOutputPermissionKeys = "team.create"
 	HeldScopeOutputPermissionKeysTeamDelete              HeldScopeOutputPermissionKeys = "team.delete"
@@ -701,16 +765,15 @@ const (
 	HeldScopeOutputPermissionKeysTeamUpdate              HeldScopeOutputPermissionKeys = "team.update"
 	HeldScopeOutputPermissionKeysTenantOwnershipTransfer HeldScopeOutputPermissionKeys = "tenant.ownership_transfer"
 	HeldScopeOutputPermissionKeysTenantSettingsManage    HeldScopeOutputPermissionKeys = "tenant.settings_manage"
-	HeldScopeOutputPermissionKeysWorkflowManage          HeldScopeOutputPermissionKeys = "workflow.manage"
 	HeldScopeOutputPermissionKeysWorkflowRead            HeldScopeOutputPermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the HeldScopeOutputPermissionKeys enum.
 func (e HeldScopeOutputPermissionKeys) Valid() bool {
 	switch e {
-	case HeldScopeOutputPermissionKeysAbtestManage:
+	case HeldScopeOutputPermissionKeysAdAssetManage:
 		return true
-	case HeldScopeOutputPermissionKeysAbtestRead:
+	case HeldScopeOutputPermissionKeysAdControlManage:
 		return true
 	case HeldScopeOutputPermissionKeysAlertManage:
 		return true
@@ -724,13 +787,15 @@ func (e HeldScopeOutputPermissionKeys) Valid() bool {
 		return true
 	case HeldScopeOutputPermissionKeysBudgetManage:
 		return true
-	case HeldScopeOutputPermissionKeysDashboardManage:
+	case HeldScopeOutputPermissionKeysCreativeUse:
 		return true
-	case HeldScopeOutputPermissionKeysDatasourceConnect:
-		return true
-	case HeldScopeOutputPermissionKeysDatasourceMap:
+	case HeldScopeOutputPermissionKeysDatasourceManage:
 		return true
 	case HeldScopeOutputPermissionKeysDatasourceRead:
+		return true
+	case HeldScopeOutputPermissionKeysFeeManage:
+		return true
+	case HeldScopeOutputPermissionKeysFeeRead:
 		return true
 	case HeldScopeOutputPermissionKeysLevel1Archive:
 		return true
@@ -755,8 +820,6 @@ func (e HeldScopeOutputPermissionKeys) Valid() bool {
 	case HeldScopeOutputPermissionKeysMediaMixRead:
 		return true
 	case HeldScopeOutputPermissionKeysMemberAssignRole:
-		return true
-	case HeldScopeOutputPermissionKeysMemberChangeTeam:
 		return true
 	case HeldScopeOutputPermissionKeysMemberInvite:
 		return true
@@ -790,6 +853,8 @@ func (e HeldScopeOutputPermissionKeys) Valid() bool {
 		return true
 	case HeldScopeOutputPermissionKeysShareLinkRevoke:
 		return true
+	case HeldScopeOutputPermissionKeysStorageManage:
+		return true
 	case HeldScopeOutputPermissionKeysTargetManage:
 		return true
 	case HeldScopeOutputPermissionKeysTeamCreate:
@@ -803,8 +868,6 @@ func (e HeldScopeOutputPermissionKeys) Valid() bool {
 	case HeldScopeOutputPermissionKeysTenantOwnershipTransfer:
 		return true
 	case HeldScopeOutputPermissionKeysTenantSettingsManage:
-		return true
-	case HeldScopeOutputPermissionKeysWorkflowManage:
 		return true
 	case HeldScopeOutputPermissionKeysWorkflowRead:
 		return true
@@ -969,75 +1032,6 @@ func (e LevelInUseErrorResponseReason) Valid() bool {
 	}
 }
 
-// Defines values for ListBrandOutputEnabledFeatures.
-const (
-	ListBrandOutputEnabledFeaturesAdLibraryEnabled             ListBrandOutputEnabledFeatures = "ad_library_enabled"
-	ListBrandOutputEnabledFeaturesAiPresentationEnabled        ListBrandOutputEnabledFeatures = "ai_presentation_enabled"
-	ListBrandOutputEnabledFeaturesBannerResizingEnabled        ListBrandOutputEnabledFeatures = "banner_resizing_enabled"
-	ListBrandOutputEnabledFeaturesBrainstormingCreativeEnabled ListBrandOutputEnabledFeatures = "brainstorming_creative_enabled"
-	ListBrandOutputEnabledFeaturesBudgetSettingEnabled         ListBrandOutputEnabledFeatures = "budget_setting_enabled"
-	ListBrandOutputEnabledFeaturesCollectionStatusEnabled      ListBrandOutputEnabledFeatures = "collection_status_enabled"
-	ListBrandOutputEnabledFeaturesCreativeDraftEnabled         ListBrandOutputEnabledFeatures = "creative_draft_enabled"
-	ListBrandOutputEnabledFeaturesCreativeMypageEnabled        ListBrandOutputEnabledFeatures = "creative_mypage_enabled"
-	ListBrandOutputEnabledFeaturesDashboardEnabled             ListBrandOutputEnabledFeatures = "dashboard_enabled"
-	ListBrandOutputEnabledFeaturesDataUploadEnabled            ListBrandOutputEnabledFeatures = "data_upload_enabled"
-	ListBrandOutputEnabledFeaturesLiveDashboardEnabled         ListBrandOutputEnabledFeatures = "live_dashboard_enabled"
-	ListBrandOutputEnabledFeaturesMcpServiceEnabled            ListBrandOutputEnabledFeatures = "mcp_service_enabled"
-	ListBrandOutputEnabledFeaturesMediaIntegrationEnabled      ListBrandOutputEnabledFeatures = "media_integration_enabled"
-	ListBrandOutputEnabledFeaturesMonthlyMediamixEnabled       ListBrandOutputEnabledFeatures = "monthly_mediamix_enabled"
-	ListBrandOutputEnabledFeaturesPromotionCalendarEnabled     ListBrandOutputEnabledFeatures = "promotion_calendar_enabled"
-	ListBrandOutputEnabledFeaturesRawDataEnabled               ListBrandOutputEnabledFeatures = "raw_data_enabled"
-	ListBrandOutputEnabledFeaturesReadyMadeCreativeEnabled     ListBrandOutputEnabledFeatures = "ready_made_creative_enabled"
-	ListBrandOutputEnabledFeaturesReportEnabled                ListBrandOutputEnabledFeatures = "report_enabled"
-	ListBrandOutputEnabledFeaturesYoutubeConnectorEnabled      ListBrandOutputEnabledFeatures = "youtube_connector_enabled"
-)
-
-// Valid indicates whether the value is a known member of the ListBrandOutputEnabledFeatures enum.
-func (e ListBrandOutputEnabledFeatures) Valid() bool {
-	switch e {
-	case ListBrandOutputEnabledFeaturesAdLibraryEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesAiPresentationEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesBannerResizingEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesBrainstormingCreativeEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesBudgetSettingEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesCollectionStatusEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesCreativeDraftEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesCreativeMypageEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesDashboardEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesDataUploadEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesLiveDashboardEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesMcpServiceEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesMediaIntegrationEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesMonthlyMediamixEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesPromotionCalendarEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesRawDataEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesReadyMadeCreativeEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesReportEnabled:
-		return true
-	case ListBrandOutputEnabledFeaturesYoutubeConnectorEnabled:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for LockoutErrorResponseReason.
 const (
 	Lockout LockoutErrorResponseReason = "lockout"
@@ -1070,16 +1064,16 @@ func (e LogoErrorResponseReason) Valid() bool {
 
 // Defines values for MediaConnectionErrorDetailCode.
 const (
+	MediaConnectionErrorDetailCodeAdControlRateLimited            MediaConnectionErrorDetailCode = "ad_control_rate_limited"
+	MediaConnectionErrorDetailCodeAdControlRefused                MediaConnectionErrorDetailCode = "ad_control_refused"
 	MediaConnectionErrorDetailCodeApiBlockedByExcel               MediaConnectionErrorDetailCode = "api_blocked_by_excel"
 	MediaConnectionErrorDetailCodeCustomSourceDeletionDisabled    MediaConnectionErrorDetailCode = "custom_source_deletion_disabled"
 	MediaConnectionErrorDetailCodeExcelBlockedByApi               MediaConnectionErrorDetailCode = "excel_blocked_by_api"
-	MediaConnectionErrorDetailCodeExcelConnectionInactive         MediaConnectionErrorDetailCode = "excel_connection_inactive"
 	MediaConnectionErrorDetailCodeExcelMediaNotImplemented        MediaConnectionErrorDetailCode = "excel_media_not_implemented"
-	MediaConnectionErrorDetailCodeInstagramNotConnected           MediaConnectionErrorDetailCode = "instagram_not_connected"
+	MediaConnectionErrorDetailCodeMediaConnectionBusy             MediaConnectionErrorDetailCode = "media_connection_busy"
 	MediaConnectionErrorDetailCodeMediaConnectionNotFound         MediaConnectionErrorDetailCode = "media_connection_not_found"
 	MediaConnectionErrorDetailCodeMediaConnectionUnavailable      MediaConnectionErrorDetailCode = "media_connection_unavailable"
 	MediaConnectionErrorDetailCodeMediaCredentialsRejected        MediaConnectionErrorDetailCode = "media_credentials_rejected"
-	MediaConnectionErrorDetailCodeMediaInsightsNotOffered         MediaConnectionErrorDetailCode = "media_insights_not_offered"
 	MediaConnectionErrorDetailCodeMediaOperatorConnectionRequired MediaConnectionErrorDetailCode = "media_operator_connection_required"
 	MediaConnectionErrorDetailCodeUnsupportedExcelMedia           MediaConnectionErrorDetailCode = "unsupported_excel_media"
 )
@@ -1087,25 +1081,25 @@ const (
 // Valid indicates whether the value is a known member of the MediaConnectionErrorDetailCode enum.
 func (e MediaConnectionErrorDetailCode) Valid() bool {
 	switch e {
+	case MediaConnectionErrorDetailCodeAdControlRateLimited:
+		return true
+	case MediaConnectionErrorDetailCodeAdControlRefused:
+		return true
 	case MediaConnectionErrorDetailCodeApiBlockedByExcel:
 		return true
 	case MediaConnectionErrorDetailCodeCustomSourceDeletionDisabled:
 		return true
 	case MediaConnectionErrorDetailCodeExcelBlockedByApi:
 		return true
-	case MediaConnectionErrorDetailCodeExcelConnectionInactive:
-		return true
 	case MediaConnectionErrorDetailCodeExcelMediaNotImplemented:
 		return true
-	case MediaConnectionErrorDetailCodeInstagramNotConnected:
+	case MediaConnectionErrorDetailCodeMediaConnectionBusy:
 		return true
 	case MediaConnectionErrorDetailCodeMediaConnectionNotFound:
 		return true
 	case MediaConnectionErrorDetailCodeMediaConnectionUnavailable:
 		return true
 	case MediaConnectionErrorDetailCodeMediaCredentialsRejected:
-		return true
-	case MediaConnectionErrorDetailCodeMediaInsightsNotOffered:
 		return true
 	case MediaConnectionErrorDetailCodeMediaOperatorConnectionRequired:
 		return true
@@ -1173,42 +1167,39 @@ func (e MediaConnectionResponseKind) Valid() bool {
 	}
 }
 
-// Defines values for MetaAdDailyResponseMetricRoles.
+// Defines values for MetaAdObjectStatusRequestLevel.
 const (
-	Clicks      MetaAdDailyResponseMetricRoles = "clicks"
-	Cost        MetaAdDailyResponseMetricRoles = "cost"
-	Impressions MetaAdDailyResponseMetricRoles = "impressions"
+	MetaAdObjectStatusRequestLevelAd       MetaAdObjectStatusRequestLevel = "ad"
+	MetaAdObjectStatusRequestLevelAdset    MetaAdObjectStatusRequestLevel = "adset"
+	MetaAdObjectStatusRequestLevelCampaign MetaAdObjectStatusRequestLevel = "campaign"
 )
 
-// Valid indicates whether the value is a known member of the MetaAdDailyResponseMetricRoles enum.
-func (e MetaAdDailyResponseMetricRoles) Valid() bool {
+// Valid indicates whether the value is a known member of the MetaAdObjectStatusRequestLevel enum.
+func (e MetaAdObjectStatusRequestLevel) Valid() bool {
 	switch e {
-	case Clicks:
+	case MetaAdObjectStatusRequestLevelAd:
 		return true
-	case Cost:
+	case MetaAdObjectStatusRequestLevelAdset:
 		return true
-	case Impressions:
+	case MetaAdObjectStatusRequestLevelCampaign:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for MetaAdDailyResponsePeriod.
+// Defines values for MetaAdObjectStatusRequestStatus.
 const (
-	MetaAdDailyResponsePeriodN28d MetaAdDailyResponsePeriod = "28d"
-	MetaAdDailyResponsePeriodN7d  MetaAdDailyResponsePeriod = "7d"
-	MetaAdDailyResponsePeriodN90d MetaAdDailyResponsePeriod = "90d"
+	MetaAdObjectStatusRequestStatusACTIVE MetaAdObjectStatusRequestStatus = "ACTIVE"
+	MetaAdObjectStatusRequestStatusPAUSED MetaAdObjectStatusRequestStatus = "PAUSED"
 )
 
-// Valid indicates whether the value is a known member of the MetaAdDailyResponsePeriod enum.
-func (e MetaAdDailyResponsePeriod) Valid() bool {
+// Valid indicates whether the value is a known member of the MetaAdObjectStatusRequestStatus enum.
+func (e MetaAdObjectStatusRequestStatus) Valid() bool {
 	switch e {
-	case MetaAdDailyResponsePeriodN28d:
+	case MetaAdObjectStatusRequestStatusACTIVE:
 		return true
-	case MetaAdDailyResponsePeriodN7d:
-		return true
-	case MetaAdDailyResponsePeriodN90d:
+	case MetaAdObjectStatusRequestStatusPAUSED:
 		return true
 	default:
 		return false
@@ -1217,37 +1208,16 @@ func (e MetaAdDailyResponsePeriod) Valid() bool {
 
 // Defines values for MetaAdStatusRequestStatus.
 const (
-	ACTIVE MetaAdStatusRequestStatus = "ACTIVE"
-	PAUSED MetaAdStatusRequestStatus = "PAUSED"
+	MetaAdStatusRequestStatusACTIVE MetaAdStatusRequestStatus = "ACTIVE"
+	MetaAdStatusRequestStatusPAUSED MetaAdStatusRequestStatus = "PAUSED"
 )
 
 // Valid indicates whether the value is a known member of the MetaAdStatusRequestStatus enum.
 func (e MetaAdStatusRequestStatus) Valid() bool {
 	switch e {
-	case ACTIVE:
+	case MetaAdStatusRequestStatusACTIVE:
 		return true
-	case PAUSED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MetaInsightsResponsePeriod.
-const (
-	MetaInsightsResponsePeriodN28d MetaInsightsResponsePeriod = "28d"
-	MetaInsightsResponsePeriodN7d  MetaInsightsResponsePeriod = "7d"
-	MetaInsightsResponsePeriodN90d MetaInsightsResponsePeriod = "90d"
-)
-
-// Valid indicates whether the value is a known member of the MetaInsightsResponsePeriod enum.
-func (e MetaInsightsResponsePeriod) Valid() bool {
-	switch e {
-	case MetaInsightsResponsePeriodN28d:
-		return true
-	case MetaInsightsResponsePeriodN7d:
-		return true
-	case MetaInsightsResponsePeriodN90d:
+	case MetaAdStatusRequestStatusPAUSED:
 		return true
 	default:
 		return false
@@ -1274,18 +1244,19 @@ func (e OffboardDisposition) Valid() bool {
 
 // Defines values for PatchRoleInputPermissionKeys.
 const (
-	PatchRoleInputPermissionKeysAbtestManage            PatchRoleInputPermissionKeys = "abtest.manage"
-	PatchRoleInputPermissionKeysAbtestRead              PatchRoleInputPermissionKeys = "abtest.read"
+	PatchRoleInputPermissionKeysAdAssetManage           PatchRoleInputPermissionKeys = "ad_asset.manage"
+	PatchRoleInputPermissionKeysAdControlManage         PatchRoleInputPermissionKeys = "ad_control.manage"
 	PatchRoleInputPermissionKeysAlertManage             PatchRoleInputPermissionKeys = "alert.manage"
 	PatchRoleInputPermissionKeysAlertRead               PatchRoleInputPermissionKeys = "alert.read"
 	PatchRoleInputPermissionKeysApprovalApprove         PatchRoleInputPermissionKeys = "approval.approve"
 	PatchRoleInputPermissionKeysApprovalRead            PatchRoleInputPermissionKeys = "approval.read"
 	PatchRoleInputPermissionKeysAuditRead               PatchRoleInputPermissionKeys = "audit.read"
 	PatchRoleInputPermissionKeysBudgetManage            PatchRoleInputPermissionKeys = "budget.manage"
-	PatchRoleInputPermissionKeysDashboardManage         PatchRoleInputPermissionKeys = "dashboard.manage"
-	PatchRoleInputPermissionKeysDatasourceConnect       PatchRoleInputPermissionKeys = "datasource.connect"
-	PatchRoleInputPermissionKeysDatasourceMap           PatchRoleInputPermissionKeys = "datasource.map"
+	PatchRoleInputPermissionKeysCreativeUse             PatchRoleInputPermissionKeys = "creative.use"
+	PatchRoleInputPermissionKeysDatasourceManage        PatchRoleInputPermissionKeys = "datasource.manage"
 	PatchRoleInputPermissionKeysDatasourceRead          PatchRoleInputPermissionKeys = "datasource.read"
+	PatchRoleInputPermissionKeysFeeManage               PatchRoleInputPermissionKeys = "fee.manage"
+	PatchRoleInputPermissionKeysFeeRead                 PatchRoleInputPermissionKeys = "fee.read"
 	PatchRoleInputPermissionKeysLevel1Archive           PatchRoleInputPermissionKeys = "level1.archive"
 	PatchRoleInputPermissionKeysLevel1Create            PatchRoleInputPermissionKeys = "level1.create"
 	PatchRoleInputPermissionKeysLevel1Update            PatchRoleInputPermissionKeys = "level1.update"
@@ -1298,7 +1269,6 @@ const (
 	PatchRoleInputPermissionKeysMediaMixManage          PatchRoleInputPermissionKeys = "media_mix.manage"
 	PatchRoleInputPermissionKeysMediaMixRead            PatchRoleInputPermissionKeys = "media_mix.read"
 	PatchRoleInputPermissionKeysMemberAssignRole        PatchRoleInputPermissionKeys = "member.assign_role"
-	PatchRoleInputPermissionKeysMemberChangeTeam        PatchRoleInputPermissionKeys = "member.change_team"
 	PatchRoleInputPermissionKeysMemberInvite            PatchRoleInputPermissionKeys = "member.invite"
 	PatchRoleInputPermissionKeysMemberRead              PatchRoleInputPermissionKeys = "member.read"
 	PatchRoleInputPermissionKeysMemberRemove            PatchRoleInputPermissionKeys = "member.remove"
@@ -1315,6 +1285,7 @@ const (
 	PatchRoleInputPermissionKeysShareLinkCreate         PatchRoleInputPermissionKeys = "share_link.create"
 	PatchRoleInputPermissionKeysShareLinkReadLog        PatchRoleInputPermissionKeys = "share_link.read_log"
 	PatchRoleInputPermissionKeysShareLinkRevoke         PatchRoleInputPermissionKeys = "share_link.revoke"
+	PatchRoleInputPermissionKeysStorageManage           PatchRoleInputPermissionKeys = "storage.manage"
 	PatchRoleInputPermissionKeysTargetManage            PatchRoleInputPermissionKeys = "target.manage"
 	PatchRoleInputPermissionKeysTeamCreate              PatchRoleInputPermissionKeys = "team.create"
 	PatchRoleInputPermissionKeysTeamDelete              PatchRoleInputPermissionKeys = "team.delete"
@@ -1322,16 +1293,15 @@ const (
 	PatchRoleInputPermissionKeysTeamUpdate              PatchRoleInputPermissionKeys = "team.update"
 	PatchRoleInputPermissionKeysTenantOwnershipTransfer PatchRoleInputPermissionKeys = "tenant.ownership_transfer"
 	PatchRoleInputPermissionKeysTenantSettingsManage    PatchRoleInputPermissionKeys = "tenant.settings_manage"
-	PatchRoleInputPermissionKeysWorkflowManage          PatchRoleInputPermissionKeys = "workflow.manage"
 	PatchRoleInputPermissionKeysWorkflowRead            PatchRoleInputPermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the PatchRoleInputPermissionKeys enum.
 func (e PatchRoleInputPermissionKeys) Valid() bool {
 	switch e {
-	case PatchRoleInputPermissionKeysAbtestManage:
+	case PatchRoleInputPermissionKeysAdAssetManage:
 		return true
-	case PatchRoleInputPermissionKeysAbtestRead:
+	case PatchRoleInputPermissionKeysAdControlManage:
 		return true
 	case PatchRoleInputPermissionKeysAlertManage:
 		return true
@@ -1345,13 +1315,15 @@ func (e PatchRoleInputPermissionKeys) Valid() bool {
 		return true
 	case PatchRoleInputPermissionKeysBudgetManage:
 		return true
-	case PatchRoleInputPermissionKeysDashboardManage:
+	case PatchRoleInputPermissionKeysCreativeUse:
 		return true
-	case PatchRoleInputPermissionKeysDatasourceConnect:
-		return true
-	case PatchRoleInputPermissionKeysDatasourceMap:
+	case PatchRoleInputPermissionKeysDatasourceManage:
 		return true
 	case PatchRoleInputPermissionKeysDatasourceRead:
+		return true
+	case PatchRoleInputPermissionKeysFeeManage:
+		return true
+	case PatchRoleInputPermissionKeysFeeRead:
 		return true
 	case PatchRoleInputPermissionKeysLevel1Archive:
 		return true
@@ -1376,8 +1348,6 @@ func (e PatchRoleInputPermissionKeys) Valid() bool {
 	case PatchRoleInputPermissionKeysMediaMixRead:
 		return true
 	case PatchRoleInputPermissionKeysMemberAssignRole:
-		return true
-	case PatchRoleInputPermissionKeysMemberChangeTeam:
 		return true
 	case PatchRoleInputPermissionKeysMemberInvite:
 		return true
@@ -1411,6 +1381,8 @@ func (e PatchRoleInputPermissionKeys) Valid() bool {
 		return true
 	case PatchRoleInputPermissionKeysShareLinkRevoke:
 		return true
+	case PatchRoleInputPermissionKeysStorageManage:
+		return true
 	case PatchRoleInputPermissionKeysTargetManage:
 		return true
 	case PatchRoleInputPermissionKeysTeamCreate:
@@ -1425,8 +1397,6 @@ func (e PatchRoleInputPermissionKeys) Valid() bool {
 		return true
 	case PatchRoleInputPermissionKeysTenantSettingsManage:
 		return true
-	case PatchRoleInputPermissionKeysWorkflowManage:
-		return true
 	case PatchRoleInputPermissionKeysWorkflowRead:
 		return true
 	default:
@@ -1436,18 +1406,19 @@ func (e PatchRoleInputPermissionKeys) Valid() bool {
 
 // Defines values for PermissionOutputKey.
 const (
-	PermissionOutputKeyAbtestManage            PermissionOutputKey = "abtest.manage"
-	PermissionOutputKeyAbtestRead              PermissionOutputKey = "abtest.read"
+	PermissionOutputKeyAdAssetManage           PermissionOutputKey = "ad_asset.manage"
+	PermissionOutputKeyAdControlManage         PermissionOutputKey = "ad_control.manage"
 	PermissionOutputKeyAlertManage             PermissionOutputKey = "alert.manage"
 	PermissionOutputKeyAlertRead               PermissionOutputKey = "alert.read"
 	PermissionOutputKeyApprovalApprove         PermissionOutputKey = "approval.approve"
 	PermissionOutputKeyApprovalRead            PermissionOutputKey = "approval.read"
 	PermissionOutputKeyAuditRead               PermissionOutputKey = "audit.read"
 	PermissionOutputKeyBudgetManage            PermissionOutputKey = "budget.manage"
-	PermissionOutputKeyDashboardManage         PermissionOutputKey = "dashboard.manage"
-	PermissionOutputKeyDatasourceConnect       PermissionOutputKey = "datasource.connect"
-	PermissionOutputKeyDatasourceMap           PermissionOutputKey = "datasource.map"
+	PermissionOutputKeyCreativeUse             PermissionOutputKey = "creative.use"
+	PermissionOutputKeyDatasourceManage        PermissionOutputKey = "datasource.manage"
 	PermissionOutputKeyDatasourceRead          PermissionOutputKey = "datasource.read"
+	PermissionOutputKeyFeeManage               PermissionOutputKey = "fee.manage"
+	PermissionOutputKeyFeeRead                 PermissionOutputKey = "fee.read"
 	PermissionOutputKeyLevel1Archive           PermissionOutputKey = "level1.archive"
 	PermissionOutputKeyLevel1Create            PermissionOutputKey = "level1.create"
 	PermissionOutputKeyLevel1Update            PermissionOutputKey = "level1.update"
@@ -1460,7 +1431,6 @@ const (
 	PermissionOutputKeyMediaMixManage          PermissionOutputKey = "media_mix.manage"
 	PermissionOutputKeyMediaMixRead            PermissionOutputKey = "media_mix.read"
 	PermissionOutputKeyMemberAssignRole        PermissionOutputKey = "member.assign_role"
-	PermissionOutputKeyMemberChangeTeam        PermissionOutputKey = "member.change_team"
 	PermissionOutputKeyMemberInvite            PermissionOutputKey = "member.invite"
 	PermissionOutputKeyMemberRead              PermissionOutputKey = "member.read"
 	PermissionOutputKeyMemberRemove            PermissionOutputKey = "member.remove"
@@ -1477,6 +1447,7 @@ const (
 	PermissionOutputKeyShareLinkCreate         PermissionOutputKey = "share_link.create"
 	PermissionOutputKeyShareLinkReadLog        PermissionOutputKey = "share_link.read_log"
 	PermissionOutputKeyShareLinkRevoke         PermissionOutputKey = "share_link.revoke"
+	PermissionOutputKeyStorageManage           PermissionOutputKey = "storage.manage"
 	PermissionOutputKeyTargetManage            PermissionOutputKey = "target.manage"
 	PermissionOutputKeyTeamCreate              PermissionOutputKey = "team.create"
 	PermissionOutputKeyTeamDelete              PermissionOutputKey = "team.delete"
@@ -1484,16 +1455,15 @@ const (
 	PermissionOutputKeyTeamUpdate              PermissionOutputKey = "team.update"
 	PermissionOutputKeyTenantOwnershipTransfer PermissionOutputKey = "tenant.ownership_transfer"
 	PermissionOutputKeyTenantSettingsManage    PermissionOutputKey = "tenant.settings_manage"
-	PermissionOutputKeyWorkflowManage          PermissionOutputKey = "workflow.manage"
 	PermissionOutputKeyWorkflowRead            PermissionOutputKey = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the PermissionOutputKey enum.
 func (e PermissionOutputKey) Valid() bool {
 	switch e {
-	case PermissionOutputKeyAbtestManage:
+	case PermissionOutputKeyAdAssetManage:
 		return true
-	case PermissionOutputKeyAbtestRead:
+	case PermissionOutputKeyAdControlManage:
 		return true
 	case PermissionOutputKeyAlertManage:
 		return true
@@ -1507,13 +1477,15 @@ func (e PermissionOutputKey) Valid() bool {
 		return true
 	case PermissionOutputKeyBudgetManage:
 		return true
-	case PermissionOutputKeyDashboardManage:
+	case PermissionOutputKeyCreativeUse:
 		return true
-	case PermissionOutputKeyDatasourceConnect:
-		return true
-	case PermissionOutputKeyDatasourceMap:
+	case PermissionOutputKeyDatasourceManage:
 		return true
 	case PermissionOutputKeyDatasourceRead:
+		return true
+	case PermissionOutputKeyFeeManage:
+		return true
+	case PermissionOutputKeyFeeRead:
 		return true
 	case PermissionOutputKeyLevel1Archive:
 		return true
@@ -1538,8 +1510,6 @@ func (e PermissionOutputKey) Valid() bool {
 	case PermissionOutputKeyMediaMixRead:
 		return true
 	case PermissionOutputKeyMemberAssignRole:
-		return true
-	case PermissionOutputKeyMemberChangeTeam:
 		return true
 	case PermissionOutputKeyMemberInvite:
 		return true
@@ -1573,6 +1543,8 @@ func (e PermissionOutputKey) Valid() bool {
 		return true
 	case PermissionOutputKeyShareLinkRevoke:
 		return true
+	case PermissionOutputKeyStorageManage:
+		return true
 	case PermissionOutputKeyTargetManage:
 		return true
 	case PermissionOutputKeyTeamCreate:
@@ -1587,8 +1559,6 @@ func (e PermissionOutputKey) Valid() bool {
 		return true
 	case PermissionOutputKeyTenantSettingsManage:
 		return true
-	case PermissionOutputKeyWorkflowManage:
-		return true
 	case PermissionOutputKeyWorkflowRead:
 		return true
 	default:
@@ -1598,18 +1568,19 @@ func (e PermissionOutputKey) Valid() bool {
 
 // Defines values for PostRoleInputPermissionKeys.
 const (
-	PostRoleInputPermissionKeysAbtestManage            PostRoleInputPermissionKeys = "abtest.manage"
-	PostRoleInputPermissionKeysAbtestRead              PostRoleInputPermissionKeys = "abtest.read"
+	PostRoleInputPermissionKeysAdAssetManage           PostRoleInputPermissionKeys = "ad_asset.manage"
+	PostRoleInputPermissionKeysAdControlManage         PostRoleInputPermissionKeys = "ad_control.manage"
 	PostRoleInputPermissionKeysAlertManage             PostRoleInputPermissionKeys = "alert.manage"
 	PostRoleInputPermissionKeysAlertRead               PostRoleInputPermissionKeys = "alert.read"
 	PostRoleInputPermissionKeysApprovalApprove         PostRoleInputPermissionKeys = "approval.approve"
 	PostRoleInputPermissionKeysApprovalRead            PostRoleInputPermissionKeys = "approval.read"
 	PostRoleInputPermissionKeysAuditRead               PostRoleInputPermissionKeys = "audit.read"
 	PostRoleInputPermissionKeysBudgetManage            PostRoleInputPermissionKeys = "budget.manage"
-	PostRoleInputPermissionKeysDashboardManage         PostRoleInputPermissionKeys = "dashboard.manage"
-	PostRoleInputPermissionKeysDatasourceConnect       PostRoleInputPermissionKeys = "datasource.connect"
-	PostRoleInputPermissionKeysDatasourceMap           PostRoleInputPermissionKeys = "datasource.map"
+	PostRoleInputPermissionKeysCreativeUse             PostRoleInputPermissionKeys = "creative.use"
+	PostRoleInputPermissionKeysDatasourceManage        PostRoleInputPermissionKeys = "datasource.manage"
 	PostRoleInputPermissionKeysDatasourceRead          PostRoleInputPermissionKeys = "datasource.read"
+	PostRoleInputPermissionKeysFeeManage               PostRoleInputPermissionKeys = "fee.manage"
+	PostRoleInputPermissionKeysFeeRead                 PostRoleInputPermissionKeys = "fee.read"
 	PostRoleInputPermissionKeysLevel1Archive           PostRoleInputPermissionKeys = "level1.archive"
 	PostRoleInputPermissionKeysLevel1Create            PostRoleInputPermissionKeys = "level1.create"
 	PostRoleInputPermissionKeysLevel1Update            PostRoleInputPermissionKeys = "level1.update"
@@ -1622,7 +1593,6 @@ const (
 	PostRoleInputPermissionKeysMediaMixManage          PostRoleInputPermissionKeys = "media_mix.manage"
 	PostRoleInputPermissionKeysMediaMixRead            PostRoleInputPermissionKeys = "media_mix.read"
 	PostRoleInputPermissionKeysMemberAssignRole        PostRoleInputPermissionKeys = "member.assign_role"
-	PostRoleInputPermissionKeysMemberChangeTeam        PostRoleInputPermissionKeys = "member.change_team"
 	PostRoleInputPermissionKeysMemberInvite            PostRoleInputPermissionKeys = "member.invite"
 	PostRoleInputPermissionKeysMemberRead              PostRoleInputPermissionKeys = "member.read"
 	PostRoleInputPermissionKeysMemberRemove            PostRoleInputPermissionKeys = "member.remove"
@@ -1639,6 +1609,7 @@ const (
 	PostRoleInputPermissionKeysShareLinkCreate         PostRoleInputPermissionKeys = "share_link.create"
 	PostRoleInputPermissionKeysShareLinkReadLog        PostRoleInputPermissionKeys = "share_link.read_log"
 	PostRoleInputPermissionKeysShareLinkRevoke         PostRoleInputPermissionKeys = "share_link.revoke"
+	PostRoleInputPermissionKeysStorageManage           PostRoleInputPermissionKeys = "storage.manage"
 	PostRoleInputPermissionKeysTargetManage            PostRoleInputPermissionKeys = "target.manage"
 	PostRoleInputPermissionKeysTeamCreate              PostRoleInputPermissionKeys = "team.create"
 	PostRoleInputPermissionKeysTeamDelete              PostRoleInputPermissionKeys = "team.delete"
@@ -1646,16 +1617,15 @@ const (
 	PostRoleInputPermissionKeysTeamUpdate              PostRoleInputPermissionKeys = "team.update"
 	PostRoleInputPermissionKeysTenantOwnershipTransfer PostRoleInputPermissionKeys = "tenant.ownership_transfer"
 	PostRoleInputPermissionKeysTenantSettingsManage    PostRoleInputPermissionKeys = "tenant.settings_manage"
-	PostRoleInputPermissionKeysWorkflowManage          PostRoleInputPermissionKeys = "workflow.manage"
 	PostRoleInputPermissionKeysWorkflowRead            PostRoleInputPermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the PostRoleInputPermissionKeys enum.
 func (e PostRoleInputPermissionKeys) Valid() bool {
 	switch e {
-	case PostRoleInputPermissionKeysAbtestManage:
+	case PostRoleInputPermissionKeysAdAssetManage:
 		return true
-	case PostRoleInputPermissionKeysAbtestRead:
+	case PostRoleInputPermissionKeysAdControlManage:
 		return true
 	case PostRoleInputPermissionKeysAlertManage:
 		return true
@@ -1669,13 +1639,15 @@ func (e PostRoleInputPermissionKeys) Valid() bool {
 		return true
 	case PostRoleInputPermissionKeysBudgetManage:
 		return true
-	case PostRoleInputPermissionKeysDashboardManage:
+	case PostRoleInputPermissionKeysCreativeUse:
 		return true
-	case PostRoleInputPermissionKeysDatasourceConnect:
-		return true
-	case PostRoleInputPermissionKeysDatasourceMap:
+	case PostRoleInputPermissionKeysDatasourceManage:
 		return true
 	case PostRoleInputPermissionKeysDatasourceRead:
+		return true
+	case PostRoleInputPermissionKeysFeeManage:
+		return true
+	case PostRoleInputPermissionKeysFeeRead:
 		return true
 	case PostRoleInputPermissionKeysLevel1Archive:
 		return true
@@ -1700,8 +1672,6 @@ func (e PostRoleInputPermissionKeys) Valid() bool {
 	case PostRoleInputPermissionKeysMediaMixRead:
 		return true
 	case PostRoleInputPermissionKeysMemberAssignRole:
-		return true
-	case PostRoleInputPermissionKeysMemberChangeTeam:
 		return true
 	case PostRoleInputPermissionKeysMemberInvite:
 		return true
@@ -1735,6 +1705,8 @@ func (e PostRoleInputPermissionKeys) Valid() bool {
 		return true
 	case PostRoleInputPermissionKeysShareLinkRevoke:
 		return true
+	case PostRoleInputPermissionKeysStorageManage:
+		return true
 	case PostRoleInputPermissionKeysTargetManage:
 		return true
 	case PostRoleInputPermissionKeysTeamCreate:
@@ -1748,8 +1720,6 @@ func (e PostRoleInputPermissionKeys) Valid() bool {
 	case PostRoleInputPermissionKeysTenantOwnershipTransfer:
 		return true
 	case PostRoleInputPermissionKeysTenantSettingsManage:
-		return true
-	case PostRoleInputPermissionKeysWorkflowManage:
 		return true
 	case PostRoleInputPermissionKeysWorkflowRead:
 		return true
@@ -1781,18 +1751,19 @@ func (e PublishedFilter) Valid() bool {
 
 // Defines values for PutRoleActingPermissionsInputPermissionKeys.
 const (
-	PutRoleActingPermissionsInputPermissionKeysAbtestManage            PutRoleActingPermissionsInputPermissionKeys = "abtest.manage"
-	PutRoleActingPermissionsInputPermissionKeysAbtestRead              PutRoleActingPermissionsInputPermissionKeys = "abtest.read"
+	PutRoleActingPermissionsInputPermissionKeysAdAssetManage           PutRoleActingPermissionsInputPermissionKeys = "ad_asset.manage"
+	PutRoleActingPermissionsInputPermissionKeysAdControlManage         PutRoleActingPermissionsInputPermissionKeys = "ad_control.manage"
 	PutRoleActingPermissionsInputPermissionKeysAlertManage             PutRoleActingPermissionsInputPermissionKeys = "alert.manage"
 	PutRoleActingPermissionsInputPermissionKeysAlertRead               PutRoleActingPermissionsInputPermissionKeys = "alert.read"
 	PutRoleActingPermissionsInputPermissionKeysApprovalApprove         PutRoleActingPermissionsInputPermissionKeys = "approval.approve"
 	PutRoleActingPermissionsInputPermissionKeysApprovalRead            PutRoleActingPermissionsInputPermissionKeys = "approval.read"
 	PutRoleActingPermissionsInputPermissionKeysAuditRead               PutRoleActingPermissionsInputPermissionKeys = "audit.read"
 	PutRoleActingPermissionsInputPermissionKeysBudgetManage            PutRoleActingPermissionsInputPermissionKeys = "budget.manage"
-	PutRoleActingPermissionsInputPermissionKeysDashboardManage         PutRoleActingPermissionsInputPermissionKeys = "dashboard.manage"
-	PutRoleActingPermissionsInputPermissionKeysDatasourceConnect       PutRoleActingPermissionsInputPermissionKeys = "datasource.connect"
-	PutRoleActingPermissionsInputPermissionKeysDatasourceMap           PutRoleActingPermissionsInputPermissionKeys = "datasource.map"
+	PutRoleActingPermissionsInputPermissionKeysCreativeUse             PutRoleActingPermissionsInputPermissionKeys = "creative.use"
+	PutRoleActingPermissionsInputPermissionKeysDatasourceManage        PutRoleActingPermissionsInputPermissionKeys = "datasource.manage"
 	PutRoleActingPermissionsInputPermissionKeysDatasourceRead          PutRoleActingPermissionsInputPermissionKeys = "datasource.read"
+	PutRoleActingPermissionsInputPermissionKeysFeeManage               PutRoleActingPermissionsInputPermissionKeys = "fee.manage"
+	PutRoleActingPermissionsInputPermissionKeysFeeRead                 PutRoleActingPermissionsInputPermissionKeys = "fee.read"
 	PutRoleActingPermissionsInputPermissionKeysLevel1Archive           PutRoleActingPermissionsInputPermissionKeys = "level1.archive"
 	PutRoleActingPermissionsInputPermissionKeysLevel1Create            PutRoleActingPermissionsInputPermissionKeys = "level1.create"
 	PutRoleActingPermissionsInputPermissionKeysLevel1Update            PutRoleActingPermissionsInputPermissionKeys = "level1.update"
@@ -1805,7 +1776,6 @@ const (
 	PutRoleActingPermissionsInputPermissionKeysMediaMixManage          PutRoleActingPermissionsInputPermissionKeys = "media_mix.manage"
 	PutRoleActingPermissionsInputPermissionKeysMediaMixRead            PutRoleActingPermissionsInputPermissionKeys = "media_mix.read"
 	PutRoleActingPermissionsInputPermissionKeysMemberAssignRole        PutRoleActingPermissionsInputPermissionKeys = "member.assign_role"
-	PutRoleActingPermissionsInputPermissionKeysMemberChangeTeam        PutRoleActingPermissionsInputPermissionKeys = "member.change_team"
 	PutRoleActingPermissionsInputPermissionKeysMemberInvite            PutRoleActingPermissionsInputPermissionKeys = "member.invite"
 	PutRoleActingPermissionsInputPermissionKeysMemberRead              PutRoleActingPermissionsInputPermissionKeys = "member.read"
 	PutRoleActingPermissionsInputPermissionKeysMemberRemove            PutRoleActingPermissionsInputPermissionKeys = "member.remove"
@@ -1822,6 +1792,7 @@ const (
 	PutRoleActingPermissionsInputPermissionKeysShareLinkCreate         PutRoleActingPermissionsInputPermissionKeys = "share_link.create"
 	PutRoleActingPermissionsInputPermissionKeysShareLinkReadLog        PutRoleActingPermissionsInputPermissionKeys = "share_link.read_log"
 	PutRoleActingPermissionsInputPermissionKeysShareLinkRevoke         PutRoleActingPermissionsInputPermissionKeys = "share_link.revoke"
+	PutRoleActingPermissionsInputPermissionKeysStorageManage           PutRoleActingPermissionsInputPermissionKeys = "storage.manage"
 	PutRoleActingPermissionsInputPermissionKeysTargetManage            PutRoleActingPermissionsInputPermissionKeys = "target.manage"
 	PutRoleActingPermissionsInputPermissionKeysTeamCreate              PutRoleActingPermissionsInputPermissionKeys = "team.create"
 	PutRoleActingPermissionsInputPermissionKeysTeamDelete              PutRoleActingPermissionsInputPermissionKeys = "team.delete"
@@ -1829,16 +1800,15 @@ const (
 	PutRoleActingPermissionsInputPermissionKeysTeamUpdate              PutRoleActingPermissionsInputPermissionKeys = "team.update"
 	PutRoleActingPermissionsInputPermissionKeysTenantOwnershipTransfer PutRoleActingPermissionsInputPermissionKeys = "tenant.ownership_transfer"
 	PutRoleActingPermissionsInputPermissionKeysTenantSettingsManage    PutRoleActingPermissionsInputPermissionKeys = "tenant.settings_manage"
-	PutRoleActingPermissionsInputPermissionKeysWorkflowManage          PutRoleActingPermissionsInputPermissionKeys = "workflow.manage"
 	PutRoleActingPermissionsInputPermissionKeysWorkflowRead            PutRoleActingPermissionsInputPermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the PutRoleActingPermissionsInputPermissionKeys enum.
 func (e PutRoleActingPermissionsInputPermissionKeys) Valid() bool {
 	switch e {
-	case PutRoleActingPermissionsInputPermissionKeysAbtestManage:
+	case PutRoleActingPermissionsInputPermissionKeysAdAssetManage:
 		return true
-	case PutRoleActingPermissionsInputPermissionKeysAbtestRead:
+	case PutRoleActingPermissionsInputPermissionKeysAdControlManage:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysAlertManage:
 		return true
@@ -1852,13 +1822,15 @@ func (e PutRoleActingPermissionsInputPermissionKeys) Valid() bool {
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysBudgetManage:
 		return true
-	case PutRoleActingPermissionsInputPermissionKeysDashboardManage:
+	case PutRoleActingPermissionsInputPermissionKeysCreativeUse:
 		return true
-	case PutRoleActingPermissionsInputPermissionKeysDatasourceConnect:
-		return true
-	case PutRoleActingPermissionsInputPermissionKeysDatasourceMap:
+	case PutRoleActingPermissionsInputPermissionKeysDatasourceManage:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysDatasourceRead:
+		return true
+	case PutRoleActingPermissionsInputPermissionKeysFeeManage:
+		return true
+	case PutRoleActingPermissionsInputPermissionKeysFeeRead:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysLevel1Archive:
 		return true
@@ -1883,8 +1855,6 @@ func (e PutRoleActingPermissionsInputPermissionKeys) Valid() bool {
 	case PutRoleActingPermissionsInputPermissionKeysMediaMixRead:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysMemberAssignRole:
-		return true
-	case PutRoleActingPermissionsInputPermissionKeysMemberChangeTeam:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysMemberInvite:
 		return true
@@ -1918,6 +1888,8 @@ func (e PutRoleActingPermissionsInputPermissionKeys) Valid() bool {
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysShareLinkRevoke:
 		return true
+	case PutRoleActingPermissionsInputPermissionKeysStorageManage:
+		return true
 	case PutRoleActingPermissionsInputPermissionKeysTargetManage:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysTeamCreate:
@@ -1931,8 +1903,6 @@ func (e PutRoleActingPermissionsInputPermissionKeys) Valid() bool {
 	case PutRoleActingPermissionsInputPermissionKeysTenantOwnershipTransfer:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysTenantSettingsManage:
-		return true
-	case PutRoleActingPermissionsInputPermissionKeysWorkflowManage:
 		return true
 	case PutRoleActingPermissionsInputPermissionKeysWorkflowRead:
 		return true
@@ -2114,18 +2084,19 @@ func (e RiskLevel) Valid() bool {
 
 // Defines values for RoleActingPermissionsOutputPermissionKeys.
 const (
-	RoleActingPermissionsOutputPermissionKeysAbtestManage            RoleActingPermissionsOutputPermissionKeys = "abtest.manage"
-	RoleActingPermissionsOutputPermissionKeysAbtestRead              RoleActingPermissionsOutputPermissionKeys = "abtest.read"
+	RoleActingPermissionsOutputPermissionKeysAdAssetManage           RoleActingPermissionsOutputPermissionKeys = "ad_asset.manage"
+	RoleActingPermissionsOutputPermissionKeysAdControlManage         RoleActingPermissionsOutputPermissionKeys = "ad_control.manage"
 	RoleActingPermissionsOutputPermissionKeysAlertManage             RoleActingPermissionsOutputPermissionKeys = "alert.manage"
 	RoleActingPermissionsOutputPermissionKeysAlertRead               RoleActingPermissionsOutputPermissionKeys = "alert.read"
 	RoleActingPermissionsOutputPermissionKeysApprovalApprove         RoleActingPermissionsOutputPermissionKeys = "approval.approve"
 	RoleActingPermissionsOutputPermissionKeysApprovalRead            RoleActingPermissionsOutputPermissionKeys = "approval.read"
 	RoleActingPermissionsOutputPermissionKeysAuditRead               RoleActingPermissionsOutputPermissionKeys = "audit.read"
 	RoleActingPermissionsOutputPermissionKeysBudgetManage            RoleActingPermissionsOutputPermissionKeys = "budget.manage"
-	RoleActingPermissionsOutputPermissionKeysDashboardManage         RoleActingPermissionsOutputPermissionKeys = "dashboard.manage"
-	RoleActingPermissionsOutputPermissionKeysDatasourceConnect       RoleActingPermissionsOutputPermissionKeys = "datasource.connect"
-	RoleActingPermissionsOutputPermissionKeysDatasourceMap           RoleActingPermissionsOutputPermissionKeys = "datasource.map"
+	RoleActingPermissionsOutputPermissionKeysCreativeUse             RoleActingPermissionsOutputPermissionKeys = "creative.use"
+	RoleActingPermissionsOutputPermissionKeysDatasourceManage        RoleActingPermissionsOutputPermissionKeys = "datasource.manage"
 	RoleActingPermissionsOutputPermissionKeysDatasourceRead          RoleActingPermissionsOutputPermissionKeys = "datasource.read"
+	RoleActingPermissionsOutputPermissionKeysFeeManage               RoleActingPermissionsOutputPermissionKeys = "fee.manage"
+	RoleActingPermissionsOutputPermissionKeysFeeRead                 RoleActingPermissionsOutputPermissionKeys = "fee.read"
 	RoleActingPermissionsOutputPermissionKeysLevel1Archive           RoleActingPermissionsOutputPermissionKeys = "level1.archive"
 	RoleActingPermissionsOutputPermissionKeysLevel1Create            RoleActingPermissionsOutputPermissionKeys = "level1.create"
 	RoleActingPermissionsOutputPermissionKeysLevel1Update            RoleActingPermissionsOutputPermissionKeys = "level1.update"
@@ -2138,7 +2109,6 @@ const (
 	RoleActingPermissionsOutputPermissionKeysMediaMixManage          RoleActingPermissionsOutputPermissionKeys = "media_mix.manage"
 	RoleActingPermissionsOutputPermissionKeysMediaMixRead            RoleActingPermissionsOutputPermissionKeys = "media_mix.read"
 	RoleActingPermissionsOutputPermissionKeysMemberAssignRole        RoleActingPermissionsOutputPermissionKeys = "member.assign_role"
-	RoleActingPermissionsOutputPermissionKeysMemberChangeTeam        RoleActingPermissionsOutputPermissionKeys = "member.change_team"
 	RoleActingPermissionsOutputPermissionKeysMemberInvite            RoleActingPermissionsOutputPermissionKeys = "member.invite"
 	RoleActingPermissionsOutputPermissionKeysMemberRead              RoleActingPermissionsOutputPermissionKeys = "member.read"
 	RoleActingPermissionsOutputPermissionKeysMemberRemove            RoleActingPermissionsOutputPermissionKeys = "member.remove"
@@ -2155,6 +2125,7 @@ const (
 	RoleActingPermissionsOutputPermissionKeysShareLinkCreate         RoleActingPermissionsOutputPermissionKeys = "share_link.create"
 	RoleActingPermissionsOutputPermissionKeysShareLinkReadLog        RoleActingPermissionsOutputPermissionKeys = "share_link.read_log"
 	RoleActingPermissionsOutputPermissionKeysShareLinkRevoke         RoleActingPermissionsOutputPermissionKeys = "share_link.revoke"
+	RoleActingPermissionsOutputPermissionKeysStorageManage           RoleActingPermissionsOutputPermissionKeys = "storage.manage"
 	RoleActingPermissionsOutputPermissionKeysTargetManage            RoleActingPermissionsOutputPermissionKeys = "target.manage"
 	RoleActingPermissionsOutputPermissionKeysTeamCreate              RoleActingPermissionsOutputPermissionKeys = "team.create"
 	RoleActingPermissionsOutputPermissionKeysTeamDelete              RoleActingPermissionsOutputPermissionKeys = "team.delete"
@@ -2162,16 +2133,15 @@ const (
 	RoleActingPermissionsOutputPermissionKeysTeamUpdate              RoleActingPermissionsOutputPermissionKeys = "team.update"
 	RoleActingPermissionsOutputPermissionKeysTenantOwnershipTransfer RoleActingPermissionsOutputPermissionKeys = "tenant.ownership_transfer"
 	RoleActingPermissionsOutputPermissionKeysTenantSettingsManage    RoleActingPermissionsOutputPermissionKeys = "tenant.settings_manage"
-	RoleActingPermissionsOutputPermissionKeysWorkflowManage          RoleActingPermissionsOutputPermissionKeys = "workflow.manage"
 	RoleActingPermissionsOutputPermissionKeysWorkflowRead            RoleActingPermissionsOutputPermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the RoleActingPermissionsOutputPermissionKeys enum.
 func (e RoleActingPermissionsOutputPermissionKeys) Valid() bool {
 	switch e {
-	case RoleActingPermissionsOutputPermissionKeysAbtestManage:
+	case RoleActingPermissionsOutputPermissionKeysAdAssetManage:
 		return true
-	case RoleActingPermissionsOutputPermissionKeysAbtestRead:
+	case RoleActingPermissionsOutputPermissionKeysAdControlManage:
 		return true
 	case RoleActingPermissionsOutputPermissionKeysAlertManage:
 		return true
@@ -2185,13 +2155,15 @@ func (e RoleActingPermissionsOutputPermissionKeys) Valid() bool {
 		return true
 	case RoleActingPermissionsOutputPermissionKeysBudgetManage:
 		return true
-	case RoleActingPermissionsOutputPermissionKeysDashboardManage:
+	case RoleActingPermissionsOutputPermissionKeysCreativeUse:
 		return true
-	case RoleActingPermissionsOutputPermissionKeysDatasourceConnect:
-		return true
-	case RoleActingPermissionsOutputPermissionKeysDatasourceMap:
+	case RoleActingPermissionsOutputPermissionKeysDatasourceManage:
 		return true
 	case RoleActingPermissionsOutputPermissionKeysDatasourceRead:
+		return true
+	case RoleActingPermissionsOutputPermissionKeysFeeManage:
+		return true
+	case RoleActingPermissionsOutputPermissionKeysFeeRead:
 		return true
 	case RoleActingPermissionsOutputPermissionKeysLevel1Archive:
 		return true
@@ -2216,8 +2188,6 @@ func (e RoleActingPermissionsOutputPermissionKeys) Valid() bool {
 	case RoleActingPermissionsOutputPermissionKeysMediaMixRead:
 		return true
 	case RoleActingPermissionsOutputPermissionKeysMemberAssignRole:
-		return true
-	case RoleActingPermissionsOutputPermissionKeysMemberChangeTeam:
 		return true
 	case RoleActingPermissionsOutputPermissionKeysMemberInvite:
 		return true
@@ -2251,6 +2221,8 @@ func (e RoleActingPermissionsOutputPermissionKeys) Valid() bool {
 		return true
 	case RoleActingPermissionsOutputPermissionKeysShareLinkRevoke:
 		return true
+	case RoleActingPermissionsOutputPermissionKeysStorageManage:
+		return true
 	case RoleActingPermissionsOutputPermissionKeysTargetManage:
 		return true
 	case RoleActingPermissionsOutputPermissionKeysTeamCreate:
@@ -2265,8 +2237,6 @@ func (e RoleActingPermissionsOutputPermissionKeys) Valid() bool {
 		return true
 	case RoleActingPermissionsOutputPermissionKeysTenantSettingsManage:
 		return true
-	case RoleActingPermissionsOutputPermissionKeysWorkflowManage:
-		return true
 	case RoleActingPermissionsOutputPermissionKeysWorkflowRead:
 		return true
 	default:
@@ -2276,18 +2246,19 @@ func (e RoleActingPermissionsOutputPermissionKeys) Valid() bool {
 
 // Defines values for RoleOutputPermissionKeys.
 const (
-	RoleOutputPermissionKeysAbtestManage            RoleOutputPermissionKeys = "abtest.manage"
-	RoleOutputPermissionKeysAbtestRead              RoleOutputPermissionKeys = "abtest.read"
+	RoleOutputPermissionKeysAdAssetManage           RoleOutputPermissionKeys = "ad_asset.manage"
+	RoleOutputPermissionKeysAdControlManage         RoleOutputPermissionKeys = "ad_control.manage"
 	RoleOutputPermissionKeysAlertManage             RoleOutputPermissionKeys = "alert.manage"
 	RoleOutputPermissionKeysAlertRead               RoleOutputPermissionKeys = "alert.read"
 	RoleOutputPermissionKeysApprovalApprove         RoleOutputPermissionKeys = "approval.approve"
 	RoleOutputPermissionKeysApprovalRead            RoleOutputPermissionKeys = "approval.read"
 	RoleOutputPermissionKeysAuditRead               RoleOutputPermissionKeys = "audit.read"
 	RoleOutputPermissionKeysBudgetManage            RoleOutputPermissionKeys = "budget.manage"
-	RoleOutputPermissionKeysDashboardManage         RoleOutputPermissionKeys = "dashboard.manage"
-	RoleOutputPermissionKeysDatasourceConnect       RoleOutputPermissionKeys = "datasource.connect"
-	RoleOutputPermissionKeysDatasourceMap           RoleOutputPermissionKeys = "datasource.map"
+	RoleOutputPermissionKeysCreativeUse             RoleOutputPermissionKeys = "creative.use"
+	RoleOutputPermissionKeysDatasourceManage        RoleOutputPermissionKeys = "datasource.manage"
 	RoleOutputPermissionKeysDatasourceRead          RoleOutputPermissionKeys = "datasource.read"
+	RoleOutputPermissionKeysFeeManage               RoleOutputPermissionKeys = "fee.manage"
+	RoleOutputPermissionKeysFeeRead                 RoleOutputPermissionKeys = "fee.read"
 	RoleOutputPermissionKeysLevel1Archive           RoleOutputPermissionKeys = "level1.archive"
 	RoleOutputPermissionKeysLevel1Create            RoleOutputPermissionKeys = "level1.create"
 	RoleOutputPermissionKeysLevel1Update            RoleOutputPermissionKeys = "level1.update"
@@ -2300,7 +2271,6 @@ const (
 	RoleOutputPermissionKeysMediaMixManage          RoleOutputPermissionKeys = "media_mix.manage"
 	RoleOutputPermissionKeysMediaMixRead            RoleOutputPermissionKeys = "media_mix.read"
 	RoleOutputPermissionKeysMemberAssignRole        RoleOutputPermissionKeys = "member.assign_role"
-	RoleOutputPermissionKeysMemberChangeTeam        RoleOutputPermissionKeys = "member.change_team"
 	RoleOutputPermissionKeysMemberInvite            RoleOutputPermissionKeys = "member.invite"
 	RoleOutputPermissionKeysMemberRead              RoleOutputPermissionKeys = "member.read"
 	RoleOutputPermissionKeysMemberRemove            RoleOutputPermissionKeys = "member.remove"
@@ -2317,6 +2287,7 @@ const (
 	RoleOutputPermissionKeysShareLinkCreate         RoleOutputPermissionKeys = "share_link.create"
 	RoleOutputPermissionKeysShareLinkReadLog        RoleOutputPermissionKeys = "share_link.read_log"
 	RoleOutputPermissionKeysShareLinkRevoke         RoleOutputPermissionKeys = "share_link.revoke"
+	RoleOutputPermissionKeysStorageManage           RoleOutputPermissionKeys = "storage.manage"
 	RoleOutputPermissionKeysTargetManage            RoleOutputPermissionKeys = "target.manage"
 	RoleOutputPermissionKeysTeamCreate              RoleOutputPermissionKeys = "team.create"
 	RoleOutputPermissionKeysTeamDelete              RoleOutputPermissionKeys = "team.delete"
@@ -2324,16 +2295,15 @@ const (
 	RoleOutputPermissionKeysTeamUpdate              RoleOutputPermissionKeys = "team.update"
 	RoleOutputPermissionKeysTenantOwnershipTransfer RoleOutputPermissionKeys = "tenant.ownership_transfer"
 	RoleOutputPermissionKeysTenantSettingsManage    RoleOutputPermissionKeys = "tenant.settings_manage"
-	RoleOutputPermissionKeysWorkflowManage          RoleOutputPermissionKeys = "workflow.manage"
 	RoleOutputPermissionKeysWorkflowRead            RoleOutputPermissionKeys = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the RoleOutputPermissionKeys enum.
 func (e RoleOutputPermissionKeys) Valid() bool {
 	switch e {
-	case RoleOutputPermissionKeysAbtestManage:
+	case RoleOutputPermissionKeysAdAssetManage:
 		return true
-	case RoleOutputPermissionKeysAbtestRead:
+	case RoleOutputPermissionKeysAdControlManage:
 		return true
 	case RoleOutputPermissionKeysAlertManage:
 		return true
@@ -2347,13 +2317,15 @@ func (e RoleOutputPermissionKeys) Valid() bool {
 		return true
 	case RoleOutputPermissionKeysBudgetManage:
 		return true
-	case RoleOutputPermissionKeysDashboardManage:
+	case RoleOutputPermissionKeysCreativeUse:
 		return true
-	case RoleOutputPermissionKeysDatasourceConnect:
-		return true
-	case RoleOutputPermissionKeysDatasourceMap:
+	case RoleOutputPermissionKeysDatasourceManage:
 		return true
 	case RoleOutputPermissionKeysDatasourceRead:
+		return true
+	case RoleOutputPermissionKeysFeeManage:
+		return true
+	case RoleOutputPermissionKeysFeeRead:
 		return true
 	case RoleOutputPermissionKeysLevel1Archive:
 		return true
@@ -2378,8 +2350,6 @@ func (e RoleOutputPermissionKeys) Valid() bool {
 	case RoleOutputPermissionKeysMediaMixRead:
 		return true
 	case RoleOutputPermissionKeysMemberAssignRole:
-		return true
-	case RoleOutputPermissionKeysMemberChangeTeam:
 		return true
 	case RoleOutputPermissionKeysMemberInvite:
 		return true
@@ -2413,6 +2383,8 @@ func (e RoleOutputPermissionKeys) Valid() bool {
 		return true
 	case RoleOutputPermissionKeysShareLinkRevoke:
 		return true
+	case RoleOutputPermissionKeysStorageManage:
+		return true
 	case RoleOutputPermissionKeysTargetManage:
 		return true
 	case RoleOutputPermissionKeysTeamCreate:
@@ -2426,8 +2398,6 @@ func (e RoleOutputPermissionKeys) Valid() bool {
 	case RoleOutputPermissionKeysTenantOwnershipTransfer:
 		return true
 	case RoleOutputPermissionKeysTenantSettingsManage:
-		return true
-	case RoleOutputPermissionKeysWorkflowManage:
 		return true
 	case RoleOutputPermissionKeysWorkflowRead:
 		return true
@@ -2597,18 +2567,19 @@ func (e UiBundle) Valid() bool {
 
 // Defines values for ExplainParamsPermission.
 const (
-	ExplainParamsPermissionAbtestManage            ExplainParamsPermission = "abtest.manage"
-	ExplainParamsPermissionAbtestRead              ExplainParamsPermission = "abtest.read"
+	ExplainParamsPermissionAdAssetManage           ExplainParamsPermission = "ad_asset.manage"
+	ExplainParamsPermissionAdControlManage         ExplainParamsPermission = "ad_control.manage"
 	ExplainParamsPermissionAlertManage             ExplainParamsPermission = "alert.manage"
 	ExplainParamsPermissionAlertRead               ExplainParamsPermission = "alert.read"
 	ExplainParamsPermissionApprovalApprove         ExplainParamsPermission = "approval.approve"
 	ExplainParamsPermissionApprovalRead            ExplainParamsPermission = "approval.read"
 	ExplainParamsPermissionAuditRead               ExplainParamsPermission = "audit.read"
 	ExplainParamsPermissionBudgetManage            ExplainParamsPermission = "budget.manage"
-	ExplainParamsPermissionDashboardManage         ExplainParamsPermission = "dashboard.manage"
-	ExplainParamsPermissionDatasourceConnect       ExplainParamsPermission = "datasource.connect"
-	ExplainParamsPermissionDatasourceMap           ExplainParamsPermission = "datasource.map"
+	ExplainParamsPermissionCreativeUse             ExplainParamsPermission = "creative.use"
+	ExplainParamsPermissionDatasourceManage        ExplainParamsPermission = "datasource.manage"
 	ExplainParamsPermissionDatasourceRead          ExplainParamsPermission = "datasource.read"
+	ExplainParamsPermissionFeeManage               ExplainParamsPermission = "fee.manage"
+	ExplainParamsPermissionFeeRead                 ExplainParamsPermission = "fee.read"
 	ExplainParamsPermissionLevel1Archive           ExplainParamsPermission = "level1.archive"
 	ExplainParamsPermissionLevel1Create            ExplainParamsPermission = "level1.create"
 	ExplainParamsPermissionLevel1Update            ExplainParamsPermission = "level1.update"
@@ -2621,7 +2592,6 @@ const (
 	ExplainParamsPermissionMediaMixManage          ExplainParamsPermission = "media_mix.manage"
 	ExplainParamsPermissionMediaMixRead            ExplainParamsPermission = "media_mix.read"
 	ExplainParamsPermissionMemberAssignRole        ExplainParamsPermission = "member.assign_role"
-	ExplainParamsPermissionMemberChangeTeam        ExplainParamsPermission = "member.change_team"
 	ExplainParamsPermissionMemberInvite            ExplainParamsPermission = "member.invite"
 	ExplainParamsPermissionMemberRead              ExplainParamsPermission = "member.read"
 	ExplainParamsPermissionMemberRemove            ExplainParamsPermission = "member.remove"
@@ -2638,6 +2608,7 @@ const (
 	ExplainParamsPermissionShareLinkCreate         ExplainParamsPermission = "share_link.create"
 	ExplainParamsPermissionShareLinkReadLog        ExplainParamsPermission = "share_link.read_log"
 	ExplainParamsPermissionShareLinkRevoke         ExplainParamsPermission = "share_link.revoke"
+	ExplainParamsPermissionStorageManage           ExplainParamsPermission = "storage.manage"
 	ExplainParamsPermissionTargetManage            ExplainParamsPermission = "target.manage"
 	ExplainParamsPermissionTeamCreate              ExplainParamsPermission = "team.create"
 	ExplainParamsPermissionTeamDelete              ExplainParamsPermission = "team.delete"
@@ -2645,16 +2616,15 @@ const (
 	ExplainParamsPermissionTeamUpdate              ExplainParamsPermission = "team.update"
 	ExplainParamsPermissionTenantOwnershipTransfer ExplainParamsPermission = "tenant.ownership_transfer"
 	ExplainParamsPermissionTenantSettingsManage    ExplainParamsPermission = "tenant.settings_manage"
-	ExplainParamsPermissionWorkflowManage          ExplainParamsPermission = "workflow.manage"
 	ExplainParamsPermissionWorkflowRead            ExplainParamsPermission = "workflow.read"
 )
 
 // Valid indicates whether the value is a known member of the ExplainParamsPermission enum.
 func (e ExplainParamsPermission) Valid() bool {
 	switch e {
-	case ExplainParamsPermissionAbtestManage:
+	case ExplainParamsPermissionAdAssetManage:
 		return true
-	case ExplainParamsPermissionAbtestRead:
+	case ExplainParamsPermissionAdControlManage:
 		return true
 	case ExplainParamsPermissionAlertManage:
 		return true
@@ -2668,13 +2638,15 @@ func (e ExplainParamsPermission) Valid() bool {
 		return true
 	case ExplainParamsPermissionBudgetManage:
 		return true
-	case ExplainParamsPermissionDashboardManage:
+	case ExplainParamsPermissionCreativeUse:
 		return true
-	case ExplainParamsPermissionDatasourceConnect:
-		return true
-	case ExplainParamsPermissionDatasourceMap:
+	case ExplainParamsPermissionDatasourceManage:
 		return true
 	case ExplainParamsPermissionDatasourceRead:
+		return true
+	case ExplainParamsPermissionFeeManage:
+		return true
+	case ExplainParamsPermissionFeeRead:
 		return true
 	case ExplainParamsPermissionLevel1Archive:
 		return true
@@ -2699,8 +2671,6 @@ func (e ExplainParamsPermission) Valid() bool {
 	case ExplainParamsPermissionMediaMixRead:
 		return true
 	case ExplainParamsPermissionMemberAssignRole:
-		return true
-	case ExplainParamsPermissionMemberChangeTeam:
 		return true
 	case ExplainParamsPermissionMemberInvite:
 		return true
@@ -2734,6 +2704,8 @@ func (e ExplainParamsPermission) Valid() bool {
 		return true
 	case ExplainParamsPermissionShareLinkRevoke:
 		return true
+	case ExplainParamsPermissionStorageManage:
+		return true
 	case ExplainParamsPermissionTargetManage:
 		return true
 	case ExplainParamsPermissionTeamCreate:
@@ -2748,9 +2720,28 @@ func (e ExplainParamsPermission) Valid() bool {
 		return true
 	case ExplainParamsPermissionTenantSettingsManage:
 		return true
-	case ExplainParamsPermissionWorkflowManage:
-		return true
 	case ExplainParamsPermissionWorkflowRead:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListAdControlObjectsRouteParamsLevel.
+const (
+	ListAdControlObjectsRouteParamsLevelAd       ListAdControlObjectsRouteParamsLevel = "ad"
+	ListAdControlObjectsRouteParamsLevelAdset    ListAdControlObjectsRouteParamsLevel = "adset"
+	ListAdControlObjectsRouteParamsLevelCampaign ListAdControlObjectsRouteParamsLevel = "campaign"
+)
+
+// Valid indicates whether the value is a known member of the ListAdControlObjectsRouteParamsLevel enum.
+func (e ListAdControlObjectsRouteParamsLevel) Valid() bool {
+	switch e {
+	case ListAdControlObjectsRouteParamsLevelAd:
+		return true
+	case ListAdControlObjectsRouteParamsLevelAdset:
+		return true
+	case ListAdControlObjectsRouteParamsLevelCampaign:
 		return true
 	default:
 		return false
@@ -2759,19 +2750,19 @@ func (e ExplainParamsPermission) Valid() bool {
 
 // Defines values for GetCollectionStatusParamsRange.
 const (
-	GetCollectionStatusParamsRangeN1y  GetCollectionStatusParamsRange = "1y"
-	GetCollectionStatusParamsRangeN30d GetCollectionStatusParamsRange = "30d"
-	GetCollectionStatusParamsRangeN90d GetCollectionStatusParamsRange = "90d"
+	N1y  GetCollectionStatusParamsRange = "1y"
+	N30d GetCollectionStatusParamsRange = "30d"
+	N90d GetCollectionStatusParamsRange = "90d"
 )
 
 // Valid indicates whether the value is a known member of the GetCollectionStatusParamsRange enum.
 func (e GetCollectionStatusParamsRange) Valid() bool {
 	switch e {
-	case GetCollectionStatusParamsRangeN1y:
+	case N1y:
 		return true
-	case GetCollectionStatusParamsRangeN30d:
+	case N30d:
 		return true
-	case GetCollectionStatusParamsRangeN90d:
+	case N90d:
 		return true
 	default:
 		return false
@@ -2802,71 +2793,53 @@ func (e GetDataUploadHistoryParamsStatus) Valid() bool {
 	}
 }
 
-// Defines values for GetMetaAdDailyRouteParamsPeriod.
-const (
-	GetMetaAdDailyRouteParamsPeriodN28d GetMetaAdDailyRouteParamsPeriod = "28d"
-	GetMetaAdDailyRouteParamsPeriodN7d  GetMetaAdDailyRouteParamsPeriod = "7d"
-	GetMetaAdDailyRouteParamsPeriodN90d GetMetaAdDailyRouteParamsPeriod = "90d"
-)
-
-// Valid indicates whether the value is a known member of the GetMetaAdDailyRouteParamsPeriod enum.
-func (e GetMetaAdDailyRouteParamsPeriod) Valid() bool {
-	switch e {
-	case GetMetaAdDailyRouteParamsPeriodN28d:
-		return true
-	case GetMetaAdDailyRouteParamsPeriodN7d:
-		return true
-	case GetMetaAdDailyRouteParamsPeriodN90d:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetMetaPageInsightsRouteParamsPeriod.
-const (
-	GetMetaPageInsightsRouteParamsPeriodN28d GetMetaPageInsightsRouteParamsPeriod = "28d"
-	GetMetaPageInsightsRouteParamsPeriodN7d  GetMetaPageInsightsRouteParamsPeriod = "7d"
-	GetMetaPageInsightsRouteParamsPeriodN90d GetMetaPageInsightsRouteParamsPeriod = "90d"
-)
-
-// Valid indicates whether the value is a known member of the GetMetaPageInsightsRouteParamsPeriod enum.
-func (e GetMetaPageInsightsRouteParamsPeriod) Valid() bool {
-	switch e {
-	case GetMetaPageInsightsRouteParamsPeriodN28d:
-		return true
-	case GetMetaPageInsightsRouteParamsPeriodN7d:
-		return true
-	case GetMetaPageInsightsRouteParamsPeriodN90d:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetMetaInstagramInsightsRouteParamsPeriod.
-const (
-	GetMetaInstagramInsightsRouteParamsPeriodN28d GetMetaInstagramInsightsRouteParamsPeriod = "28d"
-	GetMetaInstagramInsightsRouteParamsPeriodN7d  GetMetaInstagramInsightsRouteParamsPeriod = "7d"
-	GetMetaInstagramInsightsRouteParamsPeriodN90d GetMetaInstagramInsightsRouteParamsPeriod = "90d"
-)
-
-// Valid indicates whether the value is a known member of the GetMetaInstagramInsightsRouteParamsPeriod enum.
-func (e GetMetaInstagramInsightsRouteParamsPeriod) Valid() bool {
-	switch e {
-	case GetMetaInstagramInsightsRouteParamsPeriodN28d:
-		return true
-	case GetMetaInstagramInsightsRouteParamsPeriodN7d:
-		return true
-	case GetMetaInstagramInsightsRouteParamsPeriodN90d:
-		return true
-	default:
-		return false
-	}
-}
-
 // ActingTier defines model for ActingTier.
 type ActingTier string
+
+// AdControlError defines model for AdControlError.
+type AdControlError struct {
+	ConnId  *int                `json:"conn_id,omitempty"`
+	Media   AdControlErrorMedia `json:"media"`
+	Message string              `json:"message"`
+}
+
+// AdControlErrorMedia defines model for AdControlError.Media.
+type AdControlErrorMedia string
+
+// AdControlObject defines model for AdControlObject.
+type AdControlObject struct {
+	AccountName     *string              `json:"account_name,omitempty"`
+	AdsetName       *string              `json:"adset_name,omitempty"`
+	CampaignName    *string              `json:"campaign_name,omitempty"`
+	CanToggle       bool                 `json:"can_toggle"`
+	Clicks          int                  `json:"clicks"`
+	ConnId          int                  `json:"conn_id"`
+	Conversions     float32              `json:"conversions"`
+	Currency        *string              `json:"currency,omitempty"`
+	EffectiveStatus *string              `json:"effective_status,omitempty"`
+	EndTime         *string              `json:"end_time,omitempty"`
+	Id              string               `json:"id"`
+	Impressions     int                  `json:"impressions"`
+	Level           AdControlObjectLevel `json:"level"`
+	Media           AdControlObjectMedia `json:"media"`
+	Name            string               `json:"name"`
+	Reach           *int                 `json:"reach,omitempty"`
+	Spend           string               `json:"spend"`
+	Status          string               `json:"status"`
+}
+
+// AdControlObjectLevel defines model for AdControlObject.Level.
+type AdControlObjectLevel string
+
+// AdControlObjectMedia defines model for AdControlObject.Media.
+type AdControlObjectMedia string
+
+// AdControlObjectsResponse defines model for AdControlObjectsResponse.
+type AdControlObjectsResponse struct {
+	Errors    []AdControlError  `json:"errors"`
+	Items     []AdControlObject `json:"items"`
+	Truncated bool              `json:"truncated"`
+}
 
 // ApprovalFilingInput defines model for ApprovalFilingInput.
 type ApprovalFilingInput struct {
@@ -3003,12 +2976,10 @@ type BrandType string
 
 // CollectionAlert defines model for CollectionAlert.
 type CollectionAlert struct {
-	ConnectionId  int                 `json:"connection_id"`
-	LastDataDate  *openapi_types.Date `json:"last_data_date,omitempty"`
-	Media         string              `json:"media"`
-	Since         *time.Time          `json:"since,omitempty"`
-	ThresholdDays *int                `json:"threshold_days,omitempty"`
-	Type          CollectionAlertType `json:"type"`
+	Dates   []openapi_types.Date `json:"dates"`
+	LogoUrl *string              `json:"logo_url,omitempty"`
+	Media   string               `json:"media"`
+	Type    CollectionAlertType  `json:"type"`
 }
 
 // CollectionAlertType defines model for CollectionAlert.Type.
@@ -3032,6 +3003,7 @@ type CollectionStatusDayStatus string
 // CollectionStatusMedia defines model for CollectionStatusMedia.
 type CollectionStatusMedia struct {
 	Days    []CollectionStatusDay          `json:"days"`
+	LogoUrl *string                        `json:"logo_url,omitempty"`
 	Media   string                         `json:"media"`
 	Methods []CollectionStatusMediaMethods `json:"methods"`
 }
@@ -3161,6 +3133,9 @@ type ExtendedBindingsOutput struct {
 	Items []BindingOutput `json:"items"`
 }
 
+// Feature defines model for Feature.
+type Feature string
+
 // FeatureDisabledErrorResponse defines model for FeatureDisabledErrorResponse.
 type FeatureDisabledErrorResponse struct {
 	Detail string                             `json:"detail"`
@@ -3181,17 +3156,14 @@ type GetBrandByNameOutput struct {
 
 // GetBrandOutput defines model for GetBrandOutput.
 type GetBrandOutput struct {
-	BrandType       BrandType                       `json:"brand_type"`
-	Country         Country                         `json:"country"`
-	EltTenant       *string                         `json:"elt_tenant,omitempty"`
-	EnabledFeatures []GetBrandOutputEnabledFeatures `json:"enabled_features"`
-	Language        Language                        `json:"language"`
-	Name            string                          `json:"name"`
-	Uid             string                          `json:"uid"`
+	BrandType       BrandType `json:"brand_type"`
+	Country         Country   `json:"country"`
+	EltTenant       *string   `json:"elt_tenant,omitempty"`
+	EnabledFeatures []Feature `json:"enabled_features"`
+	Language        Language  `json:"language"`
+	Name            string    `json:"name"`
+	Uid             string    `json:"uid"`
 }
-
-// GetBrandOutputEnabledFeatures defines model for GetBrandOutput.EnabledFeatures.
-type GetBrandOutputEnabledFeatures string
 
 // GetBrandReportAuthorsOutput defines model for GetBrandReportAuthorsOutput.
 type GetBrandReportAuthorsOutput struct {
@@ -3283,6 +3255,11 @@ type HeldScopeOutput struct {
 // HeldScopeOutputPermissionKeys defines model for HeldScopeOutput.PermissionKeys.
 type HeldScopeOutputPermissionKeys string
 
+// HistoryImportSourcesResponse defines model for HistoryImportSourcesResponse.
+type HistoryImportSourcesResponse struct {
+	Sources []string `json:"sources"`
+}
+
 // InviteAcceptanceStatus defines model for InviteAcceptanceStatus.
 type InviteAcceptanceStatus string
 
@@ -3358,17 +3335,14 @@ type ListBindingOutput struct {
 
 // ListBrandOutput defines model for ListBrandOutput.
 type ListBrandOutput struct {
-	BrandType       BrandType                        `json:"brand_type"`
-	Country         Country                          `json:"country"`
-	EltTenant       *string                          `json:"elt_tenant,omitempty"`
-	EnabledFeatures []ListBrandOutputEnabledFeatures `json:"enabled_features"`
-	Language        Language                         `json:"language"`
-	Name            string                           `json:"name"`
-	Uid             string                           `json:"uid"`
+	BrandType       BrandType `json:"brand_type"`
+	Country         Country   `json:"country"`
+	EltTenant       *string   `json:"elt_tenant,omitempty"`
+	EnabledFeatures []Feature `json:"enabled_features"`
+	Language        Language  `json:"language"`
+	Name            string    `json:"name"`
+	Uid             string    `json:"uid"`
 }
-
-// ListBrandOutputEnabledFeatures defines model for ListBrandOutput.EnabledFeatures.
-type ListBrandOutputEnabledFeatures string
 
 // ListInviteOutput defines model for ListInviteOutput.
 type ListInviteOutput struct {
@@ -3464,7 +3438,9 @@ type MediaConnectionCreateInput struct {
 	AccountRef       *string                `json:"account_ref,omitempty"`
 	Auth             map[string]interface{} `json:"auth"`
 	CalendarTimezone *string                `json:"calendar_timezone,omitempty"`
+	CollectSchedule  *bool                  `json:"collect_schedule,omitempty"`
 	DisplayName      *string                `json:"display_name,omitempty"`
+	ImportHistory    *bool                  `json:"import_history,omitempty"`
 	Source           string                 `json:"source"`
 }
 
@@ -3481,8 +3457,10 @@ type MediaConnectionDryRunResponse struct {
 
 // MediaConnectionErrorDetail defines model for MediaConnectionErrorDetail.
 type MediaConnectionErrorDetail struct {
-	Code    MediaConnectionErrorDetailCode `json:"code"`
-	Message *string                        `json:"message,omitempty"`
+	Code           MediaConnectionErrorDetailCode `json:"code"`
+	ErrorUserMsg   *string                        `json:"error_user_msg,omitempty"`
+	ErrorUserTitle *string                        `json:"error_user_title,omitempty"`
+	Message        *string                        `json:"message,omitempty"`
 }
 
 // MediaConnectionErrorDetailCode defines model for MediaConnectionErrorDetail.Code.
@@ -3506,12 +3484,18 @@ type MediaConnectionLastCollectionFailureCode string
 // MediaConnectionLastCollectionStatus defines model for MediaConnectionLastCollection.Status.
 type MediaConnectionLastCollectionStatus string
 
+// MediaConnectionManualTargetInput defines model for MediaConnectionManualTargetInput.
+type MediaConnectionManualTargetInput struct {
+	TargetId string `json:"target_id"`
+}
+
 // MediaConnectionResponse defines model for MediaConnectionResponse.
 type MediaConnectionResponse struct {
 	AccountRef                *string                        `json:"account_ref,omitempty"`
 	CatalogExcel              *bool                          `json:"catalog_excel,omitempty"`
 	DateColumn                *string                        `json:"date_column,omitempty"`
 	DisplayName               *string                        `json:"display_name,omitempty"`
+	HistoryImportRunning      *bool                          `json:"history_import_running,omitempty"`
 	Id                        int                            `json:"id"`
 	IsOtherSource             *bool                          `json:"is_other_source,omitempty"`
 	Kind                      MediaConnectionResponseKind    `json:"kind"`
@@ -3531,7 +3515,9 @@ type MediaConnectionResponseKind string
 
 // MediaConnectionSessionCompleteInput defines model for MediaConnectionSessionCompleteInput.
 type MediaConnectionSessionCompleteInput struct {
-	TargetIds []string `json:"target_ids"`
+	CollectSchedule *bool    `json:"collect_schedule,omitempty"`
+	ImportHistory   *bool    `json:"import_history,omitempty"`
+	TargetIds       []string `json:"target_ids"`
 }
 
 // MediaConnectionSessionCompleteResponse defines model for MediaConnectionSessionCompleteResponse.
@@ -3588,23 +3574,6 @@ type MetaAdAction struct {
 	Value      string `json:"value"`
 }
 
-// MetaAdDailyResponse defines model for MetaAdDailyResponse.
-type MetaAdDailyResponse struct {
-	FilteredBySource bool                                      `json:"filtered_by_source"`
-	MetricRoles      map[string]MetaAdDailyResponseMetricRoles `json:"metric_roles"`
-	MetricUnits      map[string]*string                        `json:"metric_units"`
-	Period           MetaAdDailyResponsePeriod                 `json:"period"`
-	Series           []MetaInsightSeries                       `json:"series"`
-	Since            string                                    `json:"since"`
-	Until            string                                    `json:"until"`
-}
-
-// MetaAdDailyResponseMetricRoles defines model for MetaAdDailyResponse.MetricRoles.
-type MetaAdDailyResponseMetricRoles string
-
-// MetaAdDailyResponsePeriod defines model for MetaAdDailyResponse.Period.
-type MetaAdDailyResponsePeriod string
-
 // MetaAdInsights defines model for MetaAdInsights.
 type MetaAdInsights struct {
 	AccountCurrency *string         `json:"account_currency,omitempty"`
@@ -3613,6 +3582,32 @@ type MetaAdInsights struct {
 	Impressions     *string         `json:"impressions,omitempty"`
 	Reach           *string         `json:"reach,omitempty"`
 	Spend           *string         `json:"spend,omitempty"`
+}
+
+// MetaAdObjectSnapshot defines model for MetaAdObjectSnapshot.
+type MetaAdObjectSnapshot struct {
+	EffectiveStatus *string `json:"effective_status,omitempty"`
+	Id              string  `json:"id"`
+	Name            *string `json:"name,omitempty"`
+	Status          *string `json:"status,omitempty"`
+}
+
+// MetaAdObjectStatusRequest defines model for MetaAdObjectStatusRequest.
+type MetaAdObjectStatusRequest struct {
+	Level  MetaAdObjectStatusRequestLevel  `json:"level"`
+	Status MetaAdObjectStatusRequestStatus `json:"status"`
+}
+
+// MetaAdObjectStatusRequestLevel defines model for MetaAdObjectStatusRequest.Level.
+type MetaAdObjectStatusRequestLevel string
+
+// MetaAdObjectStatusRequestStatus defines model for MetaAdObjectStatusRequest.Status.
+type MetaAdObjectStatusRequestStatus string
+
+// MetaAdObjectStatusResponse defines model for MetaAdObjectStatusResponse.
+type MetaAdObjectStatusResponse struct {
+	After  MetaAdObjectSnapshot `json:"after"`
+	Before MetaAdObjectSnapshot `json:"before"`
 }
 
 // MetaAdResponse defines model for MetaAdResponse.
@@ -3652,88 +3647,6 @@ type MetaAvailablePageResponse struct {
 	Tasks      *[]string `json:"tasks,omitempty"`
 }
 
-// MetaInsightSeries defines model for MetaInsightSeries.
-type MetaInsightSeries struct {
-	Metric string             `json:"metric"`
-	Values []MetaInsightValue `json:"values"`
-}
-
-// MetaInsightTotal defines model for MetaInsightTotal.
-type MetaInsightTotal struct {
-	Metric string   `json:"metric"`
-	Value  *float32 `json:"value,omitempty"`
-}
-
-// MetaInsightValue defines model for MetaInsightValue.
-type MetaInsightValue struct {
-	Date  string  `json:"date"`
-	Value float32 `json:"value"`
-}
-
-// MetaInsightsResponse defines model for MetaInsightsResponse.
-type MetaInsightsResponse struct {
-	FetchedAt string                     `json:"fetched_at"`
-	Period    MetaInsightsResponsePeriod `json:"period"`
-	Series    []MetaInsightSeries        `json:"series"`
-	Since     string                     `json:"since"`
-	Totals    []MetaInsightTotal         `json:"totals"`
-	Until     string                     `json:"until"`
-}
-
-// MetaInsightsResponsePeriod defines model for MetaInsightsResponse.Period.
-type MetaInsightsResponsePeriod string
-
-// MetaInstagramAccountResponse defines model for MetaInstagramAccountResponse.
-type MetaInstagramAccountResponse struct {
-	ConnectedAt       *string `json:"connected_at,omitempty"`
-	FollowersCount    *int    `json:"followers_count,omitempty"`
-	IgUserId          string  `json:"ig_user_id"`
-	MediaCount        *int    `json:"media_count,omitempty"`
-	Name              *string `json:"name,omitempty"`
-	PageId            string  `json:"page_id"`
-	PageName          string  `json:"page_name"`
-	ProfilePictureUrl *string `json:"profile_picture_url,omitempty"`
-	Username          *string `json:"username,omitempty"`
-}
-
-// MetaInstagramAccountSummary defines model for MetaInstagramAccountSummary.
-type MetaInstagramAccountSummary struct {
-	ConnectedAt       *string `json:"connected_at,omitempty"`
-	IgUserId          string  `json:"ig_user_id"`
-	Name              *string `json:"name,omitempty"`
-	PageId            string  `json:"page_id"`
-	PageName          string  `json:"page_name"`
-	ProfilePictureUrl *string `json:"profile_picture_url,omitempty"`
-	Username          *string `json:"username,omitempty"`
-}
-
-// MetaInstagramMedia defines model for MetaInstagramMedia.
-type MetaInstagramMedia struct {
-	Caption          *string `json:"caption,omitempty"`
-	CommentsCount    *int    `json:"comments_count,omitempty"`
-	LikeCount        *int    `json:"like_count,omitempty"`
-	MediaId          string  `json:"media_id"`
-	MediaProductType *string `json:"media_product_type,omitempty"`
-	MediaType        string  `json:"media_type"`
-	MediaUrl         *string `json:"media_url,omitempty"`
-	Permalink        *string `json:"permalink,omitempty"`
-	ThumbnailUrl     *string `json:"thumbnail_url,omitempty"`
-	Timestamp        *string `json:"timestamp,omitempty"`
-}
-
-// MetaInstagramMediaInsightsResponse defines model for MetaInstagramMediaInsightsResponse.
-type MetaInstagramMediaInsightsResponse struct {
-	MediaId          string             `json:"media_id"`
-	MediaProductType string             `json:"media_product_type"`
-	Totals           []MetaInsightTotal `json:"totals"`
-}
-
-// MetaInstagramMediaResponse defines model for MetaInstagramMediaResponse.
-type MetaInstagramMediaResponse struct {
-	IgUserId string               `json:"ig_user_id"`
-	Media    []MetaInstagramMedia `json:"media"`
-}
-
 // MetaPageDetail defines model for MetaPageDetail.
 type MetaPageDetail struct {
 	Category   *string `json:"category,omitempty"`
@@ -3770,12 +3683,6 @@ type MetaPageResponse struct {
 // MetaPagesConnectRequest defines model for MetaPagesConnectRequest.
 type MetaPagesConnectRequest struct {
 	PageIds []string `json:"page_ids"`
-}
-
-// MetaPostInsightsResponse defines model for MetaPostInsightsResponse.
-type MetaPostInsightsResponse struct {
-	PostId string             `json:"post_id"`
-	Totals []MetaInsightTotal `json:"totals"`
 }
 
 // MyTeamOutput defines model for MyTeamOutput.
@@ -5605,6 +5512,31 @@ type ListExcelMediaCatalog5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
+// ListHistoryImportSources401JSONResponseBody defines parameters for ListHistoryImportSources.
+type ListHistoryImportSources401JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListHistoryImportSources404JSONResponseBody defines parameters for ListHistoryImportSources.
+type ListHistoryImportSources404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListHistoryImportSources422JSONResponseBody defines parameters for ListHistoryImportSources.
+type ListHistoryImportSources422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListHistoryImportSources4XXJSONResponseBody defines parameters for ListHistoryImportSources.
+type ListHistoryImportSources4XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListHistoryImportSources5XXJSONResponseBody defines parameters for ListHistoryImportSources.
+type ListHistoryImportSources5XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
 // GetDailyReportStatus404JSONResponseBody defines parameters for GetDailyReportStatus.
 type GetDailyReportStatus404JSONResponseBody struct {
 	union json.RawMessage
@@ -5723,6 +5655,39 @@ type GetBrand404JSONResponseBody struct {
 
 // GetBrand422JSONResponseBody defines parameters for GetBrand.
 type GetBrand422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListAdControlObjectsRouteParams defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRouteParams struct {
+	Level ListAdControlObjectsRouteParamsLevel `form:"level" json:"level"`
+}
+
+// ListAdControlObjectsRouteParamsLevel defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRouteParamsLevel string
+
+// ListAdControlObjectsRoute401JSONResponseBody defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRoute401JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListAdControlObjectsRoute404JSONResponseBody defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRoute404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListAdControlObjectsRoute422JSONResponseBody defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRoute422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListAdControlObjectsRoute4XXJSONResponseBody defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRoute4XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListAdControlObjectsRoute5XXJSONResponseBody defines parameters for ListAdControlObjectsRoute.
+type ListAdControlObjectsRoute5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -6035,9 +6000,35 @@ type GetMediaConnectionTargets5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
+// AddMediaConnectionManualTarget401JSONResponseBody defines parameters for AddMediaConnectionManualTarget.
+type AddMediaConnectionManualTarget401JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// AddMediaConnectionManualTarget404JSONResponseBody defines parameters for AddMediaConnectionManualTarget.
+type AddMediaConnectionManualTarget404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// AddMediaConnectionManualTarget422JSONResponseBody defines parameters for AddMediaConnectionManualTarget.
+type AddMediaConnectionManualTarget422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// AddMediaConnectionManualTarget4XXJSONResponseBody defines parameters for AddMediaConnectionManualTarget.
+type AddMediaConnectionManualTarget4XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
+// AddMediaConnectionManualTarget5XXJSONResponseBody defines parameters for AddMediaConnectionManualTarget.
+type AddMediaConnectionManualTarget5XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
 // DeleteMediaConnectionParams defines parameters for DeleteMediaConnection.
 type DeleteMediaConnectionParams struct {
 	ConfirmDisplayName *string `form:"confirm_display_name,omitempty" json:"confirm_display_name,omitempty"`
+	DeleteData         *bool   `form:"delete_data,omitempty" json:"delete_data,omitempty"`
 }
 
 // DeleteMediaConnection401JSONResponseBody defines parameters for DeleteMediaConnection.
@@ -6090,36 +6081,28 @@ type UpdateMediaConnection5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMetaAdDailyRouteParams defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRouteParams struct {
-	Period *GetMetaAdDailyRouteParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
-}
-
-// GetMetaAdDailyRouteParamsPeriod defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRouteParamsPeriod string
-
-// GetMetaAdDailyRoute401JSONResponseBody defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRoute401JSONResponseBody struct {
+// UpdateMetaAdObjectStatusRoute401JSONResponseBody defines parameters for UpdateMetaAdObjectStatusRoute.
+type UpdateMetaAdObjectStatusRoute401JSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMetaAdDailyRoute404JSONResponseBody defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRoute404JSONResponseBody struct {
+// UpdateMetaAdObjectStatusRoute404JSONResponseBody defines parameters for UpdateMetaAdObjectStatusRoute.
+type UpdateMetaAdObjectStatusRoute404JSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMetaAdDailyRoute422JSONResponseBody defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRoute422JSONResponseBody struct {
+// UpdateMetaAdObjectStatusRoute422JSONResponseBody defines parameters for UpdateMetaAdObjectStatusRoute.
+type UpdateMetaAdObjectStatusRoute422JSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMetaAdDailyRoute4XXJSONResponseBody defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRoute4XXJSONResponseBody struct {
+// UpdateMetaAdObjectStatusRoute4XXJSONResponseBody defines parameters for UpdateMetaAdObjectStatusRoute.
+type UpdateMetaAdObjectStatusRoute4XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMetaAdDailyRoute5XXJSONResponseBody defines parameters for GetMetaAdDailyRoute.
-type GetMetaAdDailyRoute5XXJSONResponseBody struct {
+// UpdateMetaAdObjectStatusRoute5XXJSONResponseBody defines parameters for UpdateMetaAdObjectStatusRoute.
+type UpdateMetaAdObjectStatusRoute5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -6170,31 +6153,6 @@ type UpdateMetaAdStatusRoute4XXJSONResponseBody struct {
 
 // UpdateMetaAdStatusRoute5XXJSONResponseBody defines parameters for UpdateMetaAdStatusRoute.
 type UpdateMetaAdStatusRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramAccountsRoute401JSONResponseBody defines parameters for ListMetaInstagramAccountsRoute.
-type ListMetaInstagramAccountsRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramAccountsRoute404JSONResponseBody defines parameters for ListMetaInstagramAccountsRoute.
-type ListMetaInstagramAccountsRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramAccountsRoute422JSONResponseBody defines parameters for ListMetaInstagramAccountsRoute.
-type ListMetaInstagramAccountsRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramAccountsRoute4XXJSONResponseBody defines parameters for ListMetaInstagramAccountsRoute.
-type ListMetaInstagramAccountsRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramAccountsRoute5XXJSONResponseBody defines parameters for ListMetaInstagramAccountsRoute.
-type ListMetaInstagramAccountsRoute5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -6298,202 +6256,6 @@ type DisconnectMetaPageRoute5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMetaPageInsightsRouteParams defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRouteParams struct {
-	Period *GetMetaPageInsightsRouteParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
-}
-
-// GetMetaPageInsightsRouteParamsPeriod defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRouteParamsPeriod string
-
-// GetMetaPageInsightsRoute401JSONResponseBody defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPageInsightsRoute404JSONResponseBody defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPageInsightsRoute422JSONResponseBody defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPageInsightsRoute4XXJSONResponseBody defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPageInsightsRoute5XXJSONResponseBody defines parameters for GetMetaPageInsightsRoute.
-type GetMetaPageInsightsRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// DisconnectMetaInstagramAccountRoute401JSONResponseBody defines parameters for DisconnectMetaInstagramAccountRoute.
-type DisconnectMetaInstagramAccountRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// DisconnectMetaInstagramAccountRoute404JSONResponseBody defines parameters for DisconnectMetaInstagramAccountRoute.
-type DisconnectMetaInstagramAccountRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// DisconnectMetaInstagramAccountRoute422JSONResponseBody defines parameters for DisconnectMetaInstagramAccountRoute.
-type DisconnectMetaInstagramAccountRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// DisconnectMetaInstagramAccountRoute4XXJSONResponseBody defines parameters for DisconnectMetaInstagramAccountRoute.
-type DisconnectMetaInstagramAccountRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// DisconnectMetaInstagramAccountRoute5XXJSONResponseBody defines parameters for DisconnectMetaInstagramAccountRoute.
-type DisconnectMetaInstagramAccountRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramAccountRoute401JSONResponseBody defines parameters for GetMetaInstagramAccountRoute.
-type GetMetaInstagramAccountRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramAccountRoute404JSONResponseBody defines parameters for GetMetaInstagramAccountRoute.
-type GetMetaInstagramAccountRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramAccountRoute422JSONResponseBody defines parameters for GetMetaInstagramAccountRoute.
-type GetMetaInstagramAccountRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramAccountRoute4XXJSONResponseBody defines parameters for GetMetaInstagramAccountRoute.
-type GetMetaInstagramAccountRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramAccountRoute5XXJSONResponseBody defines parameters for GetMetaInstagramAccountRoute.
-type GetMetaInstagramAccountRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ConnectMetaInstagramAccountRoute401JSONResponseBody defines parameters for ConnectMetaInstagramAccountRoute.
-type ConnectMetaInstagramAccountRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ConnectMetaInstagramAccountRoute404JSONResponseBody defines parameters for ConnectMetaInstagramAccountRoute.
-type ConnectMetaInstagramAccountRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ConnectMetaInstagramAccountRoute422JSONResponseBody defines parameters for ConnectMetaInstagramAccountRoute.
-type ConnectMetaInstagramAccountRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ConnectMetaInstagramAccountRoute4XXJSONResponseBody defines parameters for ConnectMetaInstagramAccountRoute.
-type ConnectMetaInstagramAccountRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ConnectMetaInstagramAccountRoute5XXJSONResponseBody defines parameters for ConnectMetaInstagramAccountRoute.
-type ConnectMetaInstagramAccountRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramInsightsRouteParams defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRouteParams struct {
-	Period *GetMetaInstagramInsightsRouteParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
-}
-
-// GetMetaInstagramInsightsRouteParamsPeriod defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRouteParamsPeriod string
-
-// GetMetaInstagramInsightsRoute401JSONResponseBody defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramInsightsRoute404JSONResponseBody defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramInsightsRoute422JSONResponseBody defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramInsightsRoute4XXJSONResponseBody defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramInsightsRoute5XXJSONResponseBody defines parameters for GetMetaInstagramInsightsRoute.
-type GetMetaInstagramInsightsRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramMediaRouteParams defines parameters for ListMetaInstagramMediaRoute.
-type ListMetaInstagramMediaRouteParams struct {
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-}
-
-// ListMetaInstagramMediaRoute401JSONResponseBody defines parameters for ListMetaInstagramMediaRoute.
-type ListMetaInstagramMediaRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramMediaRoute404JSONResponseBody defines parameters for ListMetaInstagramMediaRoute.
-type ListMetaInstagramMediaRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramMediaRoute422JSONResponseBody defines parameters for ListMetaInstagramMediaRoute.
-type ListMetaInstagramMediaRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramMediaRoute4XXJSONResponseBody defines parameters for ListMetaInstagramMediaRoute.
-type ListMetaInstagramMediaRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ListMetaInstagramMediaRoute5XXJSONResponseBody defines parameters for ListMetaInstagramMediaRoute.
-type ListMetaInstagramMediaRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramMediaInsightsRoute401JSONResponseBody defines parameters for GetMetaInstagramMediaInsightsRoute.
-type GetMetaInstagramMediaInsightsRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramMediaInsightsRoute404JSONResponseBody defines parameters for GetMetaInstagramMediaInsightsRoute.
-type GetMetaInstagramMediaInsightsRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramMediaInsightsRoute422JSONResponseBody defines parameters for GetMetaInstagramMediaInsightsRoute.
-type GetMetaInstagramMediaInsightsRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody defines parameters for GetMetaInstagramMediaInsightsRoute.
-type GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody defines parameters for GetMetaInstagramMediaInsightsRoute.
-type GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
 // GetMetaPagePostsRoute401JSONResponseBody defines parameters for GetMetaPagePostsRoute.
 type GetMetaPagePostsRoute401JSONResponseBody struct {
 	union json.RawMessage
@@ -6516,31 +6278,6 @@ type GetMetaPagePostsRoute4XXJSONResponseBody struct {
 
 // GetMetaPagePostsRoute5XXJSONResponseBody defines parameters for GetMetaPagePostsRoute.
 type GetMetaPagePostsRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPostInsightsRoute401JSONResponseBody defines parameters for GetMetaPostInsightsRoute.
-type GetMetaPostInsightsRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPostInsightsRoute404JSONResponseBody defines parameters for GetMetaPostInsightsRoute.
-type GetMetaPostInsightsRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPostInsightsRoute422JSONResponseBody defines parameters for GetMetaPostInsightsRoute.
-type GetMetaPostInsightsRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPostInsightsRoute4XXJSONResponseBody defines parameters for GetMetaPostInsightsRoute.
-type GetMetaPostInsightsRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetMetaPostInsightsRoute5XXJSONResponseBody defines parameters for GetMetaPostInsightsRoute.
-type GetMetaPostInsightsRoute5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -6694,8 +6431,14 @@ type CreateExcelMediaConnectionJSONRequestBody = ExcelMediaConnectionCreateInput
 // CompleteMediaConnectionSessionJSONRequestBody defines body for CompleteMediaConnectionSession for application/json ContentType.
 type CompleteMediaConnectionSessionJSONRequestBody = MediaConnectionSessionCompleteInput
 
+// AddMediaConnectionManualTargetJSONRequestBody defines body for AddMediaConnectionManualTarget for application/json ContentType.
+type AddMediaConnectionManualTargetJSONRequestBody = MediaConnectionManualTargetInput
+
 // UpdateMediaConnectionJSONRequestBody defines body for UpdateMediaConnection for application/json ContentType.
 type UpdateMediaConnectionJSONRequestBody = MediaConnectionUpdateInput
+
+// UpdateMetaAdObjectStatusRouteJSONRequestBody defines body for UpdateMetaAdObjectStatusRoute for application/json ContentType.
+type UpdateMetaAdObjectStatusRouteJSONRequestBody = MetaAdObjectStatusRequest
 
 // UpdateMetaAdStatusRouteJSONRequestBody defines body for UpdateMetaAdStatusRoute for application/json ContentType.
 type UpdateMetaAdStatusRouteJSONRequestBody = MetaAdStatusRequest
@@ -39510,6 +39253,342 @@ func (t *ListExcelMediaCatalog5XXJSONResponseBody) UnmarshalJSON(b []byte) error
 	return err
 }
 
+// AsSessionEndedErrorResponse returns the union data inside the ListHistoryImportSources401JSONResponseBody as a SessionEndedErrorResponse
+func (t ListHistoryImportSources401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+	var body SessionEndedErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionEndedErrorResponse overwrites any union data inside the ListHistoryImportSources401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *ListHistoryImportSources401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the ListHistoryImportSources401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *ListHistoryImportSources401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListHistoryImportSources401JSONResponseBody as a MediaConnectionErrorResponse
+func (t ListHistoryImportSources401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListHistoryImportSources401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListHistoryImportSources401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListHistoryImportSources401JSONResponseBody as a ErrorResponse
+func (t ListHistoryImportSources401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListHistoryImportSources401JSONResponseBody as the provided ErrorResponse
+func (t *ListHistoryImportSources401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListHistoryImportSources401JSONResponseBody, using the provided ErrorResponse
+func (t *ListHistoryImportSources401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListHistoryImportSources401JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListHistoryImportSources401JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListHistoryImportSources404JSONResponseBody as a MediaConnectionErrorResponse
+func (t ListHistoryImportSources404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListHistoryImportSources404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListHistoryImportSources404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListHistoryImportSources404JSONResponseBody as a ErrorResponse
+func (t ListHistoryImportSources404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListHistoryImportSources404JSONResponseBody as the provided ErrorResponse
+func (t *ListHistoryImportSources404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListHistoryImportSources404JSONResponseBody, using the provided ErrorResponse
+func (t *ListHistoryImportSources404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListHistoryImportSources404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListHistoryImportSources404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the ListHistoryImportSources422JSONResponseBody as a ValidationErrorResponse
+func (t ListHistoryImportSources422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the ListHistoryImportSources422JSONResponseBody as the provided ValidationErrorResponse
+func (t *ListHistoryImportSources422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the ListHistoryImportSources422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *ListHistoryImportSources422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListHistoryImportSources422JSONResponseBody as a ErrorResponse
+func (t ListHistoryImportSources422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListHistoryImportSources422JSONResponseBody as the provided ErrorResponse
+func (t *ListHistoryImportSources422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListHistoryImportSources422JSONResponseBody, using the provided ErrorResponse
+func (t *ListHistoryImportSources422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListHistoryImportSources422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListHistoryImportSources422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListHistoryImportSources4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ListHistoryImportSources4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListHistoryImportSources4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListHistoryImportSources4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListHistoryImportSources4XXJSONResponseBody as a ErrorResponse
+func (t ListHistoryImportSources4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListHistoryImportSources4XXJSONResponseBody as the provided ErrorResponse
+func (t *ListHistoryImportSources4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListHistoryImportSources4XXJSONResponseBody, using the provided ErrorResponse
+func (t *ListHistoryImportSources4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListHistoryImportSources4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListHistoryImportSources4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListHistoryImportSources5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ListHistoryImportSources5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListHistoryImportSources5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListHistoryImportSources5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListHistoryImportSources5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListHistoryImportSources5XXJSONResponseBody as a ErrorResponse
+func (t ListHistoryImportSources5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListHistoryImportSources5XXJSONResponseBody as the provided ErrorResponse
+func (t *ListHistoryImportSources5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListHistoryImportSources5XXJSONResponseBody, using the provided ErrorResponse
+func (t *ListHistoryImportSources5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListHistoryImportSources5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListHistoryImportSources5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsFeatureDisabledErrorResponse returns the union data inside the GetDailyReportStatus404JSONResponseBody as a FeatureDisabledErrorResponse
 func (t GetDailyReportStatus404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
 	var body FeatureDisabledErrorResponse
@@ -40870,6 +40949,368 @@ func (t GetBrand422JSONResponseBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *GetBrand422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSessionEndedErrorResponse returns the union data inside the ListAdControlObjectsRoute401JSONResponseBody as a SessionEndedErrorResponse
+func (t ListAdControlObjectsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+	var body SessionEndedErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionEndedErrorResponse overwrites any union data inside the ListAdControlObjectsRoute401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *ListAdControlObjectsRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *ListAdControlObjectsRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListAdControlObjectsRoute401JSONResponseBody as a MediaConnectionErrorResponse
+func (t ListAdControlObjectsRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListAdControlObjectsRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListAdControlObjectsRoute401JSONResponseBody as a ErrorResponse
+func (t ListAdControlObjectsRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListAdControlObjectsRoute401JSONResponseBody as the provided ErrorResponse
+func (t *ListAdControlObjectsRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute401JSONResponseBody, using the provided ErrorResponse
+func (t *ListAdControlObjectsRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListAdControlObjectsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListAdControlObjectsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFeatureDisabledErrorResponse returns the union data inside the ListAdControlObjectsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
+func (t ListAdControlObjectsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
+	var body FeatureDisabledErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFeatureDisabledErrorResponse overwrites any union data inside the ListAdControlObjectsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
+func (t *ListAdControlObjectsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
+func (t *ListAdControlObjectsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListAdControlObjectsRoute404JSONResponseBody as a MediaConnectionErrorResponse
+func (t ListAdControlObjectsRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListAdControlObjectsRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListAdControlObjectsRoute404JSONResponseBody as a ErrorResponse
+func (t ListAdControlObjectsRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListAdControlObjectsRoute404JSONResponseBody as the provided ErrorResponse
+func (t *ListAdControlObjectsRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute404JSONResponseBody, using the provided ErrorResponse
+func (t *ListAdControlObjectsRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListAdControlObjectsRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListAdControlObjectsRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the ListAdControlObjectsRoute422JSONResponseBody as a ValidationErrorResponse
+func (t ListAdControlObjectsRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the ListAdControlObjectsRoute422JSONResponseBody as the provided ValidationErrorResponse
+func (t *ListAdControlObjectsRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *ListAdControlObjectsRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListAdControlObjectsRoute422JSONResponseBody as a ErrorResponse
+func (t ListAdControlObjectsRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListAdControlObjectsRoute422JSONResponseBody as the provided ErrorResponse
+func (t *ListAdControlObjectsRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute422JSONResponseBody, using the provided ErrorResponse
+func (t *ListAdControlObjectsRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListAdControlObjectsRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListAdControlObjectsRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListAdControlObjectsRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ListAdControlObjectsRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListAdControlObjectsRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListAdControlObjectsRoute4XXJSONResponseBody as a ErrorResponse
+func (t ListAdControlObjectsRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListAdControlObjectsRoute4XXJSONResponseBody as the provided ErrorResponse
+func (t *ListAdControlObjectsRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute4XXJSONResponseBody, using the provided ErrorResponse
+func (t *ListAdControlObjectsRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListAdControlObjectsRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListAdControlObjectsRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListAdControlObjectsRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ListAdControlObjectsRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListAdControlObjectsRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListAdControlObjectsRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListAdControlObjectsRoute5XXJSONResponseBody as a ErrorResponse
+func (t ListAdControlObjectsRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListAdControlObjectsRoute5XXJSONResponseBody as the provided ErrorResponse
+func (t *ListAdControlObjectsRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListAdControlObjectsRoute5XXJSONResponseBody, using the provided ErrorResponse
+func (t *ListAdControlObjectsRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListAdControlObjectsRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListAdControlObjectsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -42652,32 +43093,6 @@ func (t *CreateMediaConnection401JSONResponseBody) UnmarshalJSON(b []byte) error
 	return err
 }
 
-// AsFeatureDisabledErrorResponse returns the union data inside the CreateMediaConnection404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t CreateMediaConnection404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the CreateMediaConnection404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *CreateMediaConnection404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the CreateMediaConnection404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *CreateMediaConnection404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsMediaConnectionErrorResponse returns the union data inside the CreateMediaConnection404JSONResponseBody as a MediaConnectionErrorResponse
 func (t CreateMediaConnection404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
@@ -43011,32 +43426,6 @@ func (t DryRunMediaConnection401JSONResponseBody) MarshalJSON() ([]byte, error) 
 
 func (t *DryRunMediaConnection401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the DryRunMediaConnection404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t DryRunMediaConnection404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the DryRunMediaConnection404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *DryRunMediaConnection404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the DryRunMediaConnection404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *DryRunMediaConnection404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
 	return err
 }
 
@@ -44632,6 +45021,342 @@ func (t *GetMediaConnectionTargets5XXJSONResponseBody) UnmarshalJSON(b []byte) e
 	return err
 }
 
+// AsSessionEndedErrorResponse returns the union data inside the AddMediaConnectionManualTarget401JSONResponseBody as a SessionEndedErrorResponse
+func (t AddMediaConnectionManualTarget401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+	var body SessionEndedErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionEndedErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the AddMediaConnectionManualTarget401JSONResponseBody as a MediaConnectionErrorResponse
+func (t AddMediaConnectionManualTarget401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the AddMediaConnectionManualTarget401JSONResponseBody as a ErrorResponse
+func (t AddMediaConnectionManualTarget401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget401JSONResponseBody as the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget401JSONResponseBody, using the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AddMediaConnectionManualTarget401JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AddMediaConnectionManualTarget401JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the AddMediaConnectionManualTarget404JSONResponseBody as a MediaConnectionErrorResponse
+func (t AddMediaConnectionManualTarget404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the AddMediaConnectionManualTarget404JSONResponseBody as a ErrorResponse
+func (t AddMediaConnectionManualTarget404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget404JSONResponseBody as the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget404JSONResponseBody, using the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AddMediaConnectionManualTarget404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AddMediaConnectionManualTarget404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the AddMediaConnectionManualTarget422JSONResponseBody as a ValidationErrorResponse
+func (t AddMediaConnectionManualTarget422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget422JSONResponseBody as the provided ValidationErrorResponse
+func (t *AddMediaConnectionManualTarget422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *AddMediaConnectionManualTarget422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the AddMediaConnectionManualTarget422JSONResponseBody as a ErrorResponse
+func (t AddMediaConnectionManualTarget422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget422JSONResponseBody as the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget422JSONResponseBody, using the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AddMediaConnectionManualTarget422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AddMediaConnectionManualTarget422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the AddMediaConnectionManualTarget4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t AddMediaConnectionManualTarget4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the AddMediaConnectionManualTarget4XXJSONResponseBody as a ErrorResponse
+func (t AddMediaConnectionManualTarget4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget4XXJSONResponseBody as the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget4XXJSONResponseBody, using the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AddMediaConnectionManualTarget4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AddMediaConnectionManualTarget4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the AddMediaConnectionManualTarget5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t AddMediaConnectionManualTarget5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *AddMediaConnectionManualTarget5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the AddMediaConnectionManualTarget5XXJSONResponseBody as a ErrorResponse
+func (t AddMediaConnectionManualTarget5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the AddMediaConnectionManualTarget5XXJSONResponseBody as the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the AddMediaConnectionManualTarget5XXJSONResponseBody, using the provided ErrorResponse
+func (t *AddMediaConnectionManualTarget5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AddMediaConnectionManualTarget5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AddMediaConnectionManualTarget5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSessionEndedErrorResponse returns the union data inside the DeleteMediaConnection401JSONResponseBody as a SessionEndedErrorResponse
 func (t DeleteMediaConnection401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
@@ -45304,22 +46029,22 @@ func (t *UpdateMediaConnection5XXJSONResponseBody) UnmarshalJSON(b []byte) error
 	return err
 }
 
-// AsSessionEndedErrorResponse returns the union data inside the GetMetaAdDailyRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMetaAdDailyRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+// AsSessionEndedErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody as a SessionEndedErrorResponse
+func (t UpdateMetaAdObjectStatusRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMetaAdDailyRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMetaAdDailyRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+// FromSessionEndedErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMetaAdDailyRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45330,22 +46055,22 @@ func (t *GetMetaAdDailyRoute401JSONResponseBody) MergeSessionEndedErrorResponse(
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaAdDailyRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaAdDailyRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody as a MediaConnectionErrorResponse
+func (t UpdateMetaAdObjectStatusRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaAdDailyRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45356,22 +46081,22 @@ func (t *GetMetaAdDailyRoute401JSONResponseBody) MergeMediaConnectionErrorRespon
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMetaAdDailyRoute401JSONResponseBody as a ErrorResponse
-func (t GetMetaAdDailyRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody as a ErrorResponse
+func (t UpdateMetaAdObjectStatusRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMetaAdDailyRoute401JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaAdDailyRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody as the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaAdDailyRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute401JSONResponseBody, using the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45382,32 +46107,32 @@ func (t *GetMetaAdDailyRoute401JSONResponseBody) MergeErrorResponse(v ErrorRespo
 	return err
 }
 
-func (t GetMetaAdDailyRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t UpdateMetaAdObjectStatusRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMetaAdDailyRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *UpdateMetaAdObjectStatusRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaAdDailyRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaAdDailyRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
+// AsFeatureDisabledErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody as a FeatureDisabledErrorResponse
+func (t UpdateMetaAdObjectStatusRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
 	var body FeatureDisabledErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaAdDailyRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaAdDailyRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
+// FromFeatureDisabledErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaAdDailyRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
+// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45418,22 +46143,22 @@ func (t *GetMetaAdDailyRoute404JSONResponseBody) MergeFeatureDisabledErrorRespon
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaAdDailyRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaAdDailyRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody as a MediaConnectionErrorResponse
+func (t UpdateMetaAdObjectStatusRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaAdDailyRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45444,22 +46169,22 @@ func (t *GetMetaAdDailyRoute404JSONResponseBody) MergeMediaConnectionErrorRespon
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMetaAdDailyRoute404JSONResponseBody as a ErrorResponse
-func (t GetMetaAdDailyRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody as a ErrorResponse
+func (t UpdateMetaAdObjectStatusRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMetaAdDailyRoute404JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaAdDailyRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody as the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaAdDailyRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute404JSONResponseBody, using the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45470,32 +46195,32 @@ func (t *GetMetaAdDailyRoute404JSONResponseBody) MergeErrorResponse(v ErrorRespo
 	return err
 }
 
-func (t GetMetaAdDailyRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t UpdateMetaAdObjectStatusRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMetaAdDailyRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *UpdateMetaAdObjectStatusRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsValidationErrorResponse returns the union data inside the GetMetaAdDailyRoute422JSONResponseBody as a ValidationErrorResponse
-func (t GetMetaAdDailyRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+// AsValidationErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute422JSONResponseBody as a ValidationErrorResponse
+func (t UpdateMetaAdObjectStatusRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
 	var body ValidationErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromValidationErrorResponse overwrites any union data inside the GetMetaAdDailyRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMetaAdDailyRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+// FromValidationErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute422JSONResponseBody as the provided ValidationErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMetaAdDailyRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+// MergeValidationErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45506,22 +46231,22 @@ func (t *GetMetaAdDailyRoute422JSONResponseBody) MergeValidationErrorResponse(v 
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMetaAdDailyRoute422JSONResponseBody as a ErrorResponse
-func (t GetMetaAdDailyRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute422JSONResponseBody as a ErrorResponse
+func (t UpdateMetaAdObjectStatusRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMetaAdDailyRoute422JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaAdDailyRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute422JSONResponseBody as the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaAdDailyRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute422JSONResponseBody, using the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45532,32 +46257,32 @@ func (t *GetMetaAdDailyRoute422JSONResponseBody) MergeErrorResponse(v ErrorRespo
 	return err
 }
 
-func (t GetMetaAdDailyRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t UpdateMetaAdObjectStatusRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMetaAdDailyRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *UpdateMetaAdObjectStatusRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaAdDailyRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaAdDailyRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaAdDailyRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45568,22 +46293,22 @@ func (t *GetMetaAdDailyRoute4XXJSONResponseBody) MergeMediaConnectionErrorRespon
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMetaAdDailyRoute4XXJSONResponseBody as a ErrorResponse
-func (t GetMetaAdDailyRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute4XXJSONResponseBody as a ErrorResponse
+func (t UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMetaAdDailyRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaAdDailyRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute4XXJSONResponseBody as the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaAdDailyRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute4XXJSONResponseBody, using the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45594,32 +46319,32 @@ func (t *GetMetaAdDailyRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorRespo
 	return err
 }
 
-func (t GetMetaAdDailyRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMetaAdDailyRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaAdDailyRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaAdDailyRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaAdDailyRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaAdDailyRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45630,22 +46355,22 @@ func (t *GetMetaAdDailyRoute5XXJSONResponseBody) MergeMediaConnectionErrorRespon
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMetaAdDailyRoute5XXJSONResponseBody as a ErrorResponse
-func (t GetMetaAdDailyRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the UpdateMetaAdObjectStatusRoute5XXJSONResponseBody as a ErrorResponse
+func (t UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMetaAdDailyRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaAdDailyRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the UpdateMetaAdObjectStatusRoute5XXJSONResponseBody as the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMetaAdDailyRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaAdDailyRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdObjectStatusRoute5XXJSONResponseBody, using the provided ErrorResponse
+func (t *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45656,12 +46381,12 @@ func (t *GetMetaAdDailyRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorRespo
 	return err
 }
 
-func (t GetMetaAdDailyRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMetaAdDailyRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -46386,368 +47111,6 @@ func (t UpdateMetaAdStatusRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error
 }
 
 func (t *UpdateMetaAdStatusRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t ListMetaInstagramAccountsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramAccountsRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramAccountsRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramAccountsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramAccountsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t ListMetaInstagramAccountsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramAccountsRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramAccountsRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramAccountsRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramAccountsRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute422JSONResponseBody as a ValidationErrorResponse
-func (t ListMetaInstagramAccountsRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *ListMetaInstagramAccountsRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *ListMetaInstagramAccountsRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute422JSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramAccountsRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute422JSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramAccountsRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramAccountsRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramAccountsRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute4XXJSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramAccountsRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramAccountsRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramAccountsRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramAccountsRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramAccountsRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramAccountsRoute5XXJSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramAccountsRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramAccountsRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramAccountsRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramAccountsRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramAccountsRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramAccountsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -48200,2540 +48563,6 @@ func (t *DisconnectMetaPageRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) err
 	return err
 }
 
-// AsSessionEndedErrorResponse returns the union data inside the GetMetaPageInsightsRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMetaPageInsightsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPageInsightsRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPageInsightsRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPageInsightsRoute401JSONResponseBody as a ErrorResponse
-func (t GetMetaPageInsightsRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute401JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPageInsightsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPageInsightsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaPageInsightsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaPageInsightsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPageInsightsRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPageInsightsRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPageInsightsRoute404JSONResponseBody as a ErrorResponse
-func (t GetMetaPageInsightsRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute404JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPageInsightsRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPageInsightsRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the GetMetaPageInsightsRoute422JSONResponseBody as a ValidationErrorResponse
-func (t GetMetaPageInsightsRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMetaPageInsightsRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMetaPageInsightsRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPageInsightsRoute422JSONResponseBody as a ErrorResponse
-func (t GetMetaPageInsightsRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute422JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPageInsightsRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPageInsightsRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPageInsightsRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPageInsightsRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPageInsightsRoute4XXJSONResponseBody as a ErrorResponse
-func (t GetMetaPageInsightsRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPageInsightsRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPageInsightsRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPageInsightsRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPageInsightsRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPageInsightsRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPageInsightsRoute5XXJSONResponseBody as a ErrorResponse
-func (t GetMetaPageInsightsRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPageInsightsRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPageInsightsRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPageInsightsRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPageInsightsRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPageInsightsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t DisconnectMetaInstagramAccountRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t DisconnectMetaInstagramAccountRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody as a ErrorResponse
-func (t DisconnectMetaInstagramAccountRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody as the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t DisconnectMetaInstagramAccountRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *DisconnectMetaInstagramAccountRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t DisconnectMetaInstagramAccountRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t DisconnectMetaInstagramAccountRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody as a ErrorResponse
-func (t DisconnectMetaInstagramAccountRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody as the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t DisconnectMetaInstagramAccountRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *DisconnectMetaInstagramAccountRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute422JSONResponseBody as a ValidationErrorResponse
-func (t DisconnectMetaInstagramAccountRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute422JSONResponseBody as a ErrorResponse
-func (t DisconnectMetaInstagramAccountRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute422JSONResponseBody as the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t DisconnectMetaInstagramAccountRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *DisconnectMetaInstagramAccountRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute4XXJSONResponseBody as a ErrorResponse
-func (t DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the DisconnectMetaInstagramAccountRoute5XXJSONResponseBody as a ErrorResponse
-func (t DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the DisconnectMetaInstagramAccountRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the DisconnectMetaInstagramAccountRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the GetMetaInstagramAccountRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMetaInstagramAccountRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramAccountRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramAccountRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramAccountRoute401JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramAccountRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute401JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramAccountRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramAccountRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaInstagramAccountRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaInstagramAccountRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramAccountRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramAccountRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramAccountRoute404JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramAccountRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute404JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramAccountRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramAccountRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the GetMetaInstagramAccountRoute422JSONResponseBody as a ValidationErrorResponse
-func (t GetMetaInstagramAccountRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMetaInstagramAccountRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMetaInstagramAccountRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramAccountRoute422JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramAccountRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute422JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramAccountRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramAccountRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramAccountRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramAccountRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramAccountRoute4XXJSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramAccountRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramAccountRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramAccountRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramAccountRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramAccountRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramAccountRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramAccountRoute5XXJSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramAccountRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramAccountRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramAccountRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramAccountRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramAccountRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramAccountRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t ConnectMetaInstagramAccountRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t ConnectMetaInstagramAccountRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody as a ErrorResponse
-func (t ConnectMetaInstagramAccountRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody as the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConnectMetaInstagramAccountRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConnectMetaInstagramAccountRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t ConnectMetaInstagramAccountRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t ConnectMetaInstagramAccountRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody as a ErrorResponse
-func (t ConnectMetaInstagramAccountRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody as the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConnectMetaInstagramAccountRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConnectMetaInstagramAccountRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute422JSONResponseBody as a ValidationErrorResponse
-func (t ConnectMetaInstagramAccountRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *ConnectMetaInstagramAccountRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *ConnectMetaInstagramAccountRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute422JSONResponseBody as a ErrorResponse
-func (t ConnectMetaInstagramAccountRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute422JSONResponseBody as the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConnectMetaInstagramAccountRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConnectMetaInstagramAccountRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t ConnectMetaInstagramAccountRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute4XXJSONResponseBody as a ErrorResponse
-func (t ConnectMetaInstagramAccountRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConnectMetaInstagramAccountRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConnectMetaInstagramAccountRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t ConnectMetaInstagramAccountRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ConnectMetaInstagramAccountRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ConnectMetaInstagramAccountRoute5XXJSONResponseBody as a ErrorResponse
-func (t ConnectMetaInstagramAccountRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ConnectMetaInstagramAccountRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ConnectMetaInstagramAccountRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *ConnectMetaInstagramAccountRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConnectMetaInstagramAccountRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConnectMetaInstagramAccountRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMetaInstagramInsightsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramInsightsRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramInsightsRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramInsightsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramInsightsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaInstagramInsightsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramInsightsRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramInsightsRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramInsightsRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramInsightsRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute422JSONResponseBody as a ValidationErrorResponse
-func (t GetMetaInstagramInsightsRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMetaInstagramInsightsRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMetaInstagramInsightsRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute422JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramInsightsRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute422JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramInsightsRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramInsightsRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramInsightsRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute4XXJSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramInsightsRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramInsightsRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramInsightsRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramInsightsRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramInsightsRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramInsightsRoute5XXJSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramInsightsRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramInsightsRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramInsightsRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramInsightsRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramInsightsRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramInsightsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the ListMetaInstagramMediaRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t ListMetaInstagramMediaRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramMediaRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramMediaRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramMediaRoute401JSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramMediaRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute401JSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramMediaRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramMediaRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the ListMetaInstagramMediaRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t ListMetaInstagramMediaRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramMediaRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramMediaRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramMediaRoute404JSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramMediaRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute404JSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramMediaRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramMediaRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the ListMetaInstagramMediaRoute422JSONResponseBody as a ValidationErrorResponse
-func (t ListMetaInstagramMediaRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *ListMetaInstagramMediaRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *ListMetaInstagramMediaRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramMediaRoute422JSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramMediaRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute422JSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramMediaRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramMediaRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramMediaRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramMediaRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramMediaRoute4XXJSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramMediaRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramMediaRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramMediaRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the ListMetaInstagramMediaRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t ListMetaInstagramMediaRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *ListMetaInstagramMediaRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the ListMetaInstagramMediaRoute5XXJSONResponseBody as a ErrorResponse
-func (t ListMetaInstagramMediaRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the ListMetaInstagramMediaRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the ListMetaInstagramMediaRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *ListMetaInstagramMediaRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListMetaInstagramMediaRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListMetaInstagramMediaRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramMediaInsightsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramMediaInsightsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramMediaInsightsRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramMediaInsightsRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute422JSONResponseBody as a ValidationErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute422JSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute422JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramMediaInsightsRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramMediaInsightsRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody as a ErrorResponse
-func (t GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsSessionEndedErrorResponse returns the union data inside the GetMetaPagePostsRoute401JSONResponseBody as a SessionEndedErrorResponse
 func (t GetMetaPagePostsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
@@ -51096,368 +48925,6 @@ func (t *GetMetaPagePostsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error
 	return err
 }
 
-// AsSessionEndedErrorResponse returns the union data inside the GetMetaPostInsightsRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMetaPostInsightsRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPostInsightsRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPostInsightsRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPostInsightsRoute401JSONResponseBody as a ErrorResponse
-func (t GetMetaPostInsightsRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute401JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPostInsightsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPostInsightsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaPostInsightsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaPostInsightsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPostInsightsRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPostInsightsRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPostInsightsRoute404JSONResponseBody as a ErrorResponse
-func (t GetMetaPostInsightsRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute404JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPostInsightsRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPostInsightsRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the GetMetaPostInsightsRoute422JSONResponseBody as a ValidationErrorResponse
-func (t GetMetaPostInsightsRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMetaPostInsightsRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMetaPostInsightsRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPostInsightsRoute422JSONResponseBody as a ErrorResponse
-func (t GetMetaPostInsightsRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute422JSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPostInsightsRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPostInsightsRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPostInsightsRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPostInsightsRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPostInsightsRoute4XXJSONResponseBody as a ErrorResponse
-func (t GetMetaPostInsightsRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPostInsightsRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPostInsightsRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the GetMetaPostInsightsRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMetaPostInsightsRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMetaPostInsightsRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the GetMetaPostInsightsRoute5XXJSONResponseBody as a ErrorResponse
-func (t GetMetaPostInsightsRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the GetMetaPostInsightsRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the GetMetaPostInsightsRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMetaPostInsightsRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetMetaPostInsightsRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetMetaPostInsightsRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsSessionEndedErrorResponse returns the union data inside the StartMediaConnection401JSONResponseBody as a SessionEndedErrorResponse
 func (t StartMediaConnection401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
@@ -51543,32 +49010,6 @@ func (t StartMediaConnection401JSONResponseBody) MarshalJSON() ([]byte, error) {
 
 func (t *StartMediaConnection401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the StartMediaConnection404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t StartMediaConnection404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the StartMediaConnection404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *StartMediaConnection404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the StartMediaConnection404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *StartMediaConnection404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
 	return err
 }
 
@@ -52518,6 +49959,9 @@ type ClientInterface interface {
 	// ListExcelMediaCatalog performs a GET /api/media-connections/excel/media (the `ListExcelMediaCatalog` operationId) request.
 	ListExcelMediaCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListHistoryImportSources performs a GET /api/media-connections/history-import/sources (the `ListHistoryImportSources` operationId) request.
+	ListHistoryImportSources(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDailyReportStatus performs a GET /api/report/daily/{report_id}/status (the `GetDailyReportStatus` operationId) request.
 	GetDailyReportStatus(ctx context.Context, reportId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -52550,6 +49994,9 @@ type ClientInterface interface {
 
 	// GetBrand performs a GET /api/resources/{resource_id} (the `GetBrand` operationId) request.
 	GetBrand(ctx context.Context, resourceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAdControlObjectsRoute performs a GET /api/resources/{resource_id}/ad-control/objects (the `ListAdControlObjectsRoute` operationId) request.
+	ListAdControlObjectsRoute(ctx context.Context, resourceId string, params *ListAdControlObjectsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCollectionStatus performs a GET /api/resources/{resource_id}/collection-status (the `GetCollectionStatus` operationId) request.
 	GetCollectionStatus(ctx context.Context, resourceId string, params *GetCollectionStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52620,6 +50067,14 @@ type ClientInterface interface {
 	// GetMediaConnectionTargets performs a GET /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets (the `GetMediaConnectionTargets` operationId) request.
 	GetMediaConnectionTargets(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AddMediaConnectionManualTargetWithBody performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
+	// with any type of body and a specified content type.
+	AddMediaConnectionManualTargetWithBody(ctx context.Context, resourceId string, sessionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddMediaConnectionManualTarget performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request.
+	// Takes a body of the `application/json` content type.
+	AddMediaConnectionManualTarget(ctx context.Context, resourceId string, sessionId string, body AddMediaConnectionManualTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteMediaConnection performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id} (the `DeleteMediaConnection` operationId) request.
 	DeleteMediaConnection(ctx context.Context, resourceId string, connId int, params *DeleteMediaConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -52631,8 +50086,13 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	UpdateMediaConnection(ctx context.Context, resourceId string, connId int, body UpdateMediaConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMetaAdDailyRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-performance/daily (the `GetMetaAdDailyRoute` operationId) request.
-	GetMetaAdDailyRoute(ctx context.Context, resourceId string, connId int, params *GetMetaAdDailyRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// UpdateMetaAdObjectStatusRouteWithBody performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request,
+	// with any type of body and a specified content type.
+	UpdateMetaAdObjectStatusRouteWithBody(ctx context.Context, resourceId string, connId int, objectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateMetaAdObjectStatusRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request.
+	// Takes a body of the `application/json` content type.
+	UpdateMetaAdObjectStatusRoute(ctx context.Context, resourceId string, connId int, objectId string, body UpdateMetaAdObjectStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMetaAdRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id} (the `GetMetaAdRoute` operationId) request.
 	GetMetaAdRoute(ctx context.Context, resourceId string, connId int, adId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52644,9 +50104,6 @@ type ClientInterface interface {
 	// UpdateMetaAdStatusRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request.
 	// Takes a body of the `application/json` content type.
 	UpdateMetaAdStatusRoute(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListMetaInstagramAccountsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/instagram-accounts (the `ListMetaInstagramAccountsRoute` operationId) request.
-	ListMetaInstagramAccountsRoute(ctx context.Context, resourceId string, connId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListConnectedMetaPagesRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages (the `ListConnectedMetaPagesRoute` operationId) request.
 	ListConnectedMetaPagesRoute(ctx context.Context, resourceId string, connId int, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52665,32 +50122,8 @@ type ClientInterface interface {
 	// DisconnectMetaPageRoute performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id} (the `DisconnectMetaPageRoute` operationId) request.
 	DisconnectMetaPageRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMetaPageInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/insights (the `GetMetaPageInsightsRoute` operationId) request.
-	GetMetaPageInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaPageInsightsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DisconnectMetaInstagramAccountRoute performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `DisconnectMetaInstagramAccountRoute` operationId) request.
-	DisconnectMetaInstagramAccountRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetMetaInstagramAccountRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `GetMetaInstagramAccountRoute` operationId) request.
-	GetMetaInstagramAccountRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ConnectMetaInstagramAccountRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `ConnectMetaInstagramAccountRoute` operationId) request.
-	ConnectMetaInstagramAccountRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetMetaInstagramInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/insights (the `GetMetaInstagramInsightsRoute` operationId) request.
-	GetMetaInstagramInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaInstagramInsightsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListMetaInstagramMediaRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media (the `ListMetaInstagramMediaRoute` operationId) request.
-	ListMetaInstagramMediaRoute(ctx context.Context, resourceId string, connId int, pageId string, params *ListMetaInstagramMediaRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetMetaInstagramMediaInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media/{media_id}/insights (the `GetMetaInstagramMediaInsightsRoute` operationId) request.
-	GetMetaInstagramMediaInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, mediaId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetMetaPagePostsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts (the `GetMetaPagePostsRoute` operationId) request.
 	GetMetaPagePostsRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetMetaPostInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts/{post_id}/insights (the `GetMetaPostInsightsRoute` operationId) request.
-	GetMetaPostInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, postId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartMediaConnectionWithBody performs a POST /api/resources/{resource_id}/media-connections/{source}/start (the `StartMediaConnection` operationId) request,
 	// with any type of body and a specified content type.
@@ -53671,6 +51104,19 @@ func (c *Client) ListExcelMediaCatalog(ctx context.Context, reqEditors ...Reques
 	return c.Client.Do(req)
 }
 
+// ListHistoryImportSources performs a GET /api/media-connections/history-import/sources (the `ListHistoryImportSources` operationId) request.
+func (c *Client) ListHistoryImportSources(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListHistoryImportSourcesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetDailyReportStatus performs a GET /api/report/daily/{report_id}/status (the `GetDailyReportStatus` operationId) request.
 func (c *Client) GetDailyReportStatus(ctx context.Context, reportId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDailyReportStatusRequest(c.Server, reportId)
@@ -53804,6 +51250,19 @@ func (c *Client) GetBrandByNameRoute(ctx context.Context, params *GetBrandByName
 // GetBrand performs a GET /api/resources/{resource_id} (the `GetBrand` operationId) request.
 func (c *Client) GetBrand(ctx context.Context, resourceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetBrandRequest(c.Server, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAdControlObjectsRoute performs a GET /api/resources/{resource_id}/ad-control/objects (the `ListAdControlObjectsRoute` operationId) request.
+func (c *Client) ListAdControlObjectsRoute(ctx context.Context, resourceId string, params *ListAdControlObjectsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAdControlObjectsRouteRequest(c.Server, resourceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -54083,6 +51542,34 @@ func (c *Client) GetMediaConnectionTargets(ctx context.Context, resourceId strin
 	return c.Client.Do(req)
 }
 
+// AddMediaConnectionManualTargetWithBody performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) AddMediaConnectionManualTargetWithBody(ctx context.Context, resourceId string, sessionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddMediaConnectionManualTargetRequestWithBody(c.Server, resourceId, sessionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddMediaConnectionManualTarget performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) AddMediaConnectionManualTarget(ctx context.Context, resourceId string, sessionId string, body AddMediaConnectionManualTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddMediaConnectionManualTargetRequest(c.Server, resourceId, sessionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteMediaConnection performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id} (the `DeleteMediaConnection` operationId) request.
 func (c *Client) DeleteMediaConnection(ctx context.Context, resourceId string, connId int, params *DeleteMediaConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteMediaConnectionRequest(c.Server, resourceId, connId, params)
@@ -54124,9 +51611,24 @@ func (c *Client) UpdateMediaConnection(ctx context.Context, resourceId string, c
 	return c.Client.Do(req)
 }
 
-// GetMetaAdDailyRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-performance/daily (the `GetMetaAdDailyRoute` operationId) request.
-func (c *Client) GetMetaAdDailyRoute(ctx context.Context, resourceId string, connId int, params *GetMetaAdDailyRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetaAdDailyRouteRequest(c.Server, resourceId, connId, params)
+// UpdateMetaAdObjectStatusRouteWithBody performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) UpdateMetaAdObjectStatusRouteWithBody(ctx context.Context, resourceId string, connId int, objectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMetaAdObjectStatusRouteRequestWithBody(c.Server, resourceId, connId, objectId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateMetaAdObjectStatusRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) UpdateMetaAdObjectStatusRoute(ctx context.Context, resourceId string, connId int, objectId string, body UpdateMetaAdObjectStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMetaAdObjectStatusRouteRequest(c.Server, resourceId, connId, objectId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -54168,19 +51670,6 @@ func (c *Client) UpdateMetaAdStatusRouteWithBody(ctx context.Context, resourceId
 // Takes a body of the `application/json` content type.
 func (c *Client) UpdateMetaAdStatusRoute(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateMetaAdStatusRouteRequest(c.Server, resourceId, connId, adId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListMetaInstagramAccountsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/instagram-accounts (the `ListMetaInstagramAccountsRoute` operationId) request.
-func (c *Client) ListMetaInstagramAccountsRoute(ctx context.Context, resourceId string, connId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListMetaInstagramAccountsRouteRequest(c.Server, resourceId, connId)
 	if err != nil {
 		return nil, err
 	}
@@ -54258,113 +51747,9 @@ func (c *Client) DisconnectMetaPageRoute(ctx context.Context, resourceId string,
 	return c.Client.Do(req)
 }
 
-// GetMetaPageInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/insights (the `GetMetaPageInsightsRoute` operationId) request.
-func (c *Client) GetMetaPageInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaPageInsightsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetaPageInsightsRouteRequest(c.Server, resourceId, connId, pageId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DisconnectMetaInstagramAccountRoute performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `DisconnectMetaInstagramAccountRoute` operationId) request.
-func (c *Client) DisconnectMetaInstagramAccountRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDisconnectMetaInstagramAccountRouteRequest(c.Server, resourceId, connId, pageId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetMetaInstagramAccountRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `GetMetaInstagramAccountRoute` operationId) request.
-func (c *Client) GetMetaInstagramAccountRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetaInstagramAccountRouteRequest(c.Server, resourceId, connId, pageId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ConnectMetaInstagramAccountRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `ConnectMetaInstagramAccountRoute` operationId) request.
-func (c *Client) ConnectMetaInstagramAccountRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewConnectMetaInstagramAccountRouteRequest(c.Server, resourceId, connId, pageId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetMetaInstagramInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/insights (the `GetMetaInstagramInsightsRoute` operationId) request.
-func (c *Client) GetMetaInstagramInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaInstagramInsightsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetaInstagramInsightsRouteRequest(c.Server, resourceId, connId, pageId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListMetaInstagramMediaRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media (the `ListMetaInstagramMediaRoute` operationId) request.
-func (c *Client) ListMetaInstagramMediaRoute(ctx context.Context, resourceId string, connId int, pageId string, params *ListMetaInstagramMediaRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListMetaInstagramMediaRouteRequest(c.Server, resourceId, connId, pageId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetMetaInstagramMediaInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media/{media_id}/insights (the `GetMetaInstagramMediaInsightsRoute` operationId) request.
-func (c *Client) GetMetaInstagramMediaInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, mediaId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetaInstagramMediaInsightsRouteRequest(c.Server, resourceId, connId, pageId, mediaId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetMetaPagePostsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts (the `GetMetaPagePostsRoute` operationId) request.
 func (c *Client) GetMetaPagePostsRoute(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMetaPagePostsRouteRequest(c.Server, resourceId, connId, pageId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetMetaPostInsightsRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts/{post_id}/insights (the `GetMetaPostInsightsRoute` operationId) request.
-func (c *Client) GetMetaPostInsightsRoute(ctx context.Context, resourceId string, connId int, pageId string, postId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetaPostInsightsRouteRequest(c.Server, resourceId, connId, pageId, postId)
 	if err != nil {
 		return nil, err
 	}
@@ -56795,6 +54180,33 @@ func NewListExcelMediaCatalogRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListHistoryImportSourcesRequest constructs an http.Request for the ListHistoryImportSources method
+func NewListHistoryImportSourcesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/media-connections/history-import/sources")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetDailyReportStatusRequest constructs an http.Request for the GetDailyReportStatus method
 func NewGetDailyReportStatusRequest(server string, reportId string) (*http.Request, error) {
 	var err error
@@ -57200,6 +54612,63 @@ func NewGetBrandRequest(server string, resourceId string) (*http.Request, error)
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListAdControlObjectsRouteRequest constructs an http.Request for the ListAdControlObjectsRoute method
+func NewListAdControlObjectsRouteRequest(server string, resourceId string, params *ListAdControlObjectsRouteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/resources/%s/ad-control/objects", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "level", params.Level, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -58034,6 +55503,60 @@ func NewGetMediaConnectionTargetsRequest(server string, resourceId string, sessi
 	return req, nil
 }
 
+// NewAddMediaConnectionManualTargetRequest calls the generic AddMediaConnectionManualTarget builder with application/json body
+func NewAddMediaConnectionManualTargetRequest(server string, resourceId string, sessionId string, body AddMediaConnectionManualTargetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddMediaConnectionManualTargetRequestWithBody(server, resourceId, sessionId, "application/json", bodyReader)
+}
+
+// NewAddMediaConnectionManualTargetRequestWithBody constructs an http.Request for the AddMediaConnectionManualTarget method, with any body, and a specified content type
+func NewAddMediaConnectionManualTargetRequestWithBody(server string, resourceId string, sessionId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "session_id", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/sessions/%s/targets/manual", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewDeleteMediaConnectionRequest constructs an http.Request for the DeleteMediaConnection method
 func NewDeleteMediaConnectionRequest(server string, resourceId string, connId int, params *DeleteMediaConnectionParams) (*http.Request, error) {
 	var err error
@@ -58079,6 +55602,18 @@ func NewDeleteMediaConnectionRequest(server string, resourceId string, connId in
 		if params.ConfirmDisplayName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "confirm_display_name", *params.ConfirmDisplayName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DeleteData != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "delete_data", *params.DeleteData, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -58156,8 +55691,19 @@ func NewUpdateMediaConnectionRequestWithBody(server string, resourceId string, c
 	return req, nil
 }
 
-// NewGetMetaAdDailyRouteRequest constructs an http.Request for the GetMetaAdDailyRoute method
-func NewGetMetaAdDailyRouteRequest(server string, resourceId string, connId int, params *GetMetaAdDailyRouteParams) (*http.Request, error) {
+// NewUpdateMetaAdObjectStatusRouteRequest calls the generic UpdateMetaAdObjectStatusRoute builder with application/json body
+func NewUpdateMetaAdObjectStatusRouteRequest(server string, resourceId string, connId int, objectId string, body UpdateMetaAdObjectStatusRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateMetaAdObjectStatusRouteRequestWithBody(server, resourceId, connId, objectId, "application/json", bodyReader)
+}
+
+// NewUpdateMetaAdObjectStatusRouteRequestWithBody constructs an http.Request for the UpdateMetaAdObjectStatusRoute method, with any body, and a specified content type
+func NewUpdateMetaAdObjectStatusRouteRequestWithBody(server string, resourceId string, connId int, objectId string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -58174,12 +55720,19 @@ func NewGetMetaAdDailyRouteRequest(server string, resourceId string, connId int,
 		return nil, err
 	}
 
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "object_id", objectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/ad-performance/daily", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/ad-objects/%s/status", pathParam0, pathParam1, pathParam2)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -58189,37 +55742,12 @@ func NewGetMetaAdDailyRouteRequest(server string, resourceId string, connId int,
 		return nil, err
 	}
 
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Period != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -58329,47 +55857,6 @@ func NewUpdateMetaAdStatusRouteRequestWithBody(server string, resourceId string,
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListMetaInstagramAccountsRouteRequest constructs an http.Request for the ListMetaInstagramAccountsRoute method
-func NewListMetaInstagramAccountsRouteRequest(server string, resourceId string, connId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/instagram-accounts", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -58558,430 +56045,6 @@ func NewDisconnectMetaPageRouteRequest(server string, resourceId string, connId 
 	return req, nil
 }
 
-// NewGetMetaPageInsightsRouteRequest constructs an http.Request for the GetMetaPageInsightsRoute method
-func NewGetMetaPageInsightsRouteRequest(server string, resourceId string, connId int, pageId string, params *GetMetaPageInsightsRouteParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/insights", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Period != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDisconnectMetaInstagramAccountRouteRequest constructs an http.Request for the DisconnectMetaInstagramAccountRoute method
-func NewDisconnectMetaInstagramAccountRouteRequest(server string, resourceId string, connId int, pageId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/instagram", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetMetaInstagramAccountRouteRequest constructs an http.Request for the GetMetaInstagramAccountRoute method
-func NewGetMetaInstagramAccountRouteRequest(server string, resourceId string, connId int, pageId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/instagram", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewConnectMetaInstagramAccountRouteRequest constructs an http.Request for the ConnectMetaInstagramAccountRoute method
-func NewConnectMetaInstagramAccountRouteRequest(server string, resourceId string, connId int, pageId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/instagram", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetMetaInstagramInsightsRouteRequest constructs an http.Request for the GetMetaInstagramInsightsRoute method
-func NewGetMetaInstagramInsightsRouteRequest(server string, resourceId string, connId int, pageId string, params *GetMetaInstagramInsightsRouteParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/instagram/insights", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Period != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListMetaInstagramMediaRouteRequest constructs an http.Request for the ListMetaInstagramMediaRoute method
-func NewListMetaInstagramMediaRouteRequest(server string, resourceId string, connId int, pageId string, params *ListMetaInstagramMediaRouteParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/instagram/media", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetMetaInstagramMediaInsightsRouteRequest constructs an http.Request for the GetMetaInstagramMediaInsightsRoute method
-func NewGetMetaInstagramMediaInsightsRouteRequest(server string, resourceId string, connId int, pageId string, mediaId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam3 string
-
-	pathParam3, err = runtime.StyleParamWithOptions("simple", false, "media_id", mediaId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/instagram/media/%s/insights", pathParam0, pathParam1, pathParam2, pathParam3)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetMetaPagePostsRouteRequest constructs an http.Request for the GetMetaPagePostsRoute method
 func NewGetMetaPagePostsRouteRequest(server string, resourceId string, connId int, pageId string) (*http.Request, error) {
 	var err error
@@ -59013,61 +56076,6 @@ func NewGetMetaPagePostsRouteRequest(server string, resourceId string, connId in
 	}
 
 	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/posts", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetMetaPostInsightsRouteRequest constructs an http.Request for the GetMetaPostInsightsRoute method
-func NewGetMetaPostInsightsRouteRequest(server string, resourceId string, connId int, pageId string, postId string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam3 string
-
-	pathParam3, err = runtime.StyleParamWithOptions("simple", false, "post_id", postId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/pages/%s/posts/%s/insights", pathParam0, pathParam1, pathParam2, pathParam3)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -59853,6 +56861,11 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ListExcelMediaCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListExcelMediaCatalogResult, error)
 
+	// ListHistoryImportSourcesWithResponse performs a GET /api/media-connections/history-import/sources (the `ListHistoryImportSources` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListHistoryImportSourcesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListHistoryImportSourcesResult, error)
+
 	// GetDailyReportStatusWithResponse performs a GET /api/report/daily/{report_id}/status (the `GetDailyReportStatus` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -59907,6 +56920,11 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetBrandWithResponse(ctx context.Context, resourceId string, reqEditors ...RequestEditorFn) (*GetBrandResult, error)
+
+	// ListAdControlObjectsRouteWithResponse performs a GET /api/resources/{resource_id}/ad-control/objects (the `ListAdControlObjectsRoute` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListAdControlObjectsRouteWithResponse(ctx context.Context, resourceId string, params *ListAdControlObjectsRouteParams, reqEditors ...RequestEditorFn) (*ListAdControlObjectsRouteResult, error)
 
 	// GetCollectionStatusWithResponse performs a GET /api/resources/{resource_id}/collection-status (the `GetCollectionStatus` operationId) request.
 	//
@@ -60009,6 +57027,16 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetMediaConnectionTargetsWithResponse(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*GetMediaConnectionTargetsResult, error)
 
+	// AddMediaConnectionManualTargetWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AddMediaConnectionManualTargetWithBodyWithResponse(ctx context.Context, resourceId string, sessionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddMediaConnectionManualTargetResult, error)
+
+	// AddMediaConnectionManualTargetWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	AddMediaConnectionManualTargetWithResponse(ctx context.Context, resourceId string, sessionId string, body AddMediaConnectionManualTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*AddMediaConnectionManualTargetResult, error)
+
 	// DeleteMediaConnectionWithResponse performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id} (the `DeleteMediaConnection` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -60024,10 +57052,15 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateMediaConnectionWithResponse(ctx context.Context, resourceId string, connId int, body UpdateMediaConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMediaConnectionResult, error)
 
-	// GetMetaAdDailyRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-performance/daily (the `GetMetaAdDailyRoute` operationId) request.
+	// UpdateMetaAdObjectStatusRouteWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request,
+	// with any type of body and a specified content type.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetMetaAdDailyRouteWithResponse(ctx context.Context, resourceId string, connId int, params *GetMetaAdDailyRouteParams, reqEditors ...RequestEditorFn) (*GetMetaAdDailyRouteResult, error)
+	UpdateMetaAdObjectStatusRouteWithBodyWithResponse(ctx context.Context, resourceId string, connId int, objectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMetaAdObjectStatusRouteResult, error)
+
+	// UpdateMetaAdObjectStatusRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	UpdateMetaAdObjectStatusRouteWithResponse(ctx context.Context, resourceId string, connId int, objectId string, body UpdateMetaAdObjectStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMetaAdObjectStatusRouteResult, error)
 
 	// GetMetaAdRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id} (the `GetMetaAdRoute` operationId) request.
 	//
@@ -60043,11 +57076,6 @@ type ClientWithResponsesInterface interface {
 	// UpdateMetaAdStatusRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	UpdateMetaAdStatusRouteWithResponse(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMetaAdStatusRouteResult, error)
-
-	// ListMetaInstagramAccountsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/instagram-accounts (the `ListMetaInstagramAccountsRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	ListMetaInstagramAccountsRouteWithResponse(ctx context.Context, resourceId string, connId int, reqEditors ...RequestEditorFn) (*ListMetaInstagramAccountsRouteResult, error)
 
 	// ListConnectedMetaPagesRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages (the `ListConnectedMetaPagesRoute` operationId) request.
 	//
@@ -60074,50 +57102,10 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	DisconnectMetaPageRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*DisconnectMetaPageRouteResult, error)
 
-	// GetMetaPageInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/insights (the `GetMetaPageInsightsRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetMetaPageInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaPageInsightsRouteParams, reqEditors ...RequestEditorFn) (*GetMetaPageInsightsRouteResult, error)
-
-	// DisconnectMetaInstagramAccountRouteWithResponse performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `DisconnectMetaInstagramAccountRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	DisconnectMetaInstagramAccountRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*DisconnectMetaInstagramAccountRouteResult, error)
-
-	// GetMetaInstagramAccountRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `GetMetaInstagramAccountRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetMetaInstagramAccountRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*GetMetaInstagramAccountRouteResult, error)
-
-	// ConnectMetaInstagramAccountRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `ConnectMetaInstagramAccountRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	ConnectMetaInstagramAccountRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*ConnectMetaInstagramAccountRouteResult, error)
-
-	// GetMetaInstagramInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/insights (the `GetMetaInstagramInsightsRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetMetaInstagramInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaInstagramInsightsRouteParams, reqEditors ...RequestEditorFn) (*GetMetaInstagramInsightsRouteResult, error)
-
-	// ListMetaInstagramMediaRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media (the `ListMetaInstagramMediaRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	ListMetaInstagramMediaRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, params *ListMetaInstagramMediaRouteParams, reqEditors ...RequestEditorFn) (*ListMetaInstagramMediaRouteResult, error)
-
-	// GetMetaInstagramMediaInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media/{media_id}/insights (the `GetMetaInstagramMediaInsightsRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetMetaInstagramMediaInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, mediaId string, reqEditors ...RequestEditorFn) (*GetMetaInstagramMediaInsightsRouteResult, error)
-
 	// GetMetaPagePostsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts (the `GetMetaPagePostsRoute` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetMetaPagePostsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*GetMetaPagePostsRouteResult, error)
-
-	// GetMetaPostInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts/{post_id}/insights (the `GetMetaPostInsightsRoute` operationId) request.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GetMetaPostInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, postId string, reqEditors ...RequestEditorFn) (*GetMetaPostInsightsRouteResult, error)
 
 	// StartMediaConnectionWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/{source}/start (the `StartMediaConnection` operationId) request,
 	// with any type of body and a specified content type.
@@ -65307,6 +62295,82 @@ func (r ListExcelMediaCatalogResult) ContentType() string {
 	return ""
 }
 
+type ListHistoryImportSourcesResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HistoryImportSourcesResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ListHistoryImportSources401JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ListHistoryImportSources404JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ListHistoryImportSources422JSONResponseBody
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ListHistoryImportSources4XXJSONResponseBody
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ListHistoryImportSources5XXJSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListHistoryImportSourcesResult) GetJSON200() *HistoryImportSourcesResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListHistoryImportSourcesResult) GetJSON401() *ListHistoryImportSources401JSONResponseBody {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListHistoryImportSourcesResult) GetJSON404() *ListHistoryImportSources404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListHistoryImportSourcesResult) GetJSON422() *ListHistoryImportSources422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListHistoryImportSourcesResult) GetJSON4XX() *ListHistoryImportSources4XXJSONResponseBody {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListHistoryImportSourcesResult) GetJSON5XX() *ListHistoryImportSources5XXJSONResponseBody {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListHistoryImportSourcesResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListHistoryImportSourcesResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListHistoryImportSourcesResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListHistoryImportSourcesResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetDailyReportStatusResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -66053,6 +63117,82 @@ func (r GetBrandResult) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetBrandResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAdControlObjectsRouteResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdControlObjectsResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ListAdControlObjectsRoute401JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ListAdControlObjectsRoute404JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ListAdControlObjectsRoute422JSONResponseBody
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ListAdControlObjectsRoute4XXJSONResponseBody
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ListAdControlObjectsRoute5XXJSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAdControlObjectsRouteResult) GetJSON200() *AdControlObjectsResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListAdControlObjectsRouteResult) GetJSON401() *ListAdControlObjectsRoute401JSONResponseBody {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListAdControlObjectsRouteResult) GetJSON404() *ListAdControlObjectsRoute404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListAdControlObjectsRouteResult) GetJSON422() *ListAdControlObjectsRoute422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListAdControlObjectsRouteResult) GetJSON4XX() *ListAdControlObjectsRoute4XXJSONResponseBody {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListAdControlObjectsRouteResult) GetJSON5XX() *ListAdControlObjectsRoute5XXJSONResponseBody {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAdControlObjectsRouteResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAdControlObjectsRouteResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAdControlObjectsRouteResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAdControlObjectsRouteResult) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -67268,6 +64408,82 @@ func (r GetMediaConnectionTargetsResult) ContentType() string {
 	return ""
 }
 
+type AddMediaConnectionManualTargetResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MediaConnectionTarget
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *AddMediaConnectionManualTarget401JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *AddMediaConnectionManualTarget404JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *AddMediaConnectionManualTarget422JSONResponseBody
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *AddMediaConnectionManualTarget4XXJSONResponseBody
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *AddMediaConnectionManualTarget5XXJSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddMediaConnectionManualTargetResult) GetJSON200() *MediaConnectionTarget {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AddMediaConnectionManualTargetResult) GetJSON401() *AddMediaConnectionManualTarget401JSONResponseBody {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AddMediaConnectionManualTargetResult) GetJSON404() *AddMediaConnectionManualTarget404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AddMediaConnectionManualTargetResult) GetJSON422() *AddMediaConnectionManualTarget422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r AddMediaConnectionManualTargetResult) GetJSON4XX() *AddMediaConnectionManualTarget4XXJSONResponseBody {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r AddMediaConnectionManualTargetResult) GetJSON5XX() *AddMediaConnectionManualTarget5XXJSONResponseBody {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r AddMediaConnectionManualTargetResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddMediaConnectionManualTargetResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddMediaConnectionManualTargetResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddMediaConnectionManualTargetResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteMediaConnectionResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -67413,60 +64629,60 @@ func (r UpdateMediaConnectionResult) ContentType() string {
 	return ""
 }
 
-type GetMetaAdDailyRouteResult struct {
+type UpdateMetaAdObjectStatusRouteResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaAdDailyResponse
+	JSON200 *MetaAdObjectStatusResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMetaAdDailyRoute401JSONResponseBody
+	JSON401 *UpdateMetaAdObjectStatusRoute401JSONResponseBody
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMetaAdDailyRoute404JSONResponseBody
+	JSON404 *UpdateMetaAdObjectStatusRoute404JSONResponseBody
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMetaAdDailyRoute422JSONResponseBody
+	JSON422 *UpdateMetaAdObjectStatusRoute422JSONResponseBody
 	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMetaAdDailyRoute4XXJSONResponseBody
+	JSON4XX *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody
 	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMetaAdDailyRoute5XXJSONResponseBody
+	JSON5XX *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetaAdDailyRouteResult) GetJSON200() *MetaAdDailyResponse {
+func (r UpdateMetaAdObjectStatusRouteResult) GetJSON200() *MetaAdObjectStatusResponse {
 	return r.JSON200
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMetaAdDailyRouteResult) GetJSON401() *GetMetaAdDailyRoute401JSONResponseBody {
+func (r UpdateMetaAdObjectStatusRouteResult) GetJSON401() *UpdateMetaAdObjectStatusRoute401JSONResponseBody {
 	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMetaAdDailyRouteResult) GetJSON404() *GetMetaAdDailyRoute404JSONResponseBody {
+func (r UpdateMetaAdObjectStatusRouteResult) GetJSON404() *UpdateMetaAdObjectStatusRoute404JSONResponseBody {
 	return r.JSON404
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetaAdDailyRouteResult) GetJSON422() *GetMetaAdDailyRoute422JSONResponseBody {
+func (r UpdateMetaAdObjectStatusRouteResult) GetJSON422() *UpdateMetaAdObjectStatusRoute422JSONResponseBody {
 	return r.JSON422
 }
 
 // GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMetaAdDailyRouteResult) GetJSON4XX() *GetMetaAdDailyRoute4XXJSONResponseBody {
+func (r UpdateMetaAdObjectStatusRouteResult) GetJSON4XX() *UpdateMetaAdObjectStatusRoute4XXJSONResponseBody {
 	return r.JSON4XX
 }
 
 // GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMetaAdDailyRouteResult) GetJSON5XX() *GetMetaAdDailyRoute5XXJSONResponseBody {
+func (r UpdateMetaAdObjectStatusRouteResult) GetJSON5XX() *UpdateMetaAdObjectStatusRoute5XXJSONResponseBody {
 	return r.JSON5XX
 }
 
 // GetBody returns the raw response body bytes
-func (r GetMetaAdDailyRouteResult) GetBody() []byte {
+func (r UpdateMetaAdObjectStatusRouteResult) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetMetaAdDailyRouteResult) Status() string {
+func (r UpdateMetaAdObjectStatusRouteResult) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -67474,7 +64690,7 @@ func (r GetMetaAdDailyRouteResult) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetMetaAdDailyRouteResult) StatusCode() int {
+func (r UpdateMetaAdObjectStatusRouteResult) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -67482,7 +64698,7 @@ func (r GetMetaAdDailyRouteResult) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetaAdDailyRouteResult) ContentType() string {
+func (r UpdateMetaAdObjectStatusRouteResult) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -67635,82 +64851,6 @@ func (r UpdateMetaAdStatusRouteResult) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateMetaAdStatusRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListMetaInstagramAccountsRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]MetaInstagramAccountSummary
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ListMetaInstagramAccountsRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ListMetaInstagramAccountsRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ListMetaInstagramAccountsRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *ListMetaInstagramAccountsRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *ListMetaInstagramAccountsRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListMetaInstagramAccountsRouteResult) GetJSON200() *[]MetaInstagramAccountSummary {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ListMetaInstagramAccountsRouteResult) GetJSON401() *ListMetaInstagramAccountsRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ListMetaInstagramAccountsRouteResult) GetJSON404() *ListMetaInstagramAccountsRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ListMetaInstagramAccountsRouteResult) GetJSON422() *ListMetaInstagramAccountsRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r ListMetaInstagramAccountsRouteResult) GetJSON4XX() *ListMetaInstagramAccountsRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r ListMetaInstagramAccountsRouteResult) GetJSON5XX() *ListMetaInstagramAccountsRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r ListMetaInstagramAccountsRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListMetaInstagramAccountsRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListMetaInstagramAccountsRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListMetaInstagramAccountsRouteResult) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -68014,531 +65154,6 @@ func (r DisconnectMetaPageRouteResult) ContentType() string {
 	return ""
 }
 
-type GetMetaPageInsightsRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaInsightsResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMetaPageInsightsRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMetaPageInsightsRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMetaPageInsightsRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMetaPageInsightsRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMetaPageInsightsRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetaPageInsightsRouteResult) GetJSON200() *MetaInsightsResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMetaPageInsightsRouteResult) GetJSON401() *GetMetaPageInsightsRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMetaPageInsightsRouteResult) GetJSON404() *GetMetaPageInsightsRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetaPageInsightsRouteResult) GetJSON422() *GetMetaPageInsightsRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMetaPageInsightsRouteResult) GetJSON4XX() *GetMetaPageInsightsRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMetaPageInsightsRouteResult) GetJSON5XX() *GetMetaPageInsightsRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMetaPageInsightsRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMetaPageInsightsRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMetaPageInsightsRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetaPageInsightsRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DisconnectMetaInstagramAccountRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *DisconnectMetaInstagramAccountRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *DisconnectMetaInstagramAccountRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *DisconnectMetaInstagramAccountRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r DisconnectMetaInstagramAccountRouteResult) GetJSON401() *DisconnectMetaInstagramAccountRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r DisconnectMetaInstagramAccountRouteResult) GetJSON404() *DisconnectMetaInstagramAccountRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r DisconnectMetaInstagramAccountRouteResult) GetJSON422() *DisconnectMetaInstagramAccountRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r DisconnectMetaInstagramAccountRouteResult) GetJSON4XX() *DisconnectMetaInstagramAccountRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r DisconnectMetaInstagramAccountRouteResult) GetJSON5XX() *DisconnectMetaInstagramAccountRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r DisconnectMetaInstagramAccountRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DisconnectMetaInstagramAccountRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DisconnectMetaInstagramAccountRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DisconnectMetaInstagramAccountRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetMetaInstagramAccountRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaInstagramAccountResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMetaInstagramAccountRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMetaInstagramAccountRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMetaInstagramAccountRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMetaInstagramAccountRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMetaInstagramAccountRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetaInstagramAccountRouteResult) GetJSON200() *MetaInstagramAccountResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMetaInstagramAccountRouteResult) GetJSON401() *GetMetaInstagramAccountRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMetaInstagramAccountRouteResult) GetJSON404() *GetMetaInstagramAccountRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetaInstagramAccountRouteResult) GetJSON422() *GetMetaInstagramAccountRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMetaInstagramAccountRouteResult) GetJSON4XX() *GetMetaInstagramAccountRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMetaInstagramAccountRouteResult) GetJSON5XX() *GetMetaInstagramAccountRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMetaInstagramAccountRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMetaInstagramAccountRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMetaInstagramAccountRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetaInstagramAccountRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ConnectMetaInstagramAccountRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaInstagramAccountResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ConnectMetaInstagramAccountRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ConnectMetaInstagramAccountRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ConnectMetaInstagramAccountRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *ConnectMetaInstagramAccountRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *ConnectMetaInstagramAccountRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ConnectMetaInstagramAccountRouteResult) GetJSON200() *MetaInstagramAccountResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ConnectMetaInstagramAccountRouteResult) GetJSON401() *ConnectMetaInstagramAccountRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ConnectMetaInstagramAccountRouteResult) GetJSON404() *ConnectMetaInstagramAccountRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ConnectMetaInstagramAccountRouteResult) GetJSON422() *ConnectMetaInstagramAccountRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r ConnectMetaInstagramAccountRouteResult) GetJSON4XX() *ConnectMetaInstagramAccountRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r ConnectMetaInstagramAccountRouteResult) GetJSON5XX() *ConnectMetaInstagramAccountRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r ConnectMetaInstagramAccountRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ConnectMetaInstagramAccountRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ConnectMetaInstagramAccountRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ConnectMetaInstagramAccountRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetMetaInstagramInsightsRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaInsightsResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMetaInstagramInsightsRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMetaInstagramInsightsRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMetaInstagramInsightsRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMetaInstagramInsightsRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMetaInstagramInsightsRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetaInstagramInsightsRouteResult) GetJSON200() *MetaInsightsResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMetaInstagramInsightsRouteResult) GetJSON401() *GetMetaInstagramInsightsRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMetaInstagramInsightsRouteResult) GetJSON404() *GetMetaInstagramInsightsRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetaInstagramInsightsRouteResult) GetJSON422() *GetMetaInstagramInsightsRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMetaInstagramInsightsRouteResult) GetJSON4XX() *GetMetaInstagramInsightsRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMetaInstagramInsightsRouteResult) GetJSON5XX() *GetMetaInstagramInsightsRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMetaInstagramInsightsRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMetaInstagramInsightsRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMetaInstagramInsightsRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetaInstagramInsightsRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListMetaInstagramMediaRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaInstagramMediaResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ListMetaInstagramMediaRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ListMetaInstagramMediaRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *ListMetaInstagramMediaRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *ListMetaInstagramMediaRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *ListMetaInstagramMediaRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListMetaInstagramMediaRouteResult) GetJSON200() *MetaInstagramMediaResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ListMetaInstagramMediaRouteResult) GetJSON401() *ListMetaInstagramMediaRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ListMetaInstagramMediaRouteResult) GetJSON404() *ListMetaInstagramMediaRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ListMetaInstagramMediaRouteResult) GetJSON422() *ListMetaInstagramMediaRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r ListMetaInstagramMediaRouteResult) GetJSON4XX() *ListMetaInstagramMediaRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r ListMetaInstagramMediaRouteResult) GetJSON5XX() *ListMetaInstagramMediaRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r ListMetaInstagramMediaRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListMetaInstagramMediaRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListMetaInstagramMediaRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListMetaInstagramMediaRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetMetaInstagramMediaInsightsRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaInstagramMediaInsightsResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMetaInstagramMediaInsightsRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMetaInstagramMediaInsightsRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMetaInstagramMediaInsightsRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetaInstagramMediaInsightsRouteResult) GetJSON200() *MetaInstagramMediaInsightsResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMetaInstagramMediaInsightsRouteResult) GetJSON401() *GetMetaInstagramMediaInsightsRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMetaInstagramMediaInsightsRouteResult) GetJSON404() *GetMetaInstagramMediaInsightsRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetaInstagramMediaInsightsRouteResult) GetJSON422() *GetMetaInstagramMediaInsightsRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMetaInstagramMediaInsightsRouteResult) GetJSON4XX() *GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMetaInstagramMediaInsightsRouteResult) GetJSON5XX() *GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMetaInstagramMediaInsightsRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMetaInstagramMediaInsightsRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMetaInstagramMediaInsightsRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetaInstagramMediaInsightsRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetMetaPagePostsRouteResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -68609,82 +65224,6 @@ func (r GetMetaPagePostsRouteResult) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMetaPagePostsRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetMetaPostInsightsRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaPostInsightsResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMetaPostInsightsRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMetaPostInsightsRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMetaPostInsightsRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMetaPostInsightsRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMetaPostInsightsRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetaPostInsightsRouteResult) GetJSON200() *MetaPostInsightsResponse {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMetaPostInsightsRouteResult) GetJSON401() *GetMetaPostInsightsRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMetaPostInsightsRouteResult) GetJSON404() *GetMetaPostInsightsRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetaPostInsightsRouteResult) GetJSON422() *GetMetaPostInsightsRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMetaPostInsightsRouteResult) GetJSON4XX() *GetMetaPostInsightsRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMetaPostInsightsRouteResult) GetJSON5XX() *GetMetaPostInsightsRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMetaPostInsightsRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMetaPostInsightsRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMetaPostInsightsRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetaPostInsightsRouteResult) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -69758,6 +66297,17 @@ func (c *ClientWithResponses) ListExcelMediaCatalogWithResponse(ctx context.Cont
 	return ParseListExcelMediaCatalogResult(rsp)
 }
 
+// ListHistoryImportSourcesWithResponse performs a GET /api/media-connections/history-import/sources (the `ListHistoryImportSources` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListHistoryImportSourcesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListHistoryImportSourcesResult, error) {
+	rsp, err := c.ListHistoryImportSources(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListHistoryImportSourcesResult(rsp)
+}
+
 // GetDailyReportStatusWithResponse performs a GET /api/report/daily/{report_id}/status (the `GetDailyReportStatus` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -69877,6 +66427,17 @@ func (c *ClientWithResponses) GetBrandWithResponse(ctx context.Context, resource
 		return nil, err
 	}
 	return ParseGetBrandResult(rsp)
+}
+
+// ListAdControlObjectsRouteWithResponse performs a GET /api/resources/{resource_id}/ad-control/objects (the `ListAdControlObjectsRoute` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListAdControlObjectsRouteWithResponse(ctx context.Context, resourceId string, params *ListAdControlObjectsRouteParams, reqEditors ...RequestEditorFn) (*ListAdControlObjectsRouteResult, error) {
+	rsp, err := c.ListAdControlObjectsRoute(ctx, resourceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAdControlObjectsRouteResult(rsp)
 }
 
 // GetCollectionStatusWithResponse performs a GET /api/resources/{resource_id}/collection-status (the `GetCollectionStatus` operationId) request.
@@ -70100,6 +66661,28 @@ func (c *ClientWithResponses) GetMediaConnectionTargetsWithResponse(ctx context.
 	return ParseGetMediaConnectionTargetsResult(rsp)
 }
 
+// AddMediaConnectionManualTargetWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AddMediaConnectionManualTargetWithBodyWithResponse(ctx context.Context, resourceId string, sessionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddMediaConnectionManualTargetResult, error) {
+	rsp, err := c.AddMediaConnectionManualTargetWithBody(ctx, resourceId, sessionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddMediaConnectionManualTargetResult(rsp)
+}
+
+// AddMediaConnectionManualTargetWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AddMediaConnectionManualTargetWithResponse(ctx context.Context, resourceId string, sessionId string, body AddMediaConnectionManualTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*AddMediaConnectionManualTargetResult, error) {
+	rsp, err := c.AddMediaConnectionManualTarget(ctx, resourceId, sessionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddMediaConnectionManualTargetResult(rsp)
+}
+
 // DeleteMediaConnectionWithResponse performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id} (the `DeleteMediaConnection` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -70133,15 +66716,26 @@ func (c *ClientWithResponses) UpdateMediaConnectionWithResponse(ctx context.Cont
 	return ParseUpdateMediaConnectionResult(rsp)
 }
 
-// GetMetaAdDailyRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-performance/daily (the `GetMetaAdDailyRoute` operationId) request.
+// UpdateMetaAdObjectStatusRouteWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request,
+// with any type of body and a specified content type.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMetaAdDailyRouteWithResponse(ctx context.Context, resourceId string, connId int, params *GetMetaAdDailyRouteParams, reqEditors ...RequestEditorFn) (*GetMetaAdDailyRouteResult, error) {
-	rsp, err := c.GetMetaAdDailyRoute(ctx, resourceId, connId, params, reqEditors...)
+func (c *ClientWithResponses) UpdateMetaAdObjectStatusRouteWithBodyWithResponse(ctx context.Context, resourceId string, connId int, objectId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMetaAdObjectStatusRouteResult, error) {
+	rsp, err := c.UpdateMetaAdObjectStatusRouteWithBody(ctx, resourceId, connId, objectId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetMetaAdDailyRouteResult(rsp)
+	return ParseUpdateMetaAdObjectStatusRouteResult(rsp)
+}
+
+// UpdateMetaAdObjectStatusRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ad-objects/{object_id}/status (the `UpdateMetaAdObjectStatusRoute` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateMetaAdObjectStatusRouteWithResponse(ctx context.Context, resourceId string, connId int, objectId string, body UpdateMetaAdObjectStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMetaAdObjectStatusRouteResult, error) {
+	rsp, err := c.UpdateMetaAdObjectStatusRoute(ctx, resourceId, connId, objectId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMetaAdObjectStatusRouteResult(rsp)
 }
 
 // GetMetaAdRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id} (the `GetMetaAdRoute` operationId) request.
@@ -70175,17 +66769,6 @@ func (c *ClientWithResponses) UpdateMetaAdStatusRouteWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseUpdateMetaAdStatusRouteResult(rsp)
-}
-
-// ListMetaInstagramAccountsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/instagram-accounts (the `ListMetaInstagramAccountsRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListMetaInstagramAccountsRouteWithResponse(ctx context.Context, resourceId string, connId int, reqEditors ...RequestEditorFn) (*ListMetaInstagramAccountsRouteResult, error) {
-	rsp, err := c.ListMetaInstagramAccountsRoute(ctx, resourceId, connId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListMetaInstagramAccountsRouteResult(rsp)
 }
 
 // ListConnectedMetaPagesRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages (the `ListConnectedMetaPagesRoute` operationId) request.
@@ -70243,83 +66826,6 @@ func (c *ClientWithResponses) DisconnectMetaPageRouteWithResponse(ctx context.Co
 	return ParseDisconnectMetaPageRouteResult(rsp)
 }
 
-// GetMetaPageInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/insights (the `GetMetaPageInsightsRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMetaPageInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaPageInsightsRouteParams, reqEditors ...RequestEditorFn) (*GetMetaPageInsightsRouteResult, error) {
-	rsp, err := c.GetMetaPageInsightsRoute(ctx, resourceId, connId, pageId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMetaPageInsightsRouteResult(rsp)
-}
-
-// DisconnectMetaInstagramAccountRouteWithResponse performs a DELETE /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `DisconnectMetaInstagramAccountRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DisconnectMetaInstagramAccountRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*DisconnectMetaInstagramAccountRouteResult, error) {
-	rsp, err := c.DisconnectMetaInstagramAccountRoute(ctx, resourceId, connId, pageId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDisconnectMetaInstagramAccountRouteResult(rsp)
-}
-
-// GetMetaInstagramAccountRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `GetMetaInstagramAccountRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMetaInstagramAccountRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*GetMetaInstagramAccountRouteResult, error) {
-	rsp, err := c.GetMetaInstagramAccountRoute(ctx, resourceId, connId, pageId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMetaInstagramAccountRouteResult(rsp)
-}
-
-// ConnectMetaInstagramAccountRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram (the `ConnectMetaInstagramAccountRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ConnectMetaInstagramAccountRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, reqEditors ...RequestEditorFn) (*ConnectMetaInstagramAccountRouteResult, error) {
-	rsp, err := c.ConnectMetaInstagramAccountRoute(ctx, resourceId, connId, pageId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseConnectMetaInstagramAccountRouteResult(rsp)
-}
-
-// GetMetaInstagramInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/insights (the `GetMetaInstagramInsightsRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMetaInstagramInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, params *GetMetaInstagramInsightsRouteParams, reqEditors ...RequestEditorFn) (*GetMetaInstagramInsightsRouteResult, error) {
-	rsp, err := c.GetMetaInstagramInsightsRoute(ctx, resourceId, connId, pageId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMetaInstagramInsightsRouteResult(rsp)
-}
-
-// ListMetaInstagramMediaRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media (the `ListMetaInstagramMediaRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ListMetaInstagramMediaRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, params *ListMetaInstagramMediaRouteParams, reqEditors ...RequestEditorFn) (*ListMetaInstagramMediaRouteResult, error) {
-	rsp, err := c.ListMetaInstagramMediaRoute(ctx, resourceId, connId, pageId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListMetaInstagramMediaRouteResult(rsp)
-}
-
-// GetMetaInstagramMediaInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/instagram/media/{media_id}/insights (the `GetMetaInstagramMediaInsightsRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMetaInstagramMediaInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, mediaId string, reqEditors ...RequestEditorFn) (*GetMetaInstagramMediaInsightsRouteResult, error) {
-	rsp, err := c.GetMetaInstagramMediaInsightsRoute(ctx, resourceId, connId, pageId, mediaId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMetaInstagramMediaInsightsRouteResult(rsp)
-}
-
 // GetMetaPagePostsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts (the `GetMetaPagePostsRoute` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -70329,17 +66835,6 @@ func (c *ClientWithResponses) GetMetaPagePostsRouteWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetMetaPagePostsRouteResult(rsp)
-}
-
-// GetMetaPostInsightsRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages/{page_id}/posts/{post_id}/insights (the `GetMetaPostInsightsRoute` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMetaPostInsightsRouteWithResponse(ctx context.Context, resourceId string, connId int, pageId string, postId string, reqEditors ...RequestEditorFn) (*GetMetaPostInsightsRouteResult, error) {
-	rsp, err := c.GetMetaPostInsightsRoute(ctx, resourceId, connId, pageId, postId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMetaPostInsightsRouteResult(rsp)
 }
 
 // StartMediaConnectionWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/{source}/start (the `StartMediaConnection` operationId) request,
@@ -74785,6 +71280,67 @@ func ParseListExcelMediaCatalogResult(rsp *http.Response) (*ListExcelMediaCatalo
 	return response, nil
 }
 
+// ParseListHistoryImportSourcesResult parses an HTTP response from a ListHistoryImportSourcesWithResponse call
+func ParseListHistoryImportSourcesResult(rsp *http.Response) (*ListHistoryImportSourcesResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListHistoryImportSourcesResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HistoryImportSourcesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ListHistoryImportSources401JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListHistoryImportSources404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ListHistoryImportSources422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ListHistoryImportSources4XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ListHistoryImportSources5XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetDailyReportStatusResult parses an HTTP response from a GetDailyReportStatusWithResponse call
 func ParseGetDailyReportStatusResult(rsp *http.Response) (*GetDailyReportStatusResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -75365,6 +71921,67 @@ func ParseGetBrandResult(rsp *http.Response) (*GetBrandResult, error) {
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
 		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAdControlObjectsRouteResult parses an HTTP response from a ListAdControlObjectsRouteWithResponse call
+func ParseListAdControlObjectsRouteResult(rsp *http.Response) (*ListAdControlObjectsRouteResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAdControlObjectsRouteResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdControlObjectsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ListAdControlObjectsRoute401JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListAdControlObjectsRoute404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ListAdControlObjectsRoute422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ListAdControlObjectsRoute4XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ListAdControlObjectsRoute5XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -76344,6 +72961,67 @@ func ParseGetMediaConnectionTargetsResult(rsp *http.Response) (*GetMediaConnecti
 	return response, nil
 }
 
+// ParseAddMediaConnectionManualTargetResult parses an HTTP response from a AddMediaConnectionManualTargetWithResponse call
+func ParseAddMediaConnectionManualTargetResult(rsp *http.Response) (*AddMediaConnectionManualTargetResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddMediaConnectionManualTargetResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MediaConnectionTarget
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest AddMediaConnectionManualTarget401JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AddMediaConnectionManualTarget404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest AddMediaConnectionManualTarget422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest AddMediaConnectionManualTarget4XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest AddMediaConnectionManualTarget5XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteMediaConnectionResult parses an HTTP response from a DeleteMediaConnectionWithResponse call
 func ParseDeleteMediaConnectionResult(rsp *http.Response) (*DeleteMediaConnectionResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -76462,57 +73140,57 @@ func ParseUpdateMediaConnectionResult(rsp *http.Response) (*UpdateMediaConnectio
 	return response, nil
 }
 
-// ParseGetMetaAdDailyRouteResult parses an HTTP response from a GetMetaAdDailyRouteWithResponse call
-func ParseGetMetaAdDailyRouteResult(rsp *http.Response) (*GetMetaAdDailyRouteResult, error) {
+// ParseUpdateMetaAdObjectStatusRouteResult parses an HTTP response from a UpdateMetaAdObjectStatusRouteWithResponse call
+func ParseUpdateMetaAdObjectStatusRouteResult(rsp *http.Response) (*UpdateMetaAdObjectStatusRouteResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetMetaAdDailyRouteResult{
+	response := &UpdateMetaAdObjectStatusRouteResult{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaAdDailyResponse
+		var dest MetaAdObjectStatusResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMetaAdDailyRoute401JSONResponseBody
+		var dest UpdateMetaAdObjectStatusRoute401JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMetaAdDailyRoute404JSONResponseBody
+		var dest UpdateMetaAdObjectStatusRoute404JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMetaAdDailyRoute422JSONResponseBody
+		var dest UpdateMetaAdObjectStatusRoute422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMetaAdDailyRoute4XXJSONResponseBody
+		var dest UpdateMetaAdObjectStatusRoute4XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON4XX = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMetaAdDailyRoute5XXJSONResponseBody
+		var dest UpdateMetaAdObjectStatusRoute5XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -76635,67 +73313,6 @@ func ParseUpdateMetaAdStatusRouteResult(rsp *http.Response) (*UpdateMetaAdStatus
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
 		var dest UpdateMetaAdStatusRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListMetaInstagramAccountsRouteResult parses an HTTP response from a ListMetaInstagramAccountsRouteWithResponse call
-func ParseListMetaInstagramAccountsRouteResult(rsp *http.Response) (*ListMetaInstagramAccountsRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListMetaInstagramAccountsRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []MetaInstagramAccountSummary
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest ListMetaInstagramAccountsRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ListMetaInstagramAccountsRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ListMetaInstagramAccountsRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest ListMetaInstagramAccountsRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest ListMetaInstagramAccountsRoute5XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -76946,429 +73563,6 @@ func ParseDisconnectMetaPageRouteResult(rsp *http.Response) (*DisconnectMetaPage
 	return response, nil
 }
 
-// ParseGetMetaPageInsightsRouteResult parses an HTTP response from a GetMetaPageInsightsRouteWithResponse call
-func ParseGetMetaPageInsightsRouteResult(rsp *http.Response) (*GetMetaPageInsightsRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMetaPageInsightsRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaInsightsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMetaPageInsightsRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMetaPageInsightsRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMetaPageInsightsRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMetaPageInsightsRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMetaPageInsightsRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDisconnectMetaInstagramAccountRouteResult parses an HTTP response from a DisconnectMetaInstagramAccountRouteWithResponse call
-func ParseDisconnectMetaInstagramAccountRouteResult(rsp *http.Response) (*DisconnectMetaInstagramAccountRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DisconnectMetaInstagramAccountRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest DisconnectMetaInstagramAccountRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest DisconnectMetaInstagramAccountRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest DisconnectMetaInstagramAccountRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest DisconnectMetaInstagramAccountRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest DisconnectMetaInstagramAccountRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetMetaInstagramAccountRouteResult parses an HTTP response from a GetMetaInstagramAccountRouteWithResponse call
-func ParseGetMetaInstagramAccountRouteResult(rsp *http.Response) (*GetMetaInstagramAccountRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMetaInstagramAccountRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaInstagramAccountResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMetaInstagramAccountRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMetaInstagramAccountRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMetaInstagramAccountRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMetaInstagramAccountRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMetaInstagramAccountRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseConnectMetaInstagramAccountRouteResult parses an HTTP response from a ConnectMetaInstagramAccountRouteWithResponse call
-func ParseConnectMetaInstagramAccountRouteResult(rsp *http.Response) (*ConnectMetaInstagramAccountRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ConnectMetaInstagramAccountRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaInstagramAccountResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest ConnectMetaInstagramAccountRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ConnectMetaInstagramAccountRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ConnectMetaInstagramAccountRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest ConnectMetaInstagramAccountRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest ConnectMetaInstagramAccountRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetMetaInstagramInsightsRouteResult parses an HTTP response from a GetMetaInstagramInsightsRouteWithResponse call
-func ParseGetMetaInstagramInsightsRouteResult(rsp *http.Response) (*GetMetaInstagramInsightsRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMetaInstagramInsightsRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaInsightsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMetaInstagramInsightsRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMetaInstagramInsightsRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMetaInstagramInsightsRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMetaInstagramInsightsRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMetaInstagramInsightsRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListMetaInstagramMediaRouteResult parses an HTTP response from a ListMetaInstagramMediaRouteWithResponse call
-func ParseListMetaInstagramMediaRouteResult(rsp *http.Response) (*ListMetaInstagramMediaRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListMetaInstagramMediaRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaInstagramMediaResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest ListMetaInstagramMediaRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ListMetaInstagramMediaRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ListMetaInstagramMediaRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest ListMetaInstagramMediaRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest ListMetaInstagramMediaRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetMetaInstagramMediaInsightsRouteResult parses an HTTP response from a GetMetaInstagramMediaInsightsRouteWithResponse call
-func ParseGetMetaInstagramMediaInsightsRouteResult(rsp *http.Response) (*GetMetaInstagramMediaInsightsRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMetaInstagramMediaInsightsRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaInstagramMediaInsightsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMetaInstagramMediaInsightsRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMetaInstagramMediaInsightsRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMetaInstagramMediaInsightsRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMetaInstagramMediaInsightsRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMetaInstagramMediaInsightsRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetMetaPagePostsRouteResult parses an HTTP response from a GetMetaPagePostsRouteWithResponse call
 func ParseGetMetaPagePostsRouteResult(rsp *http.Response) (*GetMetaPagePostsRouteResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -77420,67 +73614,6 @@ func ParseGetMetaPagePostsRouteResult(rsp *http.Response) (*GetMetaPagePostsRout
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
 		var dest GetMetaPagePostsRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetMetaPostInsightsRouteResult parses an HTTP response from a GetMetaPostInsightsRouteWithResponse call
-func ParseGetMetaPostInsightsRouteResult(rsp *http.Response) (*GetMetaPostInsightsRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMetaPostInsightsRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaPostInsightsResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMetaPostInsightsRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMetaPostInsightsRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMetaPostInsightsRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMetaPostInsightsRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMetaPostInsightsRoute5XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
