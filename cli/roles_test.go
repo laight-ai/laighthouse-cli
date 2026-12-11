@@ -50,12 +50,12 @@ func TestRolesCreateAllFollowsRegistry(t *testing.T) {
 
 func TestRolesCreatePermissionFlag(t *testing.T) {
 	f := setup(t)
-	out, err := run(t, f, "roles", "create", "마케터2", "-p", "report.read,report.export", "-p", "dashboard.manage")
+	out, err := run(t, f, "roles", "create", "마케터2", "-p", "report.read,report.export", "-p", "ad_asset.manage")
 	if err != nil {
 		t.Fatal(err)
 	}
 	body := postedRole(t, f, 0)
-	if want := []any{"report.read", "report.export", "dashboard.manage"}; !reflect.DeepEqual(body["permission_keys"], want) {
+	if want := []any{"report.read", "report.export", "ad_asset.manage"}; !reflect.DeepEqual(body["permission_keys"], want) {
 		t.Fatalf("쉼표와 반복 지정을 모두 받아야 하는데 %v", body["permission_keys"])
 	}
 	if len(f.seen("GET", "/api/authz/permissions")) != 0 {

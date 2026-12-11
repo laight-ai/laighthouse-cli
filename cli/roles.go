@@ -322,7 +322,7 @@ PATCH /api/authz/roles/{id}
 확인 없이 바로 바꾸므로, 보낼 요청을 먼저 보려면 --dry-run을 붙이세요.
 필요 권한: role.manage (조직 전체), 그리고 바꿀 역할보다 높은 역할`,
 		Example: `  ` + binName + ` roles update 마케터 --name 마케팅 담당
-  ` + binName + ` roles update 마케터 -p report.read,report.export,dashboard.manage --dry-run`,
+  ` + binName + ` roles update 마케터 -p report.read,report.export,ad_asset.manage --dry-run`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if name == "" && !perms.set() {

@@ -40,7 +40,7 @@ POST /api/resources/{brand}/data-uploads
 
 파일은 서버에서 비동기로 처리됩니다. --wait를 붙이면 끝날 때까지 기다리고,
 아니면 'upload status <ID>'로 확인합니다. 지난 업로드는 'upload history'로 봅니다.
-필요 권한: datasource.connect. 브랜드에 data_upload 기능이 켜져 있어야 합니다.`,
+필요 권한: datasource.manage. 브랜드에 data_upload 기능이 켜져 있어야 합니다.`,
 		Example: `  ` + binName + ` upload ./naver_2026-10.xlsx --wait
   ` + binName + ` upload ./sales.csv --connection naver --date 2026-10-01`,
 		Args: func(cmd *cobra.Command, args []string) error {
