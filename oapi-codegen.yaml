@@ -12,11 +12,11 @@ output-options:
   include-operation-ids:
     - accept_invite
     - accept_received_invite
+    - add_media_connection_manual_target
     - add_team_member
     - archive_resource
     - brand_permissions
     - complete_media_connection_session
-    - connect_meta_instagram_account_route
     - connect_meta_pages_route
     - create_binding
     - create_excel_media_connection
@@ -31,7 +31,6 @@ output-options:
     - delete_media_connection
     - delete_role
     - delete_team
-    - disconnect_meta_instagram_account_route
     - disconnect_meta_page_route
     - download_data_upload_original
     - download_data_upload_original_content
@@ -52,14 +51,8 @@ output-options:
     - get_media_connection_accounts
     - get_media_connection_targets
     - get_member_held_permissions
-    - get_meta_ad_daily_route
     - get_meta_ad_route
-    - get_meta_instagram_account_route
-    - get_meta_instagram_insights_route
-    - get_meta_instagram_media_insights_route
-    - get_meta_page_insights_route
     - get_meta_page_posts_route
-    - get_meta_post_insights_route
     - get_monthly_report_status
     - get_mtd_report_status
     - get_my_held_permissions
@@ -72,17 +65,17 @@ output-options:
     - get_role_acting_permissions
     - get_storage_quota
     - invite_status
+    - list_ad_control_objects_route
     - list_available_meta_pages_route
     - list_bindings
     - list_brand
     - list_connected_meta_pages_route
     - list_data_upload_sources
     - list_excel_media_catalog
+    - list_history_import_sources
     - list_invites
     - list_media_connections
     - list_members
-    - list_meta_instagram_accounts_route
-    - list_meta_instagram_media_route
     - list_my_peers
     - list_my_teams
     - list_node_access
@@ -109,6 +102,7 @@ output-options:
     - stream_data_upload_events
     - transfer_ownership
     - update_media_connection
+    - update_meta_ad_object_status_route
     - update_meta_ad_status_route
     - update_role
     - update_team
