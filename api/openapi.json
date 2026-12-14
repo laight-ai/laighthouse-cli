@@ -3213,18 +3213,6 @@
             ],
             "title": "Email"
           },
-          "expires_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Expires At"
-          },
           "guest_scope_expandable": {
             "title": "Guest Scope Expandable",
             "type": "boolean"
@@ -3281,7 +3269,6 @@
           "kind",
           "status",
           "joined_at",
-          "expires_at",
           "guest_scope_type",
           "guest_scope_resource_ids",
           "guest_scope_expandable"
@@ -3983,21 +3970,6 @@
         "title": "PatchBindingInput",
         "type": "object"
       },
-      "PatchMemberInput": {
-        "additionalProperties": false,
-        "properties": {
-          "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "expires_at"
-        ],
-        "title": "PatchMemberInput",
-        "type": "object"
-      },
       "PatchReportPublishOutput": {
         "properties": {
           "id": {
@@ -4260,18 +4232,6 @@
             ],
             "title": "Email"
           },
-          "expires_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Expires At"
-          },
           "kind": {
             "$ref": "#/components/schemas/TenantMembershipKind"
           },
@@ -4296,7 +4256,6 @@
           "name",
           "email",
           "kind",
-          "expires_at",
           "bindings"
         ],
         "title": "PeerOutput",
@@ -10217,200 +10176,6 @@
                     }
                   ],
                   "title": "Response 422 Offboard Member"
-                }
-              }
-            }
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/InviteConflictErrorResponse"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "authz"
-        ]
-      },
-      "patch": {
-        "operationId": "patch_member",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "user_uid",
-            "required": true,
-            "schema": {
-              "title": "User Uid",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PatchMemberInput"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MemberOutput"
-                }
-              }
-            }
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/GrantErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/StorageErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/LogoErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ApproverDesignationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 400 Patch Member"
-                }
-              }
-            }
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/GrantErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/InviteErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 403 Patch Member"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/InviteErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Patch Member"
-                }
-              }
-            }
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ApproverDesignationRequiredErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/LockoutErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/LevelInUseErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/InviteErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/InviteConflictErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/StorageErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 409 Patch Member"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Patch Member"
                 }
               }
             }

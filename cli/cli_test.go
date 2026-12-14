@@ -382,3 +382,41 @@ func TestBrowserLoginUnavailableSuggestsPassword(t *testing.T) {
 		t.Fatalf("--password 안내를 기대했는데 %v", err)
 	}
 }
+
+// D117로 멤버십 만료일이 없어졌다. members 표에 만료일 열이 없고, 헤더와 행의 칸 수가 맞아야 한다.
+func TestMembersTableColumns(t *testing.T) {
+	f := setup(t)
+	out, err := run(t, f, "members", "--all")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out, "만료일") {
+		t.Fatalf("멤버 표에 만료일 열이 없어야 하는데:\n%s", out)
+	}
+	lines := strings.Split(strings.TrimSpace(out), "\n")
+	if len(lines) != 3 {
+		t.Fatalf("헤더와 멤버 두 줄을 기대했는데:\n%s", out)
+	}
+	want := len(strings.Fields(lines[0]))
+	for _, l := range lines[1:] {
+		if got := len(strings.Fields(l)); got != want {
+			t.Errorf("헤더는 %d칸인데 행은 %d칸입니다: %q", want, got, l)
+		}
+	}
+}
+
+func TestMembersShowText(t *testing.T) {
+	f := setup(t)
+	out, err := run(t, f, "members", "show", "lee@")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"이메일: lee@x.com", "구분:   guest", "가입일: 2026-02-01", "권한:", "u2.marker"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("출력에 %q가 없습니다:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "만료일") {
+		t.Errorf("멤버 정보에 만료일이 없어야 하는데:\n%s", out)
+	}
+}

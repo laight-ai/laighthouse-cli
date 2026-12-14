@@ -18,7 +18,8 @@ func newMembersCmd(g *Env) *cobra.Command {
 		`내 조직(테넌트)의 멤버 명단을 봅니다. 웹의 "조직 관리 > 멤버" 화면에 해당합니다.
 GET /api/authz/members
 
-정식 멤버(member)와 게스트(guest)가 함께 나오며, 게스트는 만료일이 표시됩니다.
+정식 멤버(member)와 게스트(guest)가 함께 나옵니다. 접근 기한은 멤버가 아니라 역할 부여마다 정해지므로
+'`+binName+` brands access'의 만료일 열에서 확인하세요.
 새 멤버를 부르려면 '`+binName+` invite <이메일>'을 쓰세요.
 필요 권한: member.read (조직 전체)`,
 		newMembersShowCmd(g))
@@ -40,14 +41,10 @@ func newMembersListCmd(g *Env) *cobra.Command {
 			}
 			rows := make([][]string, 0, len(items))
 			for _, m := range items {
-				exp := ""
-				if m.ExpiresAt != nil {
-					exp = m.ExpiresAt.Format(time.DateOnly)
-				}
-				rows = append(rows, []string{Deref(m.Email), Deref(m.Name), string(m.Kind), m.Status, m.JoinedAt.Format(time.DateOnly), exp, m.UserUid})
+				rows = append(rows, []string{Deref(m.Email), Deref(m.Name), string(m.Kind), m.Status, m.JoinedAt.Format(time.DateOnly), m.UserUid})
 			}
 			return g.out.Table(map[string]any{"items": items, "next_after": next},
-				[]string{"이메일", "이름", "구분", "상태", "가입일", "만료일", "UID"}, rows)
+				[]string{"이메일", "이름", "구분", "상태", "가입일", "UID"}, rows)
 		},
 	}
 	cf.Bind(cmd)
@@ -74,6 +71,7 @@ func newMembersShowCmd(g *Env) *cobra.Command {
 		Short:   "멤버 정보와 가진 권한",
 		Long: `멤버 한 명의 정보와, 그 멤버가 어떤 권한을 어느 범위(조직 전체 또는 브랜드)에서 가졌는지 봅니다.
 웹의 "이 사용자로 보기"와 같습니다. 이메일은 일부만 적어도 한 명으로 정해지면 됩니다.
+접근 기한(역할 부여의 만료일)은 '` + binName + ` brands access'에서 확인하세요.
 GET /api/authz/members/{uid}/permissions
 필요 권한: member.read, permission.inspect`,
 		Args: cobra.ExactArgs(1),
@@ -109,9 +107,6 @@ GET /api/authz/members/{uid}/permissions
 			w := cmd.OutOrStdout()
 			fmt.Fprintf(w, "이메일: %s\n이름:   %s\n구분:   %s\n상태:   %s\n가입일: %s\nUID:    %s\n",
 				Deref(m.Email), Deref(m.Name), m.Kind, m.Status, m.JoinedAt.Format(time.DateOnly), m.UserUid)
-			if m.ExpiresAt != nil {
-				fmt.Fprintf(w, "만료일: %s\n", m.ExpiresAt.Format(time.DateOnly))
-			}
 			fmt.Fprintln(w, "\n권한:")
 			return g.out.Table(nil, []string{"범위", "권한 키"}, heldScopeRows(resp.JSON200.Items))
 		},
