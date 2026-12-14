@@ -69,7 +69,7 @@ func TestDeviceLoginDenied(t *testing.T) {
 func TestDeviceTokensRefreshAndRevokeViaOAuth(t *testing.T) {
 	f, s, srv := newTestSession(t)
 	tk := deviceLogin(t, s)
-	s.Store.Save(config.EnvDev, tk)
+	s.Store.Save(config.EnvProd, tk)
 
 	f.now = f.now.Add(59*time.Minute + 30*time.Second)
 	req, _ := http.NewRequest(http.MethodGet, srv.URL+"/api/thing", nil)
@@ -81,7 +81,7 @@ func TestDeviceTokensRefreshAndRevokeViaOAuth(t *testing.T) {
 	if resp.StatusCode != 200 || f.oauthRefreshes != 1 || f.refreshes != 0 {
 		t.Fatalf("OAuth 갱신을 기대했는데 status=%d oauth=%d cookie=%d", resp.StatusCode, f.oauthRefreshes, f.refreshes)
 	}
-	saved, _ := s.Store.Load(config.EnvDev)
+	saved, _ := s.Store.Load(config.EnvProd)
 	if saved.ClientID != CLIClientID || saved.RefreshToken == tk.RefreshToken {
 		t.Fatalf("회전된 토큰과 client_id가 저장돼야 하는데 %+v", saved)
 	}
@@ -97,7 +97,7 @@ func TestDeviceTokensRefreshAndRevokeViaOAuth(t *testing.T) {
 func TestDeviceExpiredRefreshBecomesNotLoggedIn(t *testing.T) {
 	f, s, srv := newTestSession(t)
 	tk := deviceLogin(t, s)
-	s.Store.Save(config.EnvDev, tk)
+	s.Store.Save(config.EnvProd, tk)
 	delete(f.validAccess, tk.AccessToken)
 	delete(f.validRefresh, tk.RefreshToken)
 

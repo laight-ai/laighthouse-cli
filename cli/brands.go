@@ -66,7 +66,7 @@ func newBrandsUseCmd(g *Env) *cobra.Command {
 	return &cobra.Command{
 		Use:   "use [이름|ID]",
 		Short: "기본 브랜드 지정 (인자 없이 치면 현재 값 표시)",
-		Long: `보고서·업로드 명령이 --brand 없이 쓸 기본 브랜드를 정합니다. 환경(dev/prod)마다 따로 저장됩니다.
+		Long: `보고서·업로드 명령이 --brand 없이 쓸 기본 브랜드를 정합니다. 환경마다 따로 저장됩니다.
 조직을 바꿔 실행하는 확장 명령에서는 그 조직(scope)마다 따로 저장됩니다.
 이름은 일부만 적어도 하나로 정해지면 됩니다. 인자 없이 치면 지금 기본 브랜드를 보여 줍니다.`,
 		Args: cobra.MaximumNArgs(1),

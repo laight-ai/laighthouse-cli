@@ -368,7 +368,7 @@ func TestBrowserLoginSavesOAuthTokens(t *testing.T) {
 		t.Fatalf("토큰의 이메일로 로그인 안내를 기대했는데: %s", out)
 	}
 	store := &auth.Store{Path: filepath.Join(os.Getenv("LAIGHTHOUSE_CONFIG_DIR"), "credentials.json")}
-	saved, err := store.Load(config.EnvDev)
+	saved, err := store.Load(config.EnvProd)
 	if err != nil || saved.ClientID != auth.CLIClientID || saved.RefreshToken != "r2" {
 		t.Fatalf("브라우저 로그인 토큰이 client_id와 함께 저장돼야 하는데 %+v %v", saved, err)
 	}

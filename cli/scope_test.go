@@ -17,7 +17,7 @@ func runScoped(t *testing.T, f *fakeBackend, scope string, args ...string) (stri
 	var out bytes.Buffer
 	root.SetOut(&out)
 	root.SetErr(io.Discard)
-	root.SetArgs(append([]string{"--env", "dev", "--base-url", f.srv.URL}, args...))
+	root.SetArgs(append([]string{"--base-url", f.srv.URL}, args...))
 	err := root.ExecuteContext(context.Background())
 	return out.String(), err
 }
@@ -83,7 +83,7 @@ func TestScopedDefaultBrandSurvivesOldBinaryRewrite(t *testing.T) {
 	}
 	// 이전 버전의 brands use가 쓰는 모양 그대로 config.json을 덮어쓴다.
 	p := filepath.Join(os.Getenv("LAIGHTHOUSE_CONFIG_DIR"), "config.json")
-	old := `{"default_brand":{"dev":{"id":"b1","name":"브랜드A"}}}`
+	old := `{"default_brand":{"prod":{"id":"b1","name":"브랜드A"}}}`
 	if err := os.WriteFile(p, []byte(old), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -98,10 +98,10 @@ func TestScopedDefaultBrandSurvivesOldBinaryRewrite(t *testing.T) {
 // scope 안에서는 안내 문구에 scope를 함께 적는다. scope 밖에 값이 있어도 "이 환경에 없다"로 읽히지 않게 한다.
 func TestScopedBrandsUseMessagesNameScope(t *testing.T) {
 	f := setup(t)
-	if out, err := runScoped(t, f, "t9", "brands", "use"); err != nil || !strings.Contains(out, "dev 환경(t9)에 기본 브랜드가 없습니다") {
+	if out, err := runScoped(t, f, "t9", "brands", "use"); err != nil || !strings.Contains(out, "prod 환경(t9)에 기본 브랜드가 없습니다") {
 		t.Fatalf("scope를 적은 안내를 기대했는데 %q %v", out, err)
 	}
-	if out, err := runScoped(t, f, "t9", "brands", "use", "브랜드B"); err != nil || !strings.Contains(out, "dev 환경(t9)의 기본 브랜드를 브랜드B [b2]") {
+	if out, err := runScoped(t, f, "t9", "brands", "use", "브랜드B"); err != nil || !strings.Contains(out, "prod 환경(t9)의 기본 브랜드를 브랜드B [b2]") {
 		t.Fatalf("scope를 적은 완료 안내를 기대했는데 %q %v", out, err)
 	}
 }

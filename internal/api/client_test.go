@@ -29,10 +29,10 @@ func TestGeneratedClientUsesSession(t *testing.T) {
 	defer srv.Close()
 
 	store := &auth.Store{Path: filepath.Join(t.TempDir(), "credentials.json")}
-	if err := store.Save(config.EnvDev, auth.Tokens{AccessToken: token, RefreshToken: "r"}); err != nil {
+	if err := store.Save(config.EnvProd, auth.Tokens{AccessToken: token, RefreshToken: "r"}); err != nil {
 		t.Fatal(err)
 	}
-	sess := &auth.Session{Env: config.EnvDev, Store: store, Client: &auth.Client{BaseURL: srv.URL, HTTP: srv.Client()}}
+	sess := &auth.Session{Env: config.EnvProd, Store: store, Client: &auth.Client{BaseURL: srv.URL, HTTP: srv.Client()}}
 
 	c, err := api.New(srv.URL, sess)
 	if err != nil {

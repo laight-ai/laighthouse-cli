@@ -1,4 +1,4 @@
-// Package config는 환경(dev/prod) 선택과 설정 파일 위치를 담당한다.
+// Package config는 접속 환경 이름과 설정 파일 위치를 담당한다.
 package config
 
 import (
@@ -9,30 +9,14 @@ import (
 	"path/filepath"
 )
 
-// Env는 접속할 laighthouse 환경 이름이다.
+// Env는 접속할 laighthouse 환경 이름이다. 로그인 정보와 기본 브랜드를 환경마다 따로 저장하는 키로 쓴다.
 type Env string
 
-const (
-	EnvDev  Env = "dev"
-	EnvProd Env = "prod"
-)
+// EnvProd는 공개판이 접속하는 유일한 환경이다. 다른 환경은 cli.Options.Envs로 덧붙인다.
+const EnvProd Env = "prod"
 
-var baseURLs = map[Env]string{
-	EnvDev:  "https://dev-app.laight.ai",
-	EnvProd: "https://app.laight.ai",
-}
-
-// ParseEnv는 사용자가 적은 환경 이름을 검증한다.
-func ParseEnv(s string) (Env, error) {
-	e := Env(s)
-	if _, ok := baseURLs[e]; !ok {
-		return "", fmt.Errorf("알 수 없는 환경 %q (dev 또는 prod)", s)
-	}
-	return e, nil
-}
-
-// BaseURL은 환경의 공개 주소를 돌려준다. 백엔드는 {BaseURL}/api, 인증 서비스는 {BaseURL}/auth에 있다.
-func (e Env) BaseURL() string { return baseURLs[e] }
+// ProdURL은 prod의 공개 주소다. 백엔드는 {주소}/api, 인증 서비스는 {주소}/auth에 있다.
+const ProdURL = "https://app.laight.ai"
 
 // Dir은 설정·자격증명 파일이 놓이는 디렉터리다. $XDG_CONFIG_HOME/laighthouse, 없으면 ~/.config/laighthouse.
 func Dir() (string, error) {
