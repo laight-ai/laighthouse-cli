@@ -104,9 +104,10 @@ func TestMainUsesNameAndStderr(t *testing.T) {
 	}
 }
 
-// Options.Envs가 없으면 --env가 없고 LAIGHTHOUSE_ENV도 읽지 않아 늘 prod에 접속한다. --base-url은 도움말에 숨긴다.
+// Options.Envs가 없으면 --env가 없고 prod에만 접속한다. LAIGHTHOUSE_ENV가 다른 환경을 가리키면 prod로 넘어가지 않고
+// 실패한다. --base-url은 도움말에 숨긴다.
 func TestMainWithoutEnvsAlwaysProd(t *testing.T) {
-	t.Setenv("LAIGHTHOUSE_ENV", "dev")
+	t.Setenv("LAIGHTHOUSE_ENV", "")
 	code, out, errOut := runMainWith(t, nil, "--json", "probe")
 	if code != 0 || !strings.Contains(out, `"https://app.laight.ai"`) {
 		t.Fatalf("prod 주소여야 하는데 code=%d stdout=%q stderr=%q", code, out, errOut)
@@ -117,6 +118,10 @@ func TestMainWithoutEnvsAlwaysProd(t *testing.T) {
 	_, out, _ = runMainWith(t, nil, "--help")
 	if strings.Contains(out, "--env") || strings.Contains(out, "--base-url") {
 		t.Errorf("도움말에 --env와 --base-url이 없어야 하는데:\n%s", out)
+	}
+	t.Setenv("LAIGHTHOUSE_ENV", "dev")
+	if code, out, errOut := runMainWith(t, nil, "probe"); code != 1 || out != "" || !strings.Contains(errOut, `알 수 없는 환경 "dev" (prod)`) {
+		t.Errorf("LAIGHTHOUSE_ENV=dev면 prod로 가지 않고 실패해야 하는데 code=%d stdout=%q stderr=%q", code, out, errOut)
 	}
 }
 
@@ -130,7 +135,7 @@ func TestMainWithEnvs(t *testing.T) {
 	if code, out, errOut := runMainWith(t, envs, "--env", "dev", "--json", "probe"); code != 0 || !strings.Contains(out, `"http://dev.test"`) {
 		t.Errorf("--env dev면 dev 주소여야 하는데 code=%d stdout=%q stderr=%q", code, out, errOut)
 	}
-	if code, _, errOut := runMainWith(t, envs, "--env", "stage", "probe"); code != 1 || !strings.Contains(errOut, `알 수 없는 환경 "stage"`) {
+	if code, _, errOut := runMainWith(t, envs, "--env", "stage", "probe"); code != 1 || !strings.Contains(errOut, `알 수 없는 환경 "stage" (dev|prod)`) {
 		t.Errorf("없는 환경은 오류여야 하는데 code=%d stderr=%q", code, errOut)
 	}
 	if _, out, _ := runMainWith(t, envs, "--help"); !strings.Contains(out, "접속 환경 (dev|prod)") {
@@ -139,5 +144,14 @@ func TestMainWithEnvs(t *testing.T) {
 	t.Setenv("LAIGHTHOUSE_ENV", "dev")
 	if code, out, errOut := runMainWith(t, envs, "--json", "probe"); code != 0 || !strings.Contains(out, `"http://dev.test"`) {
 		t.Errorf("LAIGHTHOUSE_ENV=dev면 dev 주소여야 하는데 code=%d stdout=%q stderr=%q", code, out, errOut)
+	}
+	// Envs에 prod를 주면 그 주소로 바꾸고, 도움말에 prod를 두 번 적지 않는다.
+	t.Setenv("LAIGHTHOUSE_ENV", "")
+	envs["prod"] = "http://prod.test"
+	if code, out, errOut := runMainWith(t, envs, "--json", "probe"); code != 0 || !strings.Contains(out, `"http://prod.test"`) {
+		t.Errorf("Envs의 prod 주소여야 하는데 code=%d stdout=%q stderr=%q", code, out, errOut)
+	}
+	if _, out, _ := runMainWith(t, envs, "--help"); !strings.Contains(out, "접속 환경 (dev|prod)") {
+		t.Errorf("도움말에 prod가 한 번만 나와야 하는데:\n%s", out)
 	}
 }

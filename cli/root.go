@@ -51,8 +51,8 @@ type Options struct {
 	// Scope는 기본 브랜드처럼 로컬에 저장하는 설정을 나눌 이름을 돌려준다. 플래그를 읽은 뒤 부르므로 Flags로
 	// 붙인 플래그 값을 쓸 수 있다. 비우거나 빈 문자열을 돌려주면 지금처럼 환경마다 하나를 쓴다.
 	Scope func() string
-	// Envs는 prod 말고 접속할 수 있는 환경이다(이름 → 주소). 주면 --env와 LAIGHTHOUSE_ENV로 고를 수 있고,
-	// 비우면 늘 prod에 접속한다.
+	// Envs는 prod 말고 접속할 수 있는 환경이다(이름 → 주소). 주면 --env로 고를 수 있고, 비우면 prod에만
+	// 접속한다. 환경변수 LAIGHTHOUSE_ENV는 Envs와 상관없이 읽으므로, 없는 환경이면 prod로 넘어가지 않고 오류다.
 	Envs map[string]string
 }
 
@@ -132,13 +132,9 @@ func (g *Env) brandSlot() string {
 
 // resolveEnv는 --env와 --base-url을 읽어 접속 환경과 주소를 정한다.
 func (g *Env) resolveEnv() error {
-	url := config.ProdURL
-	if g.envName != string(config.EnvProd) {
-		u, ok := g.envs[g.envName]
-		if !ok {
-			return fmt.Errorf("알 수 없는 환경 %q", g.envName)
-		}
-		url = u
+	url, ok := g.envs[g.envName]
+	if !ok {
+		return fmt.Errorf("알 수 없는 환경 %q (%s)", g.envName, strings.Join(g.envNames(), "|"))
 	}
 	g.env = config.Env(g.envName)
 	if g.baseURL == "" {
@@ -147,8 +143,25 @@ func (g *Env) resolveEnv() error {
 	return nil
 }
 
+// envNames는 고를 수 있는 환경 이름을 정렬해 돌려준다.
+func (g *Env) envNames() []string {
+	names := make([]string, 0, len(g.envs))
+	for n := range g.envs {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	return names
+}
+
 func newApp(opts Options) (*cobra.Command, *Env) {
-	g := &Env{header: opts.Header, scope: opts.Scope, envName: string(config.EnvProd), envs: opts.Envs}
+	envs := map[string]string{string(config.EnvProd): config.ProdURL}
+	for n, u := range opts.Envs {
+		envs[n] = u
+	}
+	g := &Env{header: opts.Header, scope: opts.Scope, envName: string(config.EnvProd), envs: envs}
+	if e := os.Getenv("LAIGHTHOUSE_ENV"); e != "" {
+		g.envName = e
+	}
 
 	root := &cobra.Command{
 		Use:     binName,
@@ -179,15 +192,7 @@ func newApp(opts Options) (*cobra.Command, *Env) {
 
 	pf := root.PersistentFlags()
 	if len(opts.Envs) > 0 {
-		if e := os.Getenv("LAIGHTHOUSE_ENV"); e != "" {
-			g.envName = e
-		}
-		names := []string{string(config.EnvProd)}
-		for n := range opts.Envs {
-			names = append(names, n)
-		}
-		sort.Strings(names)
-		pf.StringVar(&g.envName, "env", g.envName, "접속 환경 ("+strings.Join(names, "|")+"). 환경변수 LAIGHTHOUSE_ENV로도 지정")
+		pf.StringVar(&g.envName, "env", g.envName, "접속 환경 ("+strings.Join(g.envNames(), "|")+"). 환경변수 LAIGHTHOUSE_ENV로도 지정")
 	}
 	pf.StringVar(&g.baseURL, "base-url", "", "서비스 주소를 직접 지정 (로컬 개발용)")
 	_ = pf.MarkHidden("base-url")
