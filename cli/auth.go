@@ -54,7 +54,7 @@ func newLoginCmd(g *Env) *cobra.Command {
   echo "$LAIGHTHOUSE_PASSWORD" | ` + binName + ` login --username me@laight.ai --password-stdin
 (--username이나 --password-stdin을 주면 --password로 봅니다.)
 
-토큰은 환경(dev/prod)별로 ~/.config/laighthouse/credentials.json에 저장되며,
+토큰은 환경별로 ~/.config/laighthouse/credentials.json에 저장되며,
 다른 명령이 자동으로 꺼내 쓰고 만료되면 갱신합니다.`,
 		Args: noArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {

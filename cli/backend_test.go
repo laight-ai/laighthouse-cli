@@ -66,7 +66,7 @@ func setup(t *testing.T) *fakeBackend {
 	t.Setenv("LAIGHTHOUSE_CONFIG_DIR", dir)
 	t.Setenv("LAIGHTHOUSE_BRAND", "")
 	store := &auth.Store{Path: filepath.Join(dir, "credentials.json")}
-	if err := store.Save(config.EnvDev, auth.Tokens{AccessToken: testToken, RefreshToken: "r"}); err != nil {
+	if err := store.Save(config.EnvProd, auth.Tokens{AccessToken: testToken, RefreshToken: "r"}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -263,7 +263,7 @@ func run(t *testing.T, f *fakeBackend, args ...string) (string, error) {
 	var out bytes.Buffer
 	root.SetOut(&out)
 	root.SetErr(io.Discard)
-	root.SetArgs(append([]string{"--env", "dev", "--base-url", f.srv.URL}, args...))
+	root.SetArgs(append([]string{"--base-url", f.srv.URL}, args...))
 	err := root.ExecuteContext(context.Background())
 	return out.String(), err
 }

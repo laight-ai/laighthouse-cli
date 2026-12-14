@@ -155,7 +155,7 @@ func newTestSession(t *testing.T) (*fakeAuth, *Session, *httptest.Server) {
 	t.Cleanup(srv.Close)
 	store := &Store{Path: filepath.Join(t.TempDir(), "credentials.json")}
 	s := &Session{
-		Env:    config.EnvDev,
+		Env:    config.EnvProd,
 		Store:  store,
 		Client: &Client{BaseURL: srv.URL, HTTP: srv.Client()},
 		Now:    func() time.Time { return f.now },
@@ -172,10 +172,10 @@ func TestLoginStoresTokensFromCookies(t *testing.T) {
 	if !f.validAccess[tk.AccessToken] || tk.RefreshToken != "refresh-1" {
 		t.Fatalf("쿠키에서 토큰을 못 꺼냄: %+v", tk)
 	}
-	if err := s.Store.Save(config.EnvDev, tk); err != nil {
+	if err := s.Store.Save(config.EnvProd, tk); err != nil {
 		t.Fatal(err)
 	}
-	got, err := s.Store.Load(config.EnvDev)
+	got, err := s.Store.Load(config.EnvProd)
 	if err != nil || got != tk {
 		t.Fatalf("저장/복원 불일치: %+v %v", got, err)
 	}
@@ -202,7 +202,7 @@ func TestNotLoggedIn(t *testing.T) {
 func TestRefreshesBeforeExpiry(t *testing.T) {
 	f, s, srv := newTestSession(t)
 	tk, _ := s.Client.Login(context.Background(), "me@laight.ai", "pw")
-	s.Store.Save(config.EnvDev, tk)
+	s.Store.Save(config.EnvProd, tk)
 
 	f.now = f.now.Add(59*time.Minute + 30*time.Second) // 만료 30초 전
 	req, _ := http.NewRequest(http.MethodGet, srv.URL+"/api/thing", nil)
@@ -214,7 +214,7 @@ func TestRefreshesBeforeExpiry(t *testing.T) {
 	if resp.StatusCode != 200 || f.refreshes != 1 {
 		t.Fatalf("미리 갱신 후 성공을 기대했는데 status=%d refreshes=%d", resp.StatusCode, f.refreshes)
 	}
-	saved, _ := s.Store.Load(config.EnvDev)
+	saved, _ := s.Store.Load(config.EnvProd)
 	if saved.RefreshToken != "refresh-2" {
 		t.Fatalf("회전된 refresh 토큰이 저장되지 않음: %+v", saved)
 	}
@@ -223,7 +223,7 @@ func TestRefreshesBeforeExpiry(t *testing.T) {
 func TestRetriesOnceAfter401(t *testing.T) {
 	f, s, srv := newTestSession(t)
 	tk, _ := s.Client.Login(context.Background(), "me@laight.ai", "pw")
-	s.Store.Save(config.EnvDev, tk)
+	s.Store.Save(config.EnvProd, tk)
 	// 서버가 세션을 끊어 access 토큰이 무효해졌지만 refresh는 아직 유효한 상황.
 	delete(f.validAccess, tk.AccessToken)
 
@@ -241,7 +241,7 @@ func TestRetriesOnceAfter401(t *testing.T) {
 func TestExpiredRefreshBecomesNotLoggedIn(t *testing.T) {
 	f, s, srv := newTestSession(t)
 	tk, _ := s.Client.Login(context.Background(), "me@laight.ai", "pw")
-	s.Store.Save(config.EnvDev, tk)
+	s.Store.Save(config.EnvProd, tk)
 	delete(f.validAccess, tk.AccessToken)
 	delete(f.validRefresh, tk.RefreshToken)
 

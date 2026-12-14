@@ -42,7 +42,7 @@ func TestOptionsHeaderIsSentWithEveryRequest(t *testing.T) {
 		})
 		root.SetOut(io.Discard)
 		root.SetErr(io.Discard)
-		root.SetArgs(append([]string{"--env", "dev", "--base-url", srv.URL}, args...))
+		root.SetArgs(append([]string{"--base-url", srv.URL}, args...))
 		if err := root.ExecuteContext(context.Background()); err != nil {
 			t.Fatalf("%v: %v", args, err)
 		}

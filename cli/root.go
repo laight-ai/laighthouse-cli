@@ -16,6 +16,8 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"sort"
+	"strings"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -49,11 +51,15 @@ type Options struct {
 	// Scope는 기본 브랜드처럼 로컬에 저장하는 설정을 나눌 이름을 돌려준다. 플래그를 읽은 뒤 부르므로 Flags로
 	// 붙인 플래그 값을 쓸 수 있다. 비우거나 빈 문자열을 돌려주면 지금처럼 환경마다 하나를 쓴다.
 	Scope func() string
+	// Envs는 prod 말고 접속할 수 있는 환경이다(이름 → 주소). 주면 --env와 LAIGHTHOUSE_ENV로 고를 수 있고,
+	// 비우면 늘 prod에 접속한다.
+	Envs map[string]string
 }
 
 // Env는 모든 명령이 공유하는 상태다. 전역 플래그 값은 명령을 실행할 때 채워진다.
 type Env struct {
 	envName string
+	envs    map[string]string
 	baseURL string
 	json    bool
 
@@ -116,7 +122,7 @@ func (g *Env) scopeName() string {
 	return g.scope()
 }
 
-// brandSlot은 기본 브랜드를 저장하는 칸을 안내 문구용으로 적는다. 예: "dev 환경", "dev 환경(t9)".
+// brandSlot은 기본 브랜드를 저장하는 칸을 안내 문구용으로 적는다. 예: "prod 환경", "prod 환경(t9)".
 func (g *Env) brandSlot() string {
 	if s := g.scopeName(); s != "" {
 		return fmt.Sprintf("%s 환경(%s)", g.env, s)
@@ -126,19 +132,23 @@ func (g *Env) brandSlot() string {
 
 // resolveEnv는 --env와 --base-url을 읽어 접속 환경과 주소를 정한다.
 func (g *Env) resolveEnv() error {
-	env, err := config.ParseEnv(g.envName)
-	if err != nil {
-		return err
+	url := config.ProdURL
+	if g.envName != string(config.EnvProd) {
+		u, ok := g.envs[g.envName]
+		if !ok {
+			return fmt.Errorf("알 수 없는 환경 %q", g.envName)
+		}
+		url = u
 	}
-	g.env = env
+	g.env = config.Env(g.envName)
 	if g.baseURL == "" {
-		g.baseURL = env.BaseURL()
+		g.baseURL = url
 	}
 	return nil
 }
 
 func newApp(opts Options) (*cobra.Command, *Env) {
-	g := &Env{header: opts.Header, scope: opts.Scope}
+	g := &Env{header: opts.Header, scope: opts.Scope, envName: string(config.EnvProd), envs: opts.Envs}
 
 	root := &cobra.Command{
 		Use:     binName,
@@ -167,13 +177,20 @@ func newApp(opts Options) (*cobra.Command, *Env) {
 		},
 	}
 
-	defaultEnv := os.Getenv("LAIGHTHOUSE_ENV")
-	if defaultEnv == "" {
-		defaultEnv = string(config.EnvProd)
-	}
 	pf := root.PersistentFlags()
-	pf.StringVar(&g.envName, "env", defaultEnv, "접속 환경 (dev|prod). 환경변수 LAIGHTHOUSE_ENV로도 지정")
-	pf.StringVar(&g.baseURL, "base-url", "", "서비스 주소를 직접 지정 (로컬 개발용, 기본값은 --env에 따름)")
+	if len(opts.Envs) > 0 {
+		if e := os.Getenv("LAIGHTHOUSE_ENV"); e != "" {
+			g.envName = e
+		}
+		names := []string{string(config.EnvProd)}
+		for n := range opts.Envs {
+			names = append(names, n)
+		}
+		sort.Strings(names)
+		pf.StringVar(&g.envName, "env", g.envName, "접속 환경 ("+strings.Join(names, "|")+"). 환경변수 LAIGHTHOUSE_ENV로도 지정")
+	}
+	pf.StringVar(&g.baseURL, "base-url", "", "서비스 주소를 직접 지정 (로컬 개발용)")
+	_ = pf.MarkHidden("base-url")
 	pf.BoolVar(&g.json, "json", false, "결과를 표 대신 JSON으로 출력")
 	if opts.Flags != nil {
 		opts.Flags(pf)

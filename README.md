@@ -50,7 +50,7 @@ laighthouse-cli api POST /api/authz/teams --data '{"name":"그로스팀"}'
 - 로그인은 `echo "$PASSWORD" | laighthouse-cli login --username me@laight.ai --password-stdin`.
 - 잘못된 하위 명령이나 인자는 비슷한 명령을 제안하고 종료 코드 1로 끝납니다.
 - 쓰기 명령은 묻지 않고 바로 실행합니다. `roles create`·`update`·`delete`는 `--dry-run`으로 보낼 요청을 먼저 볼 수 있습니다.
-- 환경변수: `LAIGHTHOUSE_ENV`(dev|prod), `LAIGHTHOUSE_BRAND`(기본 브랜드), `LAIGHTHOUSE_CONFIG_DIR`.
+- 환경변수: `LAIGHTHOUSE_BRAND`(기본 브랜드), `LAIGHTHOUSE_CONFIG_DIR`.
 
 ## 토큰
 
