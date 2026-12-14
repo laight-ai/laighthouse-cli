@@ -102,7 +102,7 @@ func setup(t *testing.T) *fakeBackend {
 			fmt.Fprint(w, `{"items":[{"user_uid":"u1","email":"kim@x.com","name":"김","kind":"member","status":"active","joined_at":"2026-01-01T00:00:00Z","guest_scope_resource_ids":[]}],"next_after":"c1"}`)
 			return
 		}
-		fmt.Fprint(w, `{"items":[{"user_uid":"u2","email":"lee@x.com","name":"이","kind":"guest","status":"active","joined_at":"2026-02-01T00:00:00Z","expires_at":"2026-12-31T00:00:00Z","guest_scope_resource_ids":["b1"]}],"next_after":null}`)
+		fmt.Fprint(w, `{"items":[{"user_uid":"u2","email":"lee@x.com","name":"이","kind":"guest","status":"active","joined_at":"2026-02-01T00:00:00Z","guest_scope_resource_ids":["b1"]}],"next_after":null}`)
 	})
 	handle("GET /api/authz/members/{uid}/permissions", func(w http.ResponseWriter, r *http.Request, _ []byte) {
 		if f.memberPermsHTML {

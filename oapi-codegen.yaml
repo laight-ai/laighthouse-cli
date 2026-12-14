@@ -86,7 +86,6 @@ output-options:
     - list_team_members
     - list_teams
     - offboard_member
-    - patch_member
     - patch_report_published
     - patch_resource_settings
     - post_offboarding
