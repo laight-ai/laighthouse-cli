@@ -48,6 +48,25 @@ func TestBareNounAndSingularAliasList(t *testing.T) {
 	}
 }
 
+// Feature가 anyOf 구조체가 되어도 기능 열과 JSON에는 키 문자열이 그대로 나와야 한다.
+func TestBrandsListShowsFeatureKeys(t *testing.T) {
+	f := setup(t)
+	out, err := run(t, f, "brands", "list")
+	if err != nil || !strings.Contains(out, "report_enabled") {
+		t.Fatalf("기능 열에 report_enabled를 기대했는데 %v %s", err, out)
+	}
+	out, err = run(t, f, "--json", "brands", "list")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []struct {
+		EnabledFeatures []string `json:"enabled_features"`
+	}
+	if err := json.Unmarshal([]byte(out), &got); err != nil || len(got) != 2 || len(got[0].EnabledFeatures) != 1 || got[0].EnabledFeatures[0] != "report_enabled" {
+		t.Fatalf("enabled_features가 문자열 목록이어야 하는데 %v %s", err, out)
+	}
+}
+
 func TestUnknownSubcommandFails(t *testing.T) {
 	f := setup(t)
 	for _, args := range [][]string{{"reports", "shwo", "x"}, {"members", "lst"}, {"teams", "foo"}, {"invite", "lst"}, {"upload", "histroy"}} {
