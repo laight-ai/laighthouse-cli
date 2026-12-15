@@ -591,53 +591,31 @@ func (e DataUploadItemStatus) Valid() bool {
 	}
 }
 
-// Defines values for Feature.
+// Defines values for Entitlement.
 const (
-	AdAnalysisEnabled            Feature = "ad_analysis_enabled"
-	AdControlEnabled             Feature = "ad_control_enabled"
-	AdLibraryEnabled             Feature = "ad_library_enabled"
-	AiPresentationEnabled        Feature = "ai_presentation_enabled"
-	BannerResizingEnabled        Feature = "banner_resizing_enabled"
-	BrainstormingCreativeEnabled Feature = "brainstorming_creative_enabled"
-	CollectionStatusEnabled      Feature = "collection_status_enabled"
-	CreativeDraftEnabled         Feature = "creative_draft_enabled"
-	CreativeMypageEnabled        Feature = "creative_mypage_enabled"
-	DashboardEnabled             Feature = "dashboard_enabled"
-	DataUploadEnabled            Feature = "data_upload_enabled"
-	Dv360ConnectorEnabled        Feature = "dv360_connector_enabled"
-	LiveDashboardEnabled         Feature = "live_dashboard_enabled"
-	McpServiceEnabled            Feature = "mcp_service_enabled"
-	MediaIntegrationEnabled      Feature = "media_integration_enabled"
-	MessengerAlertEnabled        Feature = "messenger_alert_enabled"
-	MonthlyMediamixEnabled       Feature = "monthly_mediamix_enabled"
-	PromotionCalendarEnabled     Feature = "promotion_calendar_enabled"
-	RawDataEnabled               Feature = "raw_data_enabled"
-	ReadyMadeCreativeEnabled     Feature = "ready_made_creative_enabled"
-	ReportEnabled                Feature = "report_enabled"
-	TargetSettingEnabled         Feature = "target_setting_enabled"
-	TaxonomyEnabled              Feature = "taxonomy_enabled"
+	AdAnalysisEnabled        Entitlement = "ad_analysis_enabled"
+	AdControlEnabled         Entitlement = "ad_control_enabled"
+	CollectionStatusEnabled  Entitlement = "collection_status_enabled"
+	DashboardEnabled         Entitlement = "dashboard_enabled"
+	DataUploadEnabled        Entitlement = "data_upload_enabled"
+	Dv360ConnectorEnabled    Entitlement = "dv360_connector_enabled"
+	LiveDashboardEnabled     Entitlement = "live_dashboard_enabled"
+	McpServiceEnabled        Entitlement = "mcp_service_enabled"
+	MonthlyMediamixEnabled   Entitlement = "monthly_mediamix_enabled"
+	PromotionCalendarEnabled Entitlement = "promotion_calendar_enabled"
+	RawDataEnabled           Entitlement = "raw_data_enabled"
+	ReportEnabled            Entitlement = "report_enabled"
+	TaxonomyEnabled          Entitlement = "taxonomy_enabled"
 )
 
-// Valid indicates whether the value is a known member of the Feature enum.
-func (e Feature) Valid() bool {
+// Valid indicates whether the value is a known member of the Entitlement enum.
+func (e Entitlement) Valid() bool {
 	switch e {
 	case AdAnalysisEnabled:
 		return true
 	case AdControlEnabled:
 		return true
-	case AdLibraryEnabled:
-		return true
-	case AiPresentationEnabled:
-		return true
-	case BannerResizingEnabled:
-		return true
-	case BrainstormingCreativeEnabled:
-		return true
 	case CollectionStatusEnabled:
-		return true
-	case CreativeDraftEnabled:
-		return true
-	case CreativeMypageEnabled:
 		return true
 	case DashboardEnabled:
 		return true
@@ -649,21 +627,13 @@ func (e Feature) Valid() bool {
 		return true
 	case McpServiceEnabled:
 		return true
-	case MediaIntegrationEnabled:
-		return true
-	case MessengerAlertEnabled:
-		return true
 	case MonthlyMediamixEnabled:
 		return true
 	case PromotionCalendarEnabled:
 		return true
 	case RawDataEnabled:
 		return true
-	case ReadyMadeCreativeEnabled:
-		return true
 	case ReportEnabled:
-		return true
-	case TargetSettingEnabled:
 		return true
 	case TaxonomyEnabled:
 		return true
@@ -1161,6 +1131,48 @@ func (e MediaConnectionResponseKind) Valid() bool {
 	case Excel:
 		return true
 	case Oauth:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MenuFlag.
+const (
+	AdLibraryEnabled             MenuFlag = "ad_library_enabled"
+	AiPresentationEnabled        MenuFlag = "ai_presentation_enabled"
+	BannerResizingEnabled        MenuFlag = "banner_resizing_enabled"
+	BrainstormingCreativeEnabled MenuFlag = "brainstorming_creative_enabled"
+	CreativeDraftEnabled         MenuFlag = "creative_draft_enabled"
+	CreativeMypageEnabled        MenuFlag = "creative_mypage_enabled"
+	MediaIntegrationEnabled      MenuFlag = "media_integration_enabled"
+	MessengerAlertEnabled        MenuFlag = "messenger_alert_enabled"
+	ReadyMadeCreativeEnabled     MenuFlag = "ready_made_creative_enabled"
+	TargetSettingEnabled         MenuFlag = "target_setting_enabled"
+)
+
+// Valid indicates whether the value is a known member of the MenuFlag enum.
+func (e MenuFlag) Valid() bool {
+	switch e {
+	case AdLibraryEnabled:
+		return true
+	case AiPresentationEnabled:
+		return true
+	case BannerResizingEnabled:
+		return true
+	case BrainstormingCreativeEnabled:
+		return true
+	case CreativeDraftEnabled:
+		return true
+	case CreativeMypageEnabled:
+		return true
+	case MediaIntegrationEnabled:
+		return true
+	case MessengerAlertEnabled:
+		return true
+	case ReadyMadeCreativeEnabled:
+		return true
+	case TargetSettingEnabled:
 		return true
 	default:
 		return false
@@ -3104,6 +3116,9 @@ type DataUploadSource struct {
 	TemplateColumns []string `json:"template_columns"`
 }
 
+// Entitlement defines model for Entitlement.
+type Entitlement string
+
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Detail string `json:"detail"`
@@ -3134,7 +3149,9 @@ type ExtendedBindingsOutput struct {
 }
 
 // Feature defines model for Feature.
-type Feature string
+type Feature struct {
+	union json.RawMessage
+}
 
 // FeatureDisabledErrorResponse defines model for FeatureDisabledErrorResponse.
 type FeatureDisabledErrorResponse struct {
@@ -3566,6 +3583,9 @@ type MemberOutput struct {
 	Status                string               `json:"status"`
 	UserUid               string               `json:"user_uid"`
 }
+
+// MenuFlag defines model for MenuFlag.
+type MenuFlag string
 
 // MetaAdAction defines model for MetaAdAction.
 type MetaAdAction struct {
@@ -6472,6 +6492,68 @@ func (t BindingFailureOutput_Reason) MarshalJSON() ([]byte, error) {
 }
 
 func (t *BindingFailureOutput_Reason) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsEntitlement returns the union data inside the Feature as a Entitlement
+func (t Feature) AsEntitlement() (Entitlement, error) {
+	var body Entitlement
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEntitlement overwrites any union data inside the Feature as the provided Entitlement
+func (t *Feature) FromEntitlement(v Entitlement) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEntitlement performs a merge with any union data inside the Feature, using the provided Entitlement
+func (t *Feature) MergeEntitlement(v Entitlement) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMenuFlag returns the union data inside the Feature as a MenuFlag
+func (t Feature) AsMenuFlag() (MenuFlag, error) {
+	var body MenuFlag
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMenuFlag overwrites any union data inside the Feature as the provided MenuFlag
+func (t *Feature) FromMenuFlag(v MenuFlag) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMenuFlag performs a merge with any union data inside the Feature, using the provided MenuFlag
+func (t *Feature) MergeMenuFlag(v MenuFlag) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Feature) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Feature) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -45822,32 +45904,6 @@ func (t *GetMetaAdRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaAdRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaAdRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaAdRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaAdRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaAdRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaAdRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsMediaConnectionErrorResponse returns the union data inside the GetMetaAdRoute404JSONResponseBody as a MediaConnectionErrorResponse
 func (t GetMetaAdRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
@@ -46181,32 +46237,6 @@ func (t UpdateMetaAdStatusRoute401JSONResponseBody) MarshalJSON() ([]byte, error
 
 func (t *UpdateMetaAdStatusRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t UpdateMetaAdStatusRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
 	return err
 }
 
@@ -46546,32 +46576,6 @@ func (t *ListConnectedMetaPagesRoute401JSONResponseBody) UnmarshalJSON(b []byte)
 	return err
 }
 
-// AsFeatureDisabledErrorResponse returns the union data inside the ListConnectedMetaPagesRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t ListConnectedMetaPagesRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the ListConnectedMetaPagesRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *ListConnectedMetaPagesRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ListConnectedMetaPagesRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *ListConnectedMetaPagesRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsMediaConnectionErrorResponse returns the union data inside the ListConnectedMetaPagesRoute404JSONResponseBody as a MediaConnectionErrorResponse
 func (t ListConnectedMetaPagesRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
@@ -46905,32 +46909,6 @@ func (t ConnectMetaPagesRoute401JSONResponseBody) MarshalJSON() ([]byte, error) 
 
 func (t *ConnectMetaPagesRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the ConnectMetaPagesRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t ConnectMetaPagesRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the ConnectMetaPagesRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *ConnectMetaPagesRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ConnectMetaPagesRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *ConnectMetaPagesRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
 	return err
 }
 
@@ -47270,32 +47248,6 @@ func (t *ListAvailableMetaPagesRoute401JSONResponseBody) UnmarshalJSON(b []byte)
 	return err
 }
 
-// AsFeatureDisabledErrorResponse returns the union data inside the ListAvailableMetaPagesRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t ListAvailableMetaPagesRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the ListAvailableMetaPagesRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *ListAvailableMetaPagesRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the ListAvailableMetaPagesRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *ListAvailableMetaPagesRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsMediaConnectionErrorResponse returns the union data inside the ListAvailableMetaPagesRoute404JSONResponseBody as a MediaConnectionErrorResponse
 func (t ListAvailableMetaPagesRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
@@ -47632,32 +47584,6 @@ func (t *DisconnectMetaPageRoute401JSONResponseBody) UnmarshalJSON(b []byte) err
 	return err
 }
 
-// AsFeatureDisabledErrorResponse returns the union data inside the DisconnectMetaPageRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t DisconnectMetaPageRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the DisconnectMetaPageRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *DisconnectMetaPageRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the DisconnectMetaPageRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *DisconnectMetaPageRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsMediaConnectionErrorResponse returns the union data inside the DisconnectMetaPageRoute404JSONResponseBody as a MediaConnectionErrorResponse
 func (t DisconnectMetaPageRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
@@ -47991,32 +47917,6 @@ func (t GetMetaPagePostsRoute401JSONResponseBody) MarshalJSON() ([]byte, error) 
 
 func (t *GetMetaPagePostsRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFeatureDisabledErrorResponse returns the union data inside the GetMetaPagePostsRoute404JSONResponseBody as a FeatureDisabledErrorResponse
-func (t GetMetaPagePostsRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
-	var body FeatureDisabledErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFeatureDisabledErrorResponse overwrites any union data inside the GetMetaPagePostsRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
-func (t *GetMetaPagePostsRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the GetMetaPagePostsRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
-func (t *GetMetaPagePostsRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
 	return err
 }
 
