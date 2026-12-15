@@ -4,6 +4,22 @@ laighthouse 서비스를 브라우저 대신 터미널에서 다루는 CLI입니
 
 ## 설치
 
+Go가 없어도 npm(Node.js 18 이상)으로 설치할 수 있습니다. npm이 OS에 맞는 바이너리만 골라 받습니다(macOS·Linux·Windows, x64·arm64).
+
+```sh
+npm install -g @laight-ai/laighthouse-cli
+npm update -g @laight-ai/laighthouse-cli   # 새 버전으로 올리기
+```
+
+macOS·Linux에서는 Homebrew로도 설치할 수 있습니다.
+
+```sh
+brew install laight-ai/tap/laighthouse-cli
+brew upgrade laighthouse-cli   # 새 버전으로 올리기
+```
+
+Go가 있으면 `go install`로도 설치할 수 있습니다.
+
 ```sh
 go install github.com/laight-ai/laighthouse-cli/cmd/laighthouse-cli@latest
 ```
@@ -65,3 +81,5 @@ make build      # bin/laighthouse-cli
 make test
 make gen SPEC=<openapi.json 경로>   # 백엔드 스펙에서 클라이언트 재생성
 ```
+
+`v*` 태그를 푸시하면 release 워크플로가 goreleaser로 GitHub Release를 만들고, 이어서 `scripts/npm-publish.mjs`가 같은 바이너리로 npm 패키지를 올립니다. 메인 패키지 `@laight-ai/laighthouse-cli`와 OS별 패키지 6개(`@laight-ai/laighthouse-cli-<os>-<cpu>`)가 올라가며, 저장소 secret `NPM_TOKEN`이 있어야 합니다. 같은 릴리스에서 goreleaser가 [laight-ai/homebrew-tap](https://github.com/laight-ai/homebrew-tap)의 `Casks/laighthouse-cli.rb`도 고치며, 그 저장소에 쓸 수 있는 토큰을 secret `HOMEBREW_TAP_TOKEN`에 넣어 둡니다.
