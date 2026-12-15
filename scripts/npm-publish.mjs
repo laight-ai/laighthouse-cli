@@ -56,6 +56,7 @@ for (const a of artifacts) {
 
 const mainDir = join(out, "main");
 cpSync("npm", mainDir, { recursive: true });
+copyFileSync("README.md", join(mainDir, "README.md"));
 writeJSON(join(mainDir, "package.json"), {
   ...main,
   version,

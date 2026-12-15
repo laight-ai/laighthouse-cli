@@ -2,7 +2,7 @@
 // npm이 OS에 맞춰 받아 둔 플랫폼 패키지(optionalDependencies)에서 Go 바이너리를 찾아 실행한다.
 "use strict";
 
-const { spawnSync } = require("child_process");
+const { spawn } = require("child_process");
 const os = require("os");
 
 const NAME = "laighthouse-cli";
@@ -20,13 +20,28 @@ try {
   process.exit(1);
 }
 
-const result = spawnSync(bin, process.argv.slice(2), { stdio: "inherit" });
-if (result.error) {
-  console.error(`${NAME}: 실행하지 못했습니다: ${result.error.message}`);
+const child = spawn(bin, process.argv.slice(2), { stdio: "inherit" });
+
+// 실행기 PID에만 온 종료 신호도 바이너리에 닿도록 넘긴다. Ctrl+C처럼 프로세스 그룹 전체로 가면
+// 바이너리가 같은 신호를 두 번 받지만, 바이너리에는 신호 처리기가 없어 첫 신호에 끝나므로 문제가 없다.
+const FORWARD = ["SIGINT", "SIGTERM", "SIGHUP", "SIGQUIT"];
+if (process.platform !== "win32") {
+  for (const sig of FORWARD) process.on(sig, () => child.kill(sig));
+}
+
+child.on("error", (err) => {
+  console.error(`${NAME}: 실행하지 못했습니다: ${err.message}`);
   process.exit(1);
-}
-if (result.signal) {
-  // Node는 SIGPIPE 같은 신호를 무시해 자신에게 다시 보내도 끝나지 않으므로, 셸 관례대로 128+번호로 끝낸다.
-  process.exit(128 + (os.constants.signals[result.signal] ?? 0));
-}
-process.exit(result.status ?? 1);
+});
+child.on("exit", (code, signal) => {
+  if (signal && FORWARD.includes(signal)) {
+    // 바이너리와 같은 신호로 끝나야 반복문 안에서 Ctrl+C를 눌렀을 때 셸도 반복문을 멈춘다.
+    process.removeAllListeners(signal);
+    process.kill(process.pid, signal);
+  }
+  if (signal) {
+    // SIGPIPE·SIGUSR1 같은 신호를 자신에게 보내면 Node는 무시하거나 디버거를 열 뿐이라, 셸 관례대로 128+번호로 끝낸다.
+    process.exit(128 + (os.constants.signals[signal] ?? 0));
+  }
+  process.exit(code ?? 1);
+});
