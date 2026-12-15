@@ -20072,6 +20072,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
+                    },
+                    {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
                     {

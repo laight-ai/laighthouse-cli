@@ -46240,6 +46240,32 @@ func (t *UpdateMetaAdStatusRoute401JSONResponseBody) UnmarshalJSON(b []byte) err
 	return err
 }
 
+// AsFeatureDisabledErrorResponse returns the union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as a FeatureDisabledErrorResponse
+func (t UpdateMetaAdStatusRoute404JSONResponseBody) AsFeatureDisabledErrorResponse() (FeatureDisabledErrorResponse, error) {
+	var body FeatureDisabledErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFeatureDisabledErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as the provided FeatureDisabledErrorResponse
+func (t *UpdateMetaAdStatusRoute404JSONResponseBody) FromFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFeatureDisabledErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody, using the provided FeatureDisabledErrorResponse
+func (t *UpdateMetaAdStatusRoute404JSONResponseBody) MergeFeatureDisabledErrorResponse(v FeatureDisabledErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as a MediaConnectionErrorResponse
 func (t UpdateMetaAdStatusRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
