@@ -1,0 +1,22 @@
+{
+  "name": "@laight-ai/laighthouse-cli",
+  "version": "0.0.0",
+  "description": "laighthouse 서비스를 터미널에서 다루는 CLI",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laight-ai/laighthouse-cli.git"
+  },
+  "bin": {
+    "laighthouse-cli": "bin/laighthouse-cli.js"
+  },
+  "files": [
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

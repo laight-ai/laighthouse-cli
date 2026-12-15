@@ -25,6 +25,26 @@ archives:
 checksum:
   name_template: checksums.txt
 
+homebrew_casks:
+  # 릴리스마다 laight-ai/homebrew-tap의 Casks/laighthouse-cli.rb를 고친다.
+  # 설치: brew install laight-ai/tap/laighthouse-cli
+  - name: laighthouse-cli
+    repository:
+      owner: laight-ai
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    directory: Casks
+    homepage: https://github.com/laight-ai/laighthouse-cli
+    description: laighthouse 서비스를 터미널에서 다루는 CLI
+    commit_msg_template: "laighthouse-cli {{ .Tag }}"
+    hooks:
+      post:
+        # 서명하지 않은 바이너리라 macOS 격리 속성을 지워야 Gatekeeper에 막히지 않는다.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/laighthouse-cli"]
+          end
+
 changelog:
   use: git
   filters:
