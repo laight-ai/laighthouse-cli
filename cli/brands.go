@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -49,7 +50,16 @@ func newBrandsListCmd(g *Env) *cobra.Command {
 			for _, b := range *resp.JSON200 {
 				feats := make([]string, 0, len(b.EnabledFeatures))
 				for _, f := range b.EnabledFeatures {
-					feats = append(feats, string(f))
+					// Feature는 Entitlement·MenuFlag의 anyOf라 원시 JSON 문자열을 풀어 키를 얻는다.
+					raw, err := f.MarshalJSON()
+					if err != nil {
+						return err
+					}
+					var key string
+					if err := json.Unmarshal(raw, &key); err != nil {
+						return err
+					}
+					feats = append(feats, key)
 				}
 				mark := ""
 				if b.Uid == current.ID {

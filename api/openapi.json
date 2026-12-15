@@ -1341,6 +1341,25 @@
         "title": "DataUploadSource",
         "type": "object"
       },
+      "Entitlement": {
+        "enum": [
+          "report_enabled",
+          "dashboard_enabled",
+          "live_dashboard_enabled",
+          "monthly_mediamix_enabled",
+          "raw_data_enabled",
+          "mcp_service_enabled",
+          "promotion_calendar_enabled",
+          "data_upload_enabled",
+          "collection_status_enabled",
+          "ad_analysis_enabled",
+          "taxonomy_enabled",
+          "ad_control_enabled",
+          "dv360_connector_enabled"
+        ],
+        "title": "Entitlement",
+        "type": "string"
+      },
       "ErrorResponse": {
         "additionalProperties": false,
         "properties": {
@@ -1447,33 +1466,14 @@
         "type": "object"
       },
       "Feature": {
-        "enum": [
-          "report_enabled",
-          "dashboard_enabled",
-          "live_dashboard_enabled",
-          "creative_draft_enabled",
-          "ad_library_enabled",
-          "banner_resizing_enabled",
-          "ready_made_creative_enabled",
-          "brainstorming_creative_enabled",
-          "creative_mypage_enabled",
-          "ai_presentation_enabled",
-          "monthly_mediamix_enabled",
-          "raw_data_enabled",
-          "media_integration_enabled",
-          "mcp_service_enabled",
-          "promotion_calendar_enabled",
-          "data_upload_enabled",
-          "collection_status_enabled",
-          "target_setting_enabled",
-          "ad_analysis_enabled",
-          "taxonomy_enabled",
-          "messenger_alert_enabled",
-          "ad_control_enabled",
-          "dv360_connector_enabled"
-        ],
-        "title": "Feature",
-        "type": "string"
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Entitlement"
+          },
+          {
+            "$ref": "#/components/schemas/MenuFlag"
+          }
+        ]
       },
       "FeatureDisabledErrorResponse": {
         "properties": {
@@ -3275,6 +3275,22 @@
         ],
         "title": "MemberOutput",
         "type": "object"
+      },
+      "MenuFlag": {
+        "enum": [
+          "creative_draft_enabled",
+          "ad_library_enabled",
+          "banner_resizing_enabled",
+          "ready_made_creative_enabled",
+          "brainstorming_creative_enabled",
+          "creative_mypage_enabled",
+          "ai_presentation_enabled",
+          "media_integration_enabled",
+          "target_setting_enabled",
+          "messenger_alert_enabled"
+        ],
+        "title": "MenuFlag",
+        "type": "string"
       },
       "MetaAdAction": {
         "properties": {
@@ -19901,9 +19917,6 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
                     {
@@ -20059,9 +20072,6 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
                     {
@@ -20200,9 +20210,6 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
                     {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
@@ -20351,9 +20358,6 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
                     {
@@ -20493,9 +20497,6 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
-                    {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
                     {
@@ -20632,9 +20633,6 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
                     {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
@@ -20780,9 +20778,6 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/FeatureDisabledErrorResponse"
-                    },
                     {
                       "$ref": "#/components/schemas/MediaConnectionErrorResponse"
                     },
