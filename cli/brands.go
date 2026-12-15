@@ -57,7 +57,7 @@ func newBrandsListCmd(g *Env) *cobra.Command {
 					}
 					var key string
 					if err := json.Unmarshal(raw, &key); err != nil {
-						return err
+						return fmt.Errorf("브랜드 %s의 기능 값 %s를 읽지 못했습니다: %w", b.Uid, raw, err)
 					}
 					feats = append(feats, key)
 				}

@@ -89,7 +89,7 @@ func setup(t *testing.T) *fakeBackend {
 		})
 	}
 	handle("GET /api/resources", func(w http.ResponseWriter, _ *http.Request, _ []byte) {
-		fmt.Fprint(w, `[{"uid":"b1","name":"브랜드A","brand_type":"own","country":"KR","language":"ko","enabled_features":["report_enabled"]},
+		fmt.Fprint(w, `[{"uid":"b1","name":"브랜드A","brand_type":"own","country":"KR","language":"ko","enabled_features":["report_enabled","creative_draft_enabled","future_flag_enabled"]},
 			{"uid":"b2","name":"브랜드B","brand_type":"own","country":"KR","language":"ko","enabled_features":[]}]`)
 	})
 	handle("GET /api/authz/members", func(w http.ResponseWriter, r *http.Request, _ []byte) {
