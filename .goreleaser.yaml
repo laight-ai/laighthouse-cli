@@ -37,6 +37,8 @@ homebrew_casks:
     homepage: https://github.com/laight-ai/laighthouse-cli
     description: laighthouse 서비스를 터미널에서 다루는 CLI
     commit_msg_template: "laighthouse-cli {{ .Tag }}"
+    # 프리릴리스(v1.2.0-rc.1 등)는 brew upgrade로 퍼지지 않게 tap을 고치지 않는다.
+    skip_upload: auto
     hooks:
       post:
         # 서명하지 않은 바이너리라 macOS 격리 속성을 지워야 Gatekeeper에 막히지 않는다.
@@ -56,3 +58,5 @@ changelog:
 release:
   draft: false
   prerelease: auto
+  # cask·npm 게시가 실패해 job을 다시 돌릴 때 이미 올라간 asset에 막히지 않게 한다.
+  replace_existing_artifacts: true
