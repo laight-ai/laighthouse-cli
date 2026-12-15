@@ -22,11 +22,11 @@ try {
 
 const child = spawn(bin, process.argv.slice(2), { stdio: "inherit" });
 
+// 실행기 PID에만 온 종료 신호도 바이너리에 닿도록 넘긴다. Ctrl+C처럼 프로세스 그룹 전체로 가면
+// 바이너리가 같은 신호를 두 번 받지만, 바이너리에는 신호 처리기가 없어 첫 신호에 끝나므로 문제가 없다.
+const FORWARD = ["SIGINT", "SIGTERM", "SIGHUP", "SIGQUIT"];
 if (process.platform !== "win32") {
-  // Ctrl+C·Ctrl+\·터미널 끊김은 프로세스 그룹 전체로 가서 바이너리도 직접 받으므로, 넘기지 않고 바이너리가 끝나기를 기다린다.
-  for (const sig of ["SIGINT", "SIGQUIT", "SIGHUP"]) process.on(sig, () => {});
-  // SIGTERM은 보통 래퍼 PID에만 오므로(timeout·프로세스 관리자) 넘겨서 바이너리가 고아로 남지 않게 한다.
-  process.on("SIGTERM", () => child.kill("SIGTERM"));
+  for (const sig of FORWARD) process.on(sig, () => child.kill(sig));
 }
 
 child.on("error", (err) => {
@@ -34,11 +34,13 @@ child.on("error", (err) => {
   process.exit(1);
 });
 child.on("exit", (code, signal) => {
-  if (signal) {
-    // 같은 신호로 끝나야 셸이 알아챈다(반복문에서 Ctrl+C를 누르면 반복문도 멈춘다).
+  if (signal && FORWARD.includes(signal)) {
+    // 바이너리와 같은 신호로 끝나야 반복문 안에서 Ctrl+C를 눌렀을 때 셸도 반복문을 멈춘다.
     process.removeAllListeners(signal);
     process.kill(process.pid, signal);
-    // Node가 무시하는 신호(SIGPIPE 등)라 여기까지 오면 셸 관례대로 128+번호로 끝낸다.
+  }
+  if (signal) {
+    // SIGPIPE·SIGUSR1 같은 신호를 자신에게 보내면 Node는 무시하거나 디버거를 열 뿐이라, 셸 관례대로 128+번호로 끝낸다.
     process.exit(128 + (os.constants.signals[signal] ?? 0));
   }
   process.exit(code ?? 1);
