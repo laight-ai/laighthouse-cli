@@ -20,16 +20,26 @@ try {
   process.exit(1);
 }
 
-// 래퍼만 신호를 받아도(타임아웃·프로세스 관리자) 바이너리가 고아로 남지 않게 신호를 넘긴다.
 const child = spawn(bin, process.argv.slice(2), { stdio: "inherit" });
-for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) {
-  process.on(sig, () => child.kill(sig));
+
+if (process.platform !== "win32") {
+  // Ctrl+C·Ctrl+\·터미널 끊김은 프로세스 그룹 전체로 가서 바이너리도 직접 받으므로, 넘기지 않고 바이너리가 끝나기를 기다린다.
+  for (const sig of ["SIGINT", "SIGQUIT", "SIGHUP"]) process.on(sig, () => {});
+  // SIGTERM은 보통 래퍼 PID에만 오므로(timeout·프로세스 관리자) 넘겨서 바이너리가 고아로 남지 않게 한다.
+  process.on("SIGTERM", () => child.kill("SIGTERM"));
 }
+
 child.on("error", (err) => {
   console.error(`${NAME}: 실행하지 못했습니다: ${err.message}`);
   process.exit(1);
 });
 child.on("exit", (code, signal) => {
-  // Node는 SIGPIPE 같은 신호를 무시해 자신에게 다시 보내도 끝나지 않으므로, 셸 관례대로 128+번호로 끝낸다.
-  process.exit(signal ? 128 + (os.constants.signals[signal] ?? 0) : (code ?? 1));
+  if (signal) {
+    // 같은 신호로 끝나야 셸이 알아챈다(반복문에서 Ctrl+C를 누르면 반복문도 멈춘다).
+    process.removeAllListeners(signal);
+    process.kill(process.pid, signal);
+    // Node가 무시하는 신호(SIGPIPE 등)라 여기까지 오면 셸 관례대로 128+번호로 끝낸다.
+    process.exit(128 + (os.constants.signals[signal] ?? 0));
+  }
+  process.exit(code ?? 1);
 });
