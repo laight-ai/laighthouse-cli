@@ -32,9 +32,11 @@ output-options:
     - delete_role
     - delete_team
     - disconnect_meta_page_route
+    - discover_media_connection_targets
     - download_data_upload_original
     - download_data_upload_original_content
     - dry_run_media_connection
+    - expand_media_connection_root
     - explain
     - extend_binding
     - extend_bindings
@@ -49,7 +51,6 @@ output-options:
     - get_data_upload_history
     - get_data_upload_status
     - get_media_connection_accounts
-    - get_media_connection_targets
     - get_member_held_permissions
     - get_meta_ad_route
     - get_meta_page_posts_route
@@ -71,6 +72,7 @@ output-options:
     - list_brand
     - list_connected_meta_pages_route
     - list_data_upload_sources
+    - list_default_fields
     - list_excel_media_catalog
     - list_history_import_sources
     - list_invites
@@ -87,7 +89,9 @@ output-options:
     - list_teams
     - offboard_member
     - patch_report_published
+    - patch_resource
     - patch_resource_settings
+    - patch_tenant
     - post_offboarding
     - post_report_read
     - post_resource_logo_image
@@ -102,7 +106,6 @@ output-options:
     - transfer_ownership
     - update_media_connection
     - update_meta_ad_object_status_route
-    - update_meta_ad_status_route
     - update_role
     - update_team
     - upload_data

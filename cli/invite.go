@@ -196,16 +196,25 @@ POST /api/authz/invites
 	return cmd
 }
 
-// pickScopeNode는 초대 범위로 줄 트리 노드를 ID나 이름 전체(대소문자 무시)로 고른다. 권한을 주는 범위라
-// pickNode와 달리 이름 일부만 맞는 노드는 고르지 않는다. 보관된 노드는 웹처럼 ID로 적어도 받지 않는다.
+// pickScopeNode는 초대 범위로 줄 트리 노드를 고른다. 보관된 노드는 웹처럼 ID로 적어도 받지 않는다.
 func pickScopeNode(tree []api.ResourceOutput, q string) (string, error) {
+	r, err := pickExactNode(tree, q)
+	if err != nil {
+		return "", err
+	}
+	if r.Status == api.ResourceStatusArchived {
+		return "", fmt.Errorf("%s(%s)는 보관된 노드라 초대 범위로 줄 수 없습니다", r.Name, r.Id)
+	}
+	return r.Id, nil
+}
+
+// pickExactNode는 트리 노드를 ID나 이름 전체(대소문자 무시)로 고른다. 권한을 주거나 노드를 바꾸는 데 쓰므로
+// pickNode와 달리 이름 일부만 맞는 노드는 고르지 않는다. 보관된 노드는 ID로만 고른다.
+func pickExactNode(tree []api.ResourceOutput, q string) (api.ResourceOutput, error) {
 	var exact []api.ResourceOutput
 	for _, r := range tree {
 		if r.Id == q {
-			if r.Status == api.ResourceStatusArchived {
-				return "", fmt.Errorf("%s(%s)는 보관된 노드라 초대 범위로 줄 수 없습니다", r.Name, r.Id)
-			}
-			return r.Id, nil
+			return r, nil
 		}
 		if r.Status != api.ResourceStatusArchived && strings.EqualFold(r.Name, q) {
 			exact = append(exact, r)
@@ -213,15 +222,15 @@ func pickScopeNode(tree []api.ResourceOutput, q string) (string, error) {
 	}
 	switch len(exact) {
 	case 1:
-		return exact[0].Id, nil
+		return exact[0], nil
 	case 0:
-		return "", fmt.Errorf("이름이나 ID가 %q인 노드가 없습니다. 이름 전체를 적으세요('%s brands tree'로 확인)", q, binName)
+		return api.ResourceOutput{}, fmt.Errorf("이름이나 ID가 %q인 노드가 없습니다. 이름 전체를 적으세요('%s brands tree'로 확인)", q, binName)
 	}
 	names := make([]string, 0, len(exact))
 	for _, r := range exact {
 		names = append(names, fmt.Sprintf("%s(%s)", r.Name, r.Id))
 	}
-	return "", fmt.Errorf("이름이 %q인 노드가 여러 개입니다. ID로 지정하세요: %s", q, strings.Join(names, ", "))
+	return api.ResourceOutput{}, fmt.Errorf("이름이 %q인 노드가 여러 개입니다. ID로 지정하세요: %s", q, strings.Join(names, ", "))
 }
 
 // inviteResult는 이메일 하나에 초대를 보낸 결과다. --json 출력에도 그대로 쓴다.
@@ -303,8 +312,8 @@ func approverCandidatesError(e *api.ApproverDesignationRequiredErrorResponse) er
 }
 
 // approverUIDHint는 이메일로 승인자를 찾지 못했을 때 붙이는 안내다. 후보는 정책이 승인자 지정을 요구할 때만
-// 나오고, 그렇지 않으면 --approver 없이 실행한 초대가 그대로 나가므로 그 조건을 함께 적는다.
-const approverUIDHint = "--approver에 UID를 쓰세요. 승인자 지정을 요구하는 정책이면 --approver 없이 실행했을 때 초대는 나가지 않고 고를 수 있는 후보와 UID가 나옵니다"
+// 나오고, 그렇지 않으면 --approver 없이 실행한 요청이 그대로 처리되므로 그 조건을 함께 적는다.
+const approverUIDHint = "--approver에 UID를 쓰세요. 승인자 지정을 요구하는 정책이면 --approver 없이 실행했을 때 요청은 처리되지 않고 고를 수 있는 후보와 UID가 나옵니다"
 
 // resolveApprovers는 --approver 값을 UID로 바꾼다. @가 있으면 멤버 목록에서 이메일이 정확히 같은 사람을
 // 찾고(승인자를 잘못 고르지 않게 일부 일치는 받지 않는다), 없으면 UID로 본다.

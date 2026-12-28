@@ -36,6 +36,7 @@ laighthouse-cli whoami --permissions       # 내가 가진 권한 키 (범위별
 laighthouse-cli brands                     # 브랜드 목록
 laighthouse-cli brands use 브랜드A          # 기본 브랜드 지정 → 이후 --brand 생략
 laighthouse-cli brands access              # 기본 브랜드에 접근할 수 있는 사람과 팀
+laighthouse-cli brands rename 브랜드A "브랜드 에이" --dry-run   # 브랜드·그룹 이름 바꾸기
 laighthouse-cli members --all
 laighthouse-cli members show kim@example.com
 laighthouse-cli invite kim@example.com --role 마케터
@@ -50,7 +51,7 @@ laighthouse-cli upload history
 - 자주 쓰는 동작은 최상위 동사: `login`, `logout`, `whoami`, `upload`, `invite`
 - 동작에 딸린 이력·관리는 그 동사 아래: `upload history`, `invite list`
 - 나머지는 명사이고 명사만 쳐도 목록: `brands`, `members`, `teams`, `roles`, `reports`. 단수형(`member`)과 `list`도 받습니다.
-- 브랜드·멤버는 ID 대신 이름이나 이메일(일부만 적어도 됨)로, 역할은 이름 전체로 지정할 수 있습니다.
+- 브랜드·멤버는 ID 대신 이름이나 이메일(일부만 적어도 됨)로, 역할과 이름을 바꿀 노드(`brands rename`)는 이름 전체로 지정할 수 있습니다.
 
 전용 명령이 없는 엔드포인트는 `laighthouse-cli api`로 부릅니다.
 
@@ -65,7 +66,7 @@ laighthouse-cli api POST /api/authz/teams --data '{"name":"그로스팀"}'
 - 각 명령의 `--help`에 기능, 대응하는 API, 필요한 권한이 적혀 있습니다.
 - 로그인은 `echo "$PASSWORD" | laighthouse-cli login --username me@laight.ai --password-stdin`.
 - 잘못된 하위 명령이나 인자는 비슷한 명령을 제안하고 종료 코드 1로 끝납니다.
-- 쓰기 명령은 묻지 않고 바로 실행합니다. `roles create`·`update`·`delete`는 `--dry-run`으로 보낼 요청을 먼저 볼 수 있습니다.
+- 쓰기 명령은 묻지 않고 바로 실행합니다. `brands rename`과 `roles create`·`update`·`delete`는 `--dry-run`으로 보낼 요청을 먼저 볼 수 있습니다.
 - 환경변수: `LAIGHTHOUSE_BRAND`(기본 브랜드), `LAIGHTHOUSE_CONFIG_DIR`.
 
 ## 토큰

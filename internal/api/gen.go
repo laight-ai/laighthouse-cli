@@ -491,16 +491,16 @@ func (e CollectionStatusDayStatus) Valid() bool {
 
 // Defines values for CollectionStatusMediaMethods.
 const (
-	Api  CollectionStatusMediaMethods = "api"
-	File CollectionStatusMediaMethods = "file"
+	CollectionStatusMediaMethodsApi  CollectionStatusMediaMethods = "api"
+	CollectionStatusMediaMethodsFile CollectionStatusMediaMethods = "file"
 )
 
 // Valid indicates whether the value is a known member of the CollectionStatusMediaMethods enum.
 func (e CollectionStatusMediaMethods) Valid() bool {
 	switch e {
-	case Api:
+	case CollectionStatusMediaMethodsApi:
 		return true
-	case File:
+	case CollectionStatusMediaMethodsFile:
 		return true
 	default:
 		return false
@@ -591,6 +591,24 @@ func (e DataUploadItemStatus) Valid() bool {
 	}
 }
 
+// Defines values for DefaultFieldsItemKind.
+const (
+	DefaultFieldsItemKindApi   DefaultFieldsItemKind = "api"
+	DefaultFieldsItemKindExcel DefaultFieldsItemKind = "excel"
+)
+
+// Valid indicates whether the value is a known member of the DefaultFieldsItemKind enum.
+func (e DefaultFieldsItemKind) Valid() bool {
+	switch e {
+	case DefaultFieldsItemKindApi:
+		return true
+	case DefaultFieldsItemKindExcel:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Entitlement.
 const (
 	AdAnalysisEnabled        Entitlement = "ad_analysis_enabled"
@@ -598,7 +616,6 @@ const (
 	CollectionStatusEnabled  Entitlement = "collection_status_enabled"
 	DashboardEnabled         Entitlement = "dashboard_enabled"
 	DataUploadEnabled        Entitlement = "data_upload_enabled"
-	Dv360ConnectorEnabled    Entitlement = "dv360_connector_enabled"
 	LiveDashboardEnabled     Entitlement = "live_dashboard_enabled"
 	McpServiceEnabled        Entitlement = "mcp_service_enabled"
 	MonthlyMediamixEnabled   Entitlement = "monthly_mediamix_enabled"
@@ -606,6 +623,7 @@ const (
 	RawDataEnabled           Entitlement = "raw_data_enabled"
 	ReportEnabled            Entitlement = "report_enabled"
 	TaxonomyEnabled          Entitlement = "taxonomy_enabled"
+	TossAdsConnectorEnabled  Entitlement = "toss_ads_connector_enabled"
 )
 
 // Valid indicates whether the value is a known member of the Entitlement enum.
@@ -621,8 +639,6 @@ func (e Entitlement) Valid() bool {
 		return true
 	case DataUploadEnabled:
 		return true
-	case Dv360ConnectorEnabled:
-		return true
 	case LiveDashboardEnabled:
 		return true
 	case McpServiceEnabled:
@@ -636,6 +652,8 @@ func (e Entitlement) Valid() bool {
 	case ReportEnabled:
 		return true
 	case TaxonomyEnabled:
+		return true
+	case TossAdsConnectorEnabled:
 		return true
 	default:
 		return false
@@ -1118,19 +1136,40 @@ func (e MediaConnectionLastCollectionStatus) Valid() bool {
 
 // Defines values for MediaConnectionResponseKind.
 const (
-	Credential MediaConnectionResponseKind = "credential"
-	Excel      MediaConnectionResponseKind = "excel"
-	Oauth      MediaConnectionResponseKind = "oauth"
+	MediaConnectionResponseKindCredential MediaConnectionResponseKind = "credential"
+	MediaConnectionResponseKindExcel      MediaConnectionResponseKind = "excel"
+	MediaConnectionResponseKindOauth      MediaConnectionResponseKind = "oauth"
 )
 
 // Valid indicates whether the value is a known member of the MediaConnectionResponseKind enum.
 func (e MediaConnectionResponseKind) Valid() bool {
 	switch e {
-	case Credential:
+	case MediaConnectionResponseKindCredential:
 		return true
-	case Excel:
+	case MediaConnectionResponseKindExcel:
 		return true
-	case Oauth:
+	case MediaConnectionResponseKindOauth:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MediaConnectionRootExpansionState.
+const (
+	Expanding MediaConnectionRootExpansionState = "expanding"
+	Loaded    MediaConnectionRootExpansionState = "loaded"
+	Truncated MediaConnectionRootExpansionState = "truncated"
+)
+
+// Valid indicates whether the value is a known member of the MediaConnectionRootExpansionState enum.
+func (e MediaConnectionRootExpansionState) Valid() bool {
+	switch e {
+	case Expanding:
+		return true
+	case Loaded:
+		return true
+	case Truncated:
 		return true
 	default:
 		return false
@@ -1145,6 +1184,7 @@ const (
 	BrainstormingCreativeEnabled MenuFlag = "brainstorming_creative_enabled"
 	CreativeDraftEnabled         MenuFlag = "creative_draft_enabled"
 	CreativeMypageEnabled        MenuFlag = "creative_mypage_enabled"
+	McpRedesignEnabled           MenuFlag = "mcp_redesign_enabled"
 	MediaIntegrationEnabled      MenuFlag = "media_integration_enabled"
 	MessengerAlertEnabled        MenuFlag = "messenger_alert_enabled"
 	ReadyMadeCreativeEnabled     MenuFlag = "ready_made_creative_enabled"
@@ -1165,6 +1205,8 @@ func (e MenuFlag) Valid() bool {
 	case CreativeDraftEnabled:
 		return true
 	case CreativeMypageEnabled:
+		return true
+	case McpRedesignEnabled:
 		return true
 	case MediaIntegrationEnabled:
 		return true
@@ -1202,34 +1244,16 @@ func (e MetaAdObjectStatusRequestLevel) Valid() bool {
 
 // Defines values for MetaAdObjectStatusRequestStatus.
 const (
-	MetaAdObjectStatusRequestStatusACTIVE MetaAdObjectStatusRequestStatus = "ACTIVE"
-	MetaAdObjectStatusRequestStatusPAUSED MetaAdObjectStatusRequestStatus = "PAUSED"
+	ACTIVE MetaAdObjectStatusRequestStatus = "ACTIVE"
+	PAUSED MetaAdObjectStatusRequestStatus = "PAUSED"
 )
 
 // Valid indicates whether the value is a known member of the MetaAdObjectStatusRequestStatus enum.
 func (e MetaAdObjectStatusRequestStatus) Valid() bool {
 	switch e {
-	case MetaAdObjectStatusRequestStatusACTIVE:
+	case ACTIVE:
 		return true
-	case MetaAdObjectStatusRequestStatusPAUSED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MetaAdStatusRequestStatus.
-const (
-	MetaAdStatusRequestStatusACTIVE MetaAdStatusRequestStatus = "ACTIVE"
-	MetaAdStatusRequestStatusPAUSED MetaAdStatusRequestStatus = "PAUSED"
-)
-
-// Valid indicates whether the value is a known member of the MetaAdStatusRequestStatus enum.
-func (e MetaAdStatusRequestStatus) Valid() bool {
-	switch e {
-	case MetaAdStatusRequestStatusACTIVE:
-		return true
-	case MetaAdStatusRequestStatusPAUSED:
+	case PAUSED:
 		return true
 	default:
 		return false
@@ -3116,6 +3140,16 @@ type DataUploadSource struct {
 	TemplateColumns []string `json:"template_columns"`
 }
 
+// DefaultFieldsItem defines model for DefaultFieldsItem.
+type DefaultFieldsItem struct {
+	Fields []string              `json:"fields"`
+	Kind   DefaultFieldsItemKind `json:"kind"`
+	Media  string                `json:"media"`
+}
+
+// DefaultFieldsItemKind defines model for DefaultFieldsItem.Kind.
+type DefaultFieldsItemKind string
+
 // Entitlement defines model for Entitlement.
 type Entitlement string
 
@@ -3530,6 +3564,14 @@ type MediaConnectionResponse struct {
 // MediaConnectionResponseKind defines model for MediaConnectionResponse.Kind.
 type MediaConnectionResponseKind string
 
+// MediaConnectionRootExpansion defines model for MediaConnectionRootExpansion.
+type MediaConnectionRootExpansion struct {
+	State MediaConnectionRootExpansionState `json:"state"`
+}
+
+// MediaConnectionRootExpansionState defines model for MediaConnectionRootExpansion.State.
+type MediaConnectionRootExpansionState string
+
 // MediaConnectionSessionCompleteInput defines model for MediaConnectionSessionCompleteInput.
 type MediaConnectionSessionCompleteInput struct {
 	CollectSchedule *bool    `json:"collect_schedule,omitempty"`
@@ -3544,6 +3586,7 @@ type MediaConnectionSessionCompleteResponse struct {
 
 // MediaConnectionStartInput defines model for MediaConnectionStartInput.
 type MediaConnectionStartInput struct {
+	AdAccountId      *string `json:"ad_account_id,omitempty"`
 	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
 	ConnId           *int    `json:"conn_id,omitempty"`
 }
@@ -3639,23 +3682,6 @@ type MetaAdResponse struct {
 	Status          *string        `json:"status,omitempty"`
 }
 
-// MetaAdStatusRequest defines model for MetaAdStatusRequest.
-type MetaAdStatusRequest struct {
-	Status MetaAdStatusRequestStatus `json:"status"`
-}
-
-// MetaAdStatusRequestStatus defines model for MetaAdStatusRequest.Status.
-type MetaAdStatusRequestStatus string
-
-// MetaAdSummary defines model for MetaAdSummary.
-type MetaAdSummary struct {
-	AccountId       string  `json:"account_id"`
-	AdId            string  `json:"ad_id"`
-	EffectiveStatus *string `json:"effective_status,omitempty"`
-	Name            *string `json:"name,omitempty"`
-	Status          *string `json:"status,omitempty"`
-}
-
 // MetaAvailablePageResponse defines model for MetaAvailablePageResponse.
 type MetaAvailablePageResponse struct {
 	Category   *string   `json:"category,omitempty"`
@@ -3743,6 +3769,12 @@ type PatchReportPublishOutput struct {
 	PublishedAt *time.Time `json:"publishedAt"`
 }
 
+// PatchResourceInput defines model for PatchResourceInput.
+type PatchResourceInput struct {
+	Approval *ApprovalFilingInput `json:"approval,omitempty"`
+	Name     string               `json:"name"`
+}
+
 // PatchResourceSettingsInput defines model for PatchResourceSettingsInput.
 type PatchResourceSettingsInput struct {
 	Approval *ApprovalFilingInput `json:"approval,omitempty"`
@@ -3759,6 +3791,12 @@ type PatchRoleInput struct {
 
 // PatchRoleInputPermissionKeys defines model for PatchRoleInput.PermissionKeys.
 type PatchRoleInputPermissionKeys string
+
+// PatchTenantInput defines model for PatchTenantInput.
+type PatchTenantInput struct {
+	Approval *ApprovalFilingInput `json:"approval,omitempty"`
+	Name     string               `json:"name"`
+}
 
 // PeerBindingOutput defines model for PeerBindingOutput.
 type PeerBindingOutput struct {
@@ -4087,6 +4125,12 @@ type TenantMembershipOutput struct {
 	Name       string               `json:"name"`
 	TenantId   string               `json:"tenant_id"`
 	TenantKind TenantKind           `json:"tenant_kind"`
+}
+
+// TenantOutput defines model for TenantOutput.
+type TenantOutput struct {
+	Name     string `json:"name"`
+	TenantId string `json:"tenant_id"`
 }
 
 // UiBundle defines model for UiBundle.
@@ -4877,6 +4921,31 @@ type CreateResource422JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// PatchResource400JSONResponseBody defines parameters for PatchResource.
+type PatchResource400JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchResource403JSONResponseBody defines parameters for PatchResource.
+type PatchResource403JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchResource404JSONResponseBody defines parameters for PatchResource.
+type PatchResource404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchResource409JSONResponseBody defines parameters for PatchResource.
+type PatchResource409JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchResource422JSONResponseBody defines parameters for PatchResource.
+type PatchResource422JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // ListNodeAccessParams defines parameters for ListNodeAccess.
 type ListNodeAccessParams struct {
 	After *string `form:"after,omitempty" json:"after,omitempty"`
@@ -5475,6 +5544,56 @@ type RemoveTeamMember422JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// PatchTenant400JSONResponseBody defines parameters for PatchTenant.
+type PatchTenant400JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchTenant403JSONResponseBody defines parameters for PatchTenant.
+type PatchTenant403JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchTenant404JSONResponseBody defines parameters for PatchTenant.
+type PatchTenant404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchTenant409JSONResponseBody defines parameters for PatchTenant.
+type PatchTenant409JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PatchTenant422JSONResponseBody defines parameters for PatchTenant.
+type PatchTenant422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListDefaultFields401JSONResponseBody defines parameters for ListDefaultFields.
+type ListDefaultFields401JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListDefaultFields404JSONResponseBody defines parameters for ListDefaultFields.
+type ListDefaultFields404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListDefaultFields422JSONResponseBody defines parameters for ListDefaultFields.
+type ListDefaultFields422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListDefaultFields4XXJSONResponseBody defines parameters for ListDefaultFields.
+type ListDefaultFields4XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ListDefaultFields5XXJSONResponseBody defines parameters for ListDefaultFields.
+type ListDefaultFields5XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
 // ListExcelMediaCatalog401JSONResponseBody defines parameters for ListExcelMediaCatalog.
 type ListExcelMediaCatalog401JSONResponseBody struct {
 	union json.RawMessage
@@ -5938,6 +6057,31 @@ type GetMediaConnectionAccounts5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
+// ExpandMediaConnectionRoot401JSONResponseBody defines parameters for ExpandMediaConnectionRoot.
+type ExpandMediaConnectionRoot401JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ExpandMediaConnectionRoot404JSONResponseBody defines parameters for ExpandMediaConnectionRoot.
+type ExpandMediaConnectionRoot404JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ExpandMediaConnectionRoot422JSONResponseBody defines parameters for ExpandMediaConnectionRoot.
+type ExpandMediaConnectionRoot422JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ExpandMediaConnectionRoot4XXJSONResponseBody defines parameters for ExpandMediaConnectionRoot.
+type ExpandMediaConnectionRoot4XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ExpandMediaConnectionRoot5XXJSONResponseBody defines parameters for ExpandMediaConnectionRoot.
+type ExpandMediaConnectionRoot5XXJSONResponseBody struct {
+	union json.RawMessage
+}
+
 // CompleteMediaConnectionSession401JSONResponseBody defines parameters for CompleteMediaConnectionSession.
 type CompleteMediaConnectionSession401JSONResponseBody struct {
 	union json.RawMessage
@@ -5963,28 +6107,28 @@ type CompleteMediaConnectionSession5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMediaConnectionTargets401JSONResponseBody defines parameters for GetMediaConnectionTargets.
-type GetMediaConnectionTargets401JSONResponseBody struct {
+// DiscoverMediaConnectionTargets401JSONResponseBody defines parameters for DiscoverMediaConnectionTargets.
+type DiscoverMediaConnectionTargets401JSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMediaConnectionTargets404JSONResponseBody defines parameters for GetMediaConnectionTargets.
-type GetMediaConnectionTargets404JSONResponseBody struct {
+// DiscoverMediaConnectionTargets404JSONResponseBody defines parameters for DiscoverMediaConnectionTargets.
+type DiscoverMediaConnectionTargets404JSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMediaConnectionTargets422JSONResponseBody defines parameters for GetMediaConnectionTargets.
-type GetMediaConnectionTargets422JSONResponseBody struct {
+// DiscoverMediaConnectionTargets422JSONResponseBody defines parameters for DiscoverMediaConnectionTargets.
+type DiscoverMediaConnectionTargets422JSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMediaConnectionTargets4XXJSONResponseBody defines parameters for GetMediaConnectionTargets.
-type GetMediaConnectionTargets4XXJSONResponseBody struct {
+// DiscoverMediaConnectionTargets4XXJSONResponseBody defines parameters for DiscoverMediaConnectionTargets.
+type DiscoverMediaConnectionTargets4XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
-// GetMediaConnectionTargets5XXJSONResponseBody defines parameters for GetMediaConnectionTargets.
-type GetMediaConnectionTargets5XXJSONResponseBody struct {
+// DiscoverMediaConnectionTargets5XXJSONResponseBody defines parameters for DiscoverMediaConnectionTargets.
+type DiscoverMediaConnectionTargets5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -6116,31 +6260,6 @@ type GetMetaAdRoute4XXJSONResponseBody struct {
 
 // GetMetaAdRoute5XXJSONResponseBody defines parameters for GetMetaAdRoute.
 type GetMetaAdRoute5XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// UpdateMetaAdStatusRoute401JSONResponseBody defines parameters for UpdateMetaAdStatusRoute.
-type UpdateMetaAdStatusRoute401JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// UpdateMetaAdStatusRoute404JSONResponseBody defines parameters for UpdateMetaAdStatusRoute.
-type UpdateMetaAdStatusRoute404JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// UpdateMetaAdStatusRoute422JSONResponseBody defines parameters for UpdateMetaAdStatusRoute.
-type UpdateMetaAdStatusRoute422JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// UpdateMetaAdStatusRoute4XXJSONResponseBody defines parameters for UpdateMetaAdStatusRoute.
-type UpdateMetaAdStatusRoute4XXJSONResponseBody struct {
-	union json.RawMessage
-}
-
-// UpdateMetaAdStatusRoute5XXJSONResponseBody defines parameters for UpdateMetaAdStatusRoute.
-type UpdateMetaAdStatusRoute5XXJSONResponseBody struct {
 	union json.RawMessage
 }
 
@@ -6377,6 +6496,9 @@ type TransferOwnershipJSONRequestBody = PostOwnershipTransferInput
 // CreateResourceJSONRequestBody defines body for CreateResource for application/json ContentType.
 type CreateResourceJSONRequestBody = PostResourceInput
 
+// PatchResourceJSONRequestBody defines body for PatchResource for application/json ContentType.
+type PatchResourceJSONRequestBody = PatchResourceInput
+
 // PostResourceLogoImageMultipartRequestBody defines body for PostResourceLogoImage for multipart/form-data ContentType.
 type PostResourceLogoImageMultipartRequestBody = BodyPostResourceLogoImage
 
@@ -6401,6 +6523,9 @@ type UpdateTeamJSONRequestBody = PostTeamInput
 // AddTeamMemberJSONRequestBody defines body for AddTeamMember for application/json ContentType.
 type AddTeamMemberJSONRequestBody = PostTeamMemberInput
 
+// PatchTenantJSONRequestBody defines body for PatchTenant for application/json ContentType.
+type PatchTenantJSONRequestBody = PatchTenantInput
+
 // UploadDataMultipartRequestBody defines body for UploadData for multipart/form-data ContentType.
 type UploadDataMultipartRequestBody = BodyUploadData
 
@@ -6424,9 +6549,6 @@ type UpdateMediaConnectionJSONRequestBody = MediaConnectionUpdateInput
 
 // UpdateMetaAdObjectStatusRouteJSONRequestBody defines body for UpdateMetaAdObjectStatusRoute for application/json ContentType.
 type UpdateMetaAdObjectStatusRouteJSONRequestBody = MetaAdObjectStatusRequest
-
-// UpdateMetaAdStatusRouteJSONRequestBody defines body for UpdateMetaAdStatusRoute for application/json ContentType.
-type UpdateMetaAdStatusRouteJSONRequestBody = MetaAdStatusRequest
 
 // ConnectMetaPagesRouteJSONRequestBody defines body for ConnectMetaPagesRoute for application/json ContentType.
 type ConnectMetaPagesRouteJSONRequestBody = MetaPagesConnectRequest
@@ -24036,6 +24158,628 @@ func (t *CreateResource422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsGrantErrorResponse returns the union data inside the PatchResource400JSONResponseBody as a GrantErrorResponse
+func (t PatchResource400JSONResponseBody) AsGrantErrorResponse() (GrantErrorResponse, error) {
+	var body GrantErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGrantErrorResponse overwrites any union data inside the PatchResource400JSONResponseBody as the provided GrantErrorResponse
+func (t *PatchResource400JSONResponseBody) FromGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGrantErrorResponse performs a merge with any union data inside the PatchResource400JSONResponseBody, using the provided GrantErrorResponse
+func (t *PatchResource400JSONResponseBody) MergeGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBindingBatchErrorResponse returns the union data inside the PatchResource400JSONResponseBody as a BindingBatchErrorResponse
+func (t PatchResource400JSONResponseBody) AsBindingBatchErrorResponse() (BindingBatchErrorResponse, error) {
+	var body BindingBatchErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBindingBatchErrorResponse overwrites any union data inside the PatchResource400JSONResponseBody as the provided BindingBatchErrorResponse
+func (t *PatchResource400JSONResponseBody) FromBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBindingBatchErrorResponse performs a merge with any union data inside the PatchResource400JSONResponseBody, using the provided BindingBatchErrorResponse
+func (t *PatchResource400JSONResponseBody) MergeBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStorageErrorResponse returns the union data inside the PatchResource400JSONResponseBody as a StorageErrorResponse
+func (t PatchResource400JSONResponseBody) AsStorageErrorResponse() (StorageErrorResponse, error) {
+	var body StorageErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStorageErrorResponse overwrites any union data inside the PatchResource400JSONResponseBody as the provided StorageErrorResponse
+func (t *PatchResource400JSONResponseBody) FromStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStorageErrorResponse performs a merge with any union data inside the PatchResource400JSONResponseBody, using the provided StorageErrorResponse
+func (t *PatchResource400JSONResponseBody) MergeStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLogoErrorResponse returns the union data inside the PatchResource400JSONResponseBody as a LogoErrorResponse
+func (t PatchResource400JSONResponseBody) AsLogoErrorResponse() (LogoErrorResponse, error) {
+	var body LogoErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLogoErrorResponse overwrites any union data inside the PatchResource400JSONResponseBody as the provided LogoErrorResponse
+func (t *PatchResource400JSONResponseBody) FromLogoErrorResponse(v LogoErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLogoErrorResponse performs a merge with any union data inside the PatchResource400JSONResponseBody, using the provided LogoErrorResponse
+func (t *PatchResource400JSONResponseBody) MergeLogoErrorResponse(v LogoErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApproverDesignationErrorResponse returns the union data inside the PatchResource400JSONResponseBody as a ApproverDesignationErrorResponse
+func (t PatchResource400JSONResponseBody) AsApproverDesignationErrorResponse() (ApproverDesignationErrorResponse, error) {
+	var body ApproverDesignationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApproverDesignationErrorResponse overwrites any union data inside the PatchResource400JSONResponseBody as the provided ApproverDesignationErrorResponse
+func (t *PatchResource400JSONResponseBody) FromApproverDesignationErrorResponse(v ApproverDesignationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApproverDesignationErrorResponse performs a merge with any union data inside the PatchResource400JSONResponseBody, using the provided ApproverDesignationErrorResponse
+func (t *PatchResource400JSONResponseBody) MergeApproverDesignationErrorResponse(v ApproverDesignationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchResource400JSONResponseBody as a ErrorResponse
+func (t PatchResource400JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchResource400JSONResponseBody as the provided ErrorResponse
+func (t *PatchResource400JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchResource400JSONResponseBody, using the provided ErrorResponse
+func (t *PatchResource400JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchResource400JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchResource400JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGrantErrorResponse returns the union data inside the PatchResource403JSONResponseBody as a GrantErrorResponse
+func (t PatchResource403JSONResponseBody) AsGrantErrorResponse() (GrantErrorResponse, error) {
+	var body GrantErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGrantErrorResponse overwrites any union data inside the PatchResource403JSONResponseBody as the provided GrantErrorResponse
+func (t *PatchResource403JSONResponseBody) FromGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGrantErrorResponse performs a merge with any union data inside the PatchResource403JSONResponseBody, using the provided GrantErrorResponse
+func (t *PatchResource403JSONResponseBody) MergeGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBindingBatchErrorResponse returns the union data inside the PatchResource403JSONResponseBody as a BindingBatchErrorResponse
+func (t PatchResource403JSONResponseBody) AsBindingBatchErrorResponse() (BindingBatchErrorResponse, error) {
+	var body BindingBatchErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBindingBatchErrorResponse overwrites any union data inside the PatchResource403JSONResponseBody as the provided BindingBatchErrorResponse
+func (t *PatchResource403JSONResponseBody) FromBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBindingBatchErrorResponse performs a merge with any union data inside the PatchResource403JSONResponseBody, using the provided BindingBatchErrorResponse
+func (t *PatchResource403JSONResponseBody) MergeBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteErrorResponse returns the union data inside the PatchResource403JSONResponseBody as a InviteErrorResponse
+func (t PatchResource403JSONResponseBody) AsInviteErrorResponse() (InviteErrorResponse, error) {
+	var body InviteErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteErrorResponse overwrites any union data inside the PatchResource403JSONResponseBody as the provided InviteErrorResponse
+func (t *PatchResource403JSONResponseBody) FromInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteErrorResponse performs a merge with any union data inside the PatchResource403JSONResponseBody, using the provided InviteErrorResponse
+func (t *PatchResource403JSONResponseBody) MergeInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchResource403JSONResponseBody as a ErrorResponse
+func (t PatchResource403JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchResource403JSONResponseBody as the provided ErrorResponse
+func (t *PatchResource403JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchResource403JSONResponseBody, using the provided ErrorResponse
+func (t *PatchResource403JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchResource403JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchResource403JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsBindingBatchErrorResponse returns the union data inside the PatchResource404JSONResponseBody as a BindingBatchErrorResponse
+func (t PatchResource404JSONResponseBody) AsBindingBatchErrorResponse() (BindingBatchErrorResponse, error) {
+	var body BindingBatchErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBindingBatchErrorResponse overwrites any union data inside the PatchResource404JSONResponseBody as the provided BindingBatchErrorResponse
+func (t *PatchResource404JSONResponseBody) FromBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBindingBatchErrorResponse performs a merge with any union data inside the PatchResource404JSONResponseBody, using the provided BindingBatchErrorResponse
+func (t *PatchResource404JSONResponseBody) MergeBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteErrorResponse returns the union data inside the PatchResource404JSONResponseBody as a InviteErrorResponse
+func (t PatchResource404JSONResponseBody) AsInviteErrorResponse() (InviteErrorResponse, error) {
+	var body InviteErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteErrorResponse overwrites any union data inside the PatchResource404JSONResponseBody as the provided InviteErrorResponse
+func (t *PatchResource404JSONResponseBody) FromInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteErrorResponse performs a merge with any union data inside the PatchResource404JSONResponseBody, using the provided InviteErrorResponse
+func (t *PatchResource404JSONResponseBody) MergeInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchResource404JSONResponseBody as a ErrorResponse
+func (t PatchResource404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchResource404JSONResponseBody as the provided ErrorResponse
+func (t *PatchResource404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchResource404JSONResponseBody, using the provided ErrorResponse
+func (t *PatchResource404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchResource404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchResource404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApproverDesignationRequiredErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a ApproverDesignationRequiredErrorResponse
+func (t PatchResource409JSONResponseBody) AsApproverDesignationRequiredErrorResponse() (ApproverDesignationRequiredErrorResponse, error) {
+	var body ApproverDesignationRequiredErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApproverDesignationRequiredErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided ApproverDesignationRequiredErrorResponse
+func (t *PatchResource409JSONResponseBody) FromApproverDesignationRequiredErrorResponse(v ApproverDesignationRequiredErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApproverDesignationRequiredErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided ApproverDesignationRequiredErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeApproverDesignationRequiredErrorResponse(v ApproverDesignationRequiredErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLockoutErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a LockoutErrorResponse
+func (t PatchResource409JSONResponseBody) AsLockoutErrorResponse() (LockoutErrorResponse, error) {
+	var body LockoutErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLockoutErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided LockoutErrorResponse
+func (t *PatchResource409JSONResponseBody) FromLockoutErrorResponse(v LockoutErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLockoutErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided LockoutErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeLockoutErrorResponse(v LockoutErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLevelInUseErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a LevelInUseErrorResponse
+func (t PatchResource409JSONResponseBody) AsLevelInUseErrorResponse() (LevelInUseErrorResponse, error) {
+	var body LevelInUseErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLevelInUseErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided LevelInUseErrorResponse
+func (t *PatchResource409JSONResponseBody) FromLevelInUseErrorResponse(v LevelInUseErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLevelInUseErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided LevelInUseErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeLevelInUseErrorResponse(v LevelInUseErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a InviteErrorResponse
+func (t PatchResource409JSONResponseBody) AsInviteErrorResponse() (InviteErrorResponse, error) {
+	var body InviteErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided InviteErrorResponse
+func (t *PatchResource409JSONResponseBody) FromInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided InviteErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteConflictErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a InviteConflictErrorResponse
+func (t PatchResource409JSONResponseBody) AsInviteConflictErrorResponse() (InviteConflictErrorResponse, error) {
+	var body InviteConflictErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteConflictErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided InviteConflictErrorResponse
+func (t *PatchResource409JSONResponseBody) FromInviteConflictErrorResponse(v InviteConflictErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteConflictErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided InviteConflictErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeInviteConflictErrorResponse(v InviteConflictErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStorageErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a StorageErrorResponse
+func (t PatchResource409JSONResponseBody) AsStorageErrorResponse() (StorageErrorResponse, error) {
+	var body StorageErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStorageErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided StorageErrorResponse
+func (t *PatchResource409JSONResponseBody) FromStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStorageErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided StorageErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchResource409JSONResponseBody as a ErrorResponse
+func (t PatchResource409JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchResource409JSONResponseBody as the provided ErrorResponse
+func (t *PatchResource409JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchResource409JSONResponseBody, using the provided ErrorResponse
+func (t *PatchResource409JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchResource409JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchResource409JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the PatchResource422JSONResponseBody as a ValidationErrorResponse
+func (t PatchResource422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the PatchResource422JSONResponseBody as the provided ValidationErrorResponse
+func (t *PatchResource422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the PatchResource422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *PatchResource422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchResource422JSONResponseBody as a ErrorResponse
+func (t PatchResource422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchResource422JSONResponseBody as the provided ErrorResponse
+func (t *PatchResource422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchResource422JSONResponseBody, using the provided ErrorResponse
+func (t *PatchResource422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchResource422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchResource422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsGrantErrorResponse returns the union data inside the ListNodeAccess400JSONResponseBody as a GrantErrorResponse
 func (t ListNodeAccess400JSONResponseBody) AsGrantErrorResponse() (GrantErrorResponse, error) {
 	var body GrantErrorResponse
@@ -38342,6 +39086,964 @@ func (t *RemoveTeamMember422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsGrantErrorResponse returns the union data inside the PatchTenant400JSONResponseBody as a GrantErrorResponse
+func (t PatchTenant400JSONResponseBody) AsGrantErrorResponse() (GrantErrorResponse, error) {
+	var body GrantErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGrantErrorResponse overwrites any union data inside the PatchTenant400JSONResponseBody as the provided GrantErrorResponse
+func (t *PatchTenant400JSONResponseBody) FromGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGrantErrorResponse performs a merge with any union data inside the PatchTenant400JSONResponseBody, using the provided GrantErrorResponse
+func (t *PatchTenant400JSONResponseBody) MergeGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBindingBatchErrorResponse returns the union data inside the PatchTenant400JSONResponseBody as a BindingBatchErrorResponse
+func (t PatchTenant400JSONResponseBody) AsBindingBatchErrorResponse() (BindingBatchErrorResponse, error) {
+	var body BindingBatchErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBindingBatchErrorResponse overwrites any union data inside the PatchTenant400JSONResponseBody as the provided BindingBatchErrorResponse
+func (t *PatchTenant400JSONResponseBody) FromBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBindingBatchErrorResponse performs a merge with any union data inside the PatchTenant400JSONResponseBody, using the provided BindingBatchErrorResponse
+func (t *PatchTenant400JSONResponseBody) MergeBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStorageErrorResponse returns the union data inside the PatchTenant400JSONResponseBody as a StorageErrorResponse
+func (t PatchTenant400JSONResponseBody) AsStorageErrorResponse() (StorageErrorResponse, error) {
+	var body StorageErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStorageErrorResponse overwrites any union data inside the PatchTenant400JSONResponseBody as the provided StorageErrorResponse
+func (t *PatchTenant400JSONResponseBody) FromStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStorageErrorResponse performs a merge with any union data inside the PatchTenant400JSONResponseBody, using the provided StorageErrorResponse
+func (t *PatchTenant400JSONResponseBody) MergeStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLogoErrorResponse returns the union data inside the PatchTenant400JSONResponseBody as a LogoErrorResponse
+func (t PatchTenant400JSONResponseBody) AsLogoErrorResponse() (LogoErrorResponse, error) {
+	var body LogoErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLogoErrorResponse overwrites any union data inside the PatchTenant400JSONResponseBody as the provided LogoErrorResponse
+func (t *PatchTenant400JSONResponseBody) FromLogoErrorResponse(v LogoErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLogoErrorResponse performs a merge with any union data inside the PatchTenant400JSONResponseBody, using the provided LogoErrorResponse
+func (t *PatchTenant400JSONResponseBody) MergeLogoErrorResponse(v LogoErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApproverDesignationErrorResponse returns the union data inside the PatchTenant400JSONResponseBody as a ApproverDesignationErrorResponse
+func (t PatchTenant400JSONResponseBody) AsApproverDesignationErrorResponse() (ApproverDesignationErrorResponse, error) {
+	var body ApproverDesignationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApproverDesignationErrorResponse overwrites any union data inside the PatchTenant400JSONResponseBody as the provided ApproverDesignationErrorResponse
+func (t *PatchTenant400JSONResponseBody) FromApproverDesignationErrorResponse(v ApproverDesignationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApproverDesignationErrorResponse performs a merge with any union data inside the PatchTenant400JSONResponseBody, using the provided ApproverDesignationErrorResponse
+func (t *PatchTenant400JSONResponseBody) MergeApproverDesignationErrorResponse(v ApproverDesignationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchTenant400JSONResponseBody as a ErrorResponse
+func (t PatchTenant400JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchTenant400JSONResponseBody as the provided ErrorResponse
+func (t *PatchTenant400JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchTenant400JSONResponseBody, using the provided ErrorResponse
+func (t *PatchTenant400JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchTenant400JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchTenant400JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGrantErrorResponse returns the union data inside the PatchTenant403JSONResponseBody as a GrantErrorResponse
+func (t PatchTenant403JSONResponseBody) AsGrantErrorResponse() (GrantErrorResponse, error) {
+	var body GrantErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGrantErrorResponse overwrites any union data inside the PatchTenant403JSONResponseBody as the provided GrantErrorResponse
+func (t *PatchTenant403JSONResponseBody) FromGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGrantErrorResponse performs a merge with any union data inside the PatchTenant403JSONResponseBody, using the provided GrantErrorResponse
+func (t *PatchTenant403JSONResponseBody) MergeGrantErrorResponse(v GrantErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBindingBatchErrorResponse returns the union data inside the PatchTenant403JSONResponseBody as a BindingBatchErrorResponse
+func (t PatchTenant403JSONResponseBody) AsBindingBatchErrorResponse() (BindingBatchErrorResponse, error) {
+	var body BindingBatchErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBindingBatchErrorResponse overwrites any union data inside the PatchTenant403JSONResponseBody as the provided BindingBatchErrorResponse
+func (t *PatchTenant403JSONResponseBody) FromBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBindingBatchErrorResponse performs a merge with any union data inside the PatchTenant403JSONResponseBody, using the provided BindingBatchErrorResponse
+func (t *PatchTenant403JSONResponseBody) MergeBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteErrorResponse returns the union data inside the PatchTenant403JSONResponseBody as a InviteErrorResponse
+func (t PatchTenant403JSONResponseBody) AsInviteErrorResponse() (InviteErrorResponse, error) {
+	var body InviteErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteErrorResponse overwrites any union data inside the PatchTenant403JSONResponseBody as the provided InviteErrorResponse
+func (t *PatchTenant403JSONResponseBody) FromInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteErrorResponse performs a merge with any union data inside the PatchTenant403JSONResponseBody, using the provided InviteErrorResponse
+func (t *PatchTenant403JSONResponseBody) MergeInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchTenant403JSONResponseBody as a ErrorResponse
+func (t PatchTenant403JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchTenant403JSONResponseBody as the provided ErrorResponse
+func (t *PatchTenant403JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchTenant403JSONResponseBody, using the provided ErrorResponse
+func (t *PatchTenant403JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchTenant403JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchTenant403JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsBindingBatchErrorResponse returns the union data inside the PatchTenant404JSONResponseBody as a BindingBatchErrorResponse
+func (t PatchTenant404JSONResponseBody) AsBindingBatchErrorResponse() (BindingBatchErrorResponse, error) {
+	var body BindingBatchErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBindingBatchErrorResponse overwrites any union data inside the PatchTenant404JSONResponseBody as the provided BindingBatchErrorResponse
+func (t *PatchTenant404JSONResponseBody) FromBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBindingBatchErrorResponse performs a merge with any union data inside the PatchTenant404JSONResponseBody, using the provided BindingBatchErrorResponse
+func (t *PatchTenant404JSONResponseBody) MergeBindingBatchErrorResponse(v BindingBatchErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteErrorResponse returns the union data inside the PatchTenant404JSONResponseBody as a InviteErrorResponse
+func (t PatchTenant404JSONResponseBody) AsInviteErrorResponse() (InviteErrorResponse, error) {
+	var body InviteErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteErrorResponse overwrites any union data inside the PatchTenant404JSONResponseBody as the provided InviteErrorResponse
+func (t *PatchTenant404JSONResponseBody) FromInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteErrorResponse performs a merge with any union data inside the PatchTenant404JSONResponseBody, using the provided InviteErrorResponse
+func (t *PatchTenant404JSONResponseBody) MergeInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchTenant404JSONResponseBody as a ErrorResponse
+func (t PatchTenant404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchTenant404JSONResponseBody as the provided ErrorResponse
+func (t *PatchTenant404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchTenant404JSONResponseBody, using the provided ErrorResponse
+func (t *PatchTenant404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchTenant404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchTenant404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApproverDesignationRequiredErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a ApproverDesignationRequiredErrorResponse
+func (t PatchTenant409JSONResponseBody) AsApproverDesignationRequiredErrorResponse() (ApproverDesignationRequiredErrorResponse, error) {
+	var body ApproverDesignationRequiredErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApproverDesignationRequiredErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided ApproverDesignationRequiredErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromApproverDesignationRequiredErrorResponse(v ApproverDesignationRequiredErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApproverDesignationRequiredErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided ApproverDesignationRequiredErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeApproverDesignationRequiredErrorResponse(v ApproverDesignationRequiredErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLockoutErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a LockoutErrorResponse
+func (t PatchTenant409JSONResponseBody) AsLockoutErrorResponse() (LockoutErrorResponse, error) {
+	var body LockoutErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLockoutErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided LockoutErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromLockoutErrorResponse(v LockoutErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLockoutErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided LockoutErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeLockoutErrorResponse(v LockoutErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLevelInUseErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a LevelInUseErrorResponse
+func (t PatchTenant409JSONResponseBody) AsLevelInUseErrorResponse() (LevelInUseErrorResponse, error) {
+	var body LevelInUseErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLevelInUseErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided LevelInUseErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromLevelInUseErrorResponse(v LevelInUseErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLevelInUseErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided LevelInUseErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeLevelInUseErrorResponse(v LevelInUseErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a InviteErrorResponse
+func (t PatchTenant409JSONResponseBody) AsInviteErrorResponse() (InviteErrorResponse, error) {
+	var body InviteErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided InviteErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided InviteErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeInviteErrorResponse(v InviteErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInviteConflictErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a InviteConflictErrorResponse
+func (t PatchTenant409JSONResponseBody) AsInviteConflictErrorResponse() (InviteConflictErrorResponse, error) {
+	var body InviteConflictErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInviteConflictErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided InviteConflictErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromInviteConflictErrorResponse(v InviteConflictErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInviteConflictErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided InviteConflictErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeInviteConflictErrorResponse(v InviteConflictErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStorageErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a StorageErrorResponse
+func (t PatchTenant409JSONResponseBody) AsStorageErrorResponse() (StorageErrorResponse, error) {
+	var body StorageErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStorageErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided StorageErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeStorageErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided StorageErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeStorageErrorResponse(v StorageErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchTenant409JSONResponseBody as a ErrorResponse
+func (t PatchTenant409JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchTenant409JSONResponseBody as the provided ErrorResponse
+func (t *PatchTenant409JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchTenant409JSONResponseBody, using the provided ErrorResponse
+func (t *PatchTenant409JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchTenant409JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchTenant409JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the PatchTenant422JSONResponseBody as a ValidationErrorResponse
+func (t PatchTenant422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the PatchTenant422JSONResponseBody as the provided ValidationErrorResponse
+func (t *PatchTenant422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the PatchTenant422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *PatchTenant422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the PatchTenant422JSONResponseBody as a ErrorResponse
+func (t PatchTenant422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the PatchTenant422JSONResponseBody as the provided ErrorResponse
+func (t *PatchTenant422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the PatchTenant422JSONResponseBody, using the provided ErrorResponse
+func (t *PatchTenant422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchTenant422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchTenant422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSessionEndedErrorResponse returns the union data inside the ListDefaultFields401JSONResponseBody as a SessionEndedErrorResponse
+func (t ListDefaultFields401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+	var body SessionEndedErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionEndedErrorResponse overwrites any union data inside the ListDefaultFields401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *ListDefaultFields401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the ListDefaultFields401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *ListDefaultFields401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListDefaultFields401JSONResponseBody as a MediaConnectionErrorResponse
+func (t ListDefaultFields401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListDefaultFields401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListDefaultFields401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListDefaultFields401JSONResponseBody as a ErrorResponse
+func (t ListDefaultFields401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListDefaultFields401JSONResponseBody as the provided ErrorResponse
+func (t *ListDefaultFields401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListDefaultFields401JSONResponseBody, using the provided ErrorResponse
+func (t *ListDefaultFields401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListDefaultFields401JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListDefaultFields401JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListDefaultFields404JSONResponseBody as a MediaConnectionErrorResponse
+func (t ListDefaultFields404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListDefaultFields404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListDefaultFields404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListDefaultFields404JSONResponseBody as a ErrorResponse
+func (t ListDefaultFields404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListDefaultFields404JSONResponseBody as the provided ErrorResponse
+func (t *ListDefaultFields404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListDefaultFields404JSONResponseBody, using the provided ErrorResponse
+func (t *ListDefaultFields404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListDefaultFields404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListDefaultFields404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the ListDefaultFields422JSONResponseBody as a ValidationErrorResponse
+func (t ListDefaultFields422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the ListDefaultFields422JSONResponseBody as the provided ValidationErrorResponse
+func (t *ListDefaultFields422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the ListDefaultFields422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *ListDefaultFields422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListDefaultFields422JSONResponseBody as a ErrorResponse
+func (t ListDefaultFields422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListDefaultFields422JSONResponseBody as the provided ErrorResponse
+func (t *ListDefaultFields422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListDefaultFields422JSONResponseBody, using the provided ErrorResponse
+func (t *ListDefaultFields422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListDefaultFields422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListDefaultFields422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListDefaultFields4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ListDefaultFields4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListDefaultFields4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListDefaultFields4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListDefaultFields4XXJSONResponseBody as a ErrorResponse
+func (t ListDefaultFields4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListDefaultFields4XXJSONResponseBody as the provided ErrorResponse
+func (t *ListDefaultFields4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListDefaultFields4XXJSONResponseBody, using the provided ErrorResponse
+func (t *ListDefaultFields4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListDefaultFields4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListDefaultFields4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ListDefaultFields5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ListDefaultFields5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ListDefaultFields5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ListDefaultFields5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ListDefaultFields5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ListDefaultFields5XXJSONResponseBody as a ErrorResponse
+func (t ListDefaultFields5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ListDefaultFields5XXJSONResponseBody as the provided ErrorResponse
+func (t *ListDefaultFields5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ListDefaultFields5XXJSONResponseBody, using the provided ErrorResponse
+func (t *ListDefaultFields5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ListDefaultFields5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListDefaultFields5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSessionEndedErrorResponse returns the union data inside the ListExcelMediaCatalog401JSONResponseBody as a SessionEndedErrorResponse
 func (t ListExcelMediaCatalog401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
@@ -43774,6 +45476,342 @@ func (t *GetMediaConnectionAccounts5XXJSONResponseBody) UnmarshalJSON(b []byte) 
 	return err
 }
 
+// AsSessionEndedErrorResponse returns the union data inside the ExpandMediaConnectionRoot401JSONResponseBody as a SessionEndedErrorResponse
+func (t ExpandMediaConnectionRoot401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+	var body SessionEndedErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionEndedErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ExpandMediaConnectionRoot401JSONResponseBody as a MediaConnectionErrorResponse
+func (t ExpandMediaConnectionRoot401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ExpandMediaConnectionRoot401JSONResponseBody as a ErrorResponse
+func (t ExpandMediaConnectionRoot401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot401JSONResponseBody as the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot401JSONResponseBody, using the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpandMediaConnectionRoot401JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpandMediaConnectionRoot401JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ExpandMediaConnectionRoot404JSONResponseBody as a MediaConnectionErrorResponse
+func (t ExpandMediaConnectionRoot404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ExpandMediaConnectionRoot404JSONResponseBody as a ErrorResponse
+func (t ExpandMediaConnectionRoot404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot404JSONResponseBody as the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot404JSONResponseBody, using the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpandMediaConnectionRoot404JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpandMediaConnectionRoot404JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsValidationErrorResponse returns the union data inside the ExpandMediaConnectionRoot422JSONResponseBody as a ValidationErrorResponse
+func (t ExpandMediaConnectionRoot422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+	var body ValidationErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromValidationErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot422JSONResponseBody as the provided ValidationErrorResponse
+func (t *ExpandMediaConnectionRoot422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeValidationErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *ExpandMediaConnectionRoot422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ExpandMediaConnectionRoot422JSONResponseBody as a ErrorResponse
+func (t ExpandMediaConnectionRoot422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot422JSONResponseBody as the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot422JSONResponseBody, using the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpandMediaConnectionRoot422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpandMediaConnectionRoot422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ExpandMediaConnectionRoot4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ExpandMediaConnectionRoot4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ExpandMediaConnectionRoot4XXJSONResponseBody as a ErrorResponse
+func (t ExpandMediaConnectionRoot4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot4XXJSONResponseBody as the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot4XXJSONResponseBody, using the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpandMediaConnectionRoot4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpandMediaConnectionRoot4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMediaConnectionErrorResponse returns the union data inside the ExpandMediaConnectionRoot5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t ExpandMediaConnectionRoot5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+	var body MediaConnectionErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMediaConnectionErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *ExpandMediaConnectionRoot5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsErrorResponse returns the union data inside the ExpandMediaConnectionRoot5XXJSONResponseBody as a ErrorResponse
+func (t ExpandMediaConnectionRoot5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+	var body ErrorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromErrorResponse overwrites any union data inside the ExpandMediaConnectionRoot5XXJSONResponseBody as the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeErrorResponse performs a merge with any union data inside the ExpandMediaConnectionRoot5XXJSONResponseBody, using the provided ErrorResponse
+func (t *ExpandMediaConnectionRoot5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpandMediaConnectionRoot5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpandMediaConnectionRoot5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSessionEndedErrorResponse returns the union data inside the CompleteMediaConnectionSession401JSONResponseBody as a SessionEndedErrorResponse
 func (t CompleteMediaConnectionSession401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
@@ -44110,22 +46148,22 @@ func (t *CompleteMediaConnectionSession5XXJSONResponseBody) UnmarshalJSON(b []by
 	return err
 }
 
-// AsSessionEndedErrorResponse returns the union data inside the GetMediaConnectionTargets401JSONResponseBody as a SessionEndedErrorResponse
-func (t GetMediaConnectionTargets401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
+// AsSessionEndedErrorResponse returns the union data inside the DiscoverMediaConnectionTargets401JSONResponseBody as a SessionEndedErrorResponse
+func (t DiscoverMediaConnectionTargets401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
 	var body SessionEndedErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSessionEndedErrorResponse overwrites any union data inside the GetMediaConnectionTargets401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *GetMediaConnectionTargets401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+// FromSessionEndedErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets401JSONResponseBody as the provided SessionEndedErrorResponse
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *GetMediaConnectionTargets401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
+// MergeSessionEndedErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets401JSONResponseBody, using the provided SessionEndedErrorResponse
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44136,22 +46174,22 @@ func (t *GetMediaConnectionTargets401JSONResponseBody) MergeSessionEndedErrorRes
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMediaConnectionTargets401JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMediaConnectionTargets401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the DiscoverMediaConnectionTargets401JSONResponseBody as a MediaConnectionErrorResponse
+func (t DiscoverMediaConnectionTargets401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMediaConnectionTargets401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets401JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets401JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44162,22 +46200,22 @@ func (t *GetMediaConnectionTargets401JSONResponseBody) MergeMediaConnectionError
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMediaConnectionTargets401JSONResponseBody as a ErrorResponse
-func (t GetMediaConnectionTargets401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the DiscoverMediaConnectionTargets401JSONResponseBody as a ErrorResponse
+func (t DiscoverMediaConnectionTargets401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMediaConnectionTargets401JSONResponseBody as the provided ErrorResponse
-func (t *GetMediaConnectionTargets401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets401JSONResponseBody as the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets401JSONResponseBody, using the provided ErrorResponse
-func (t *GetMediaConnectionTargets401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets401JSONResponseBody, using the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44188,32 +46226,32 @@ func (t *GetMediaConnectionTargets401JSONResponseBody) MergeErrorResponse(v Erro
 	return err
 }
 
-func (t GetMediaConnectionTargets401JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t DiscoverMediaConnectionTargets401JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMediaConnectionTargets401JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *DiscoverMediaConnectionTargets401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMediaConnectionTargets404JSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMediaConnectionTargets404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the DiscoverMediaConnectionTargets404JSONResponseBody as a MediaConnectionErrorResponse
+func (t DiscoverMediaConnectionTargets404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMediaConnectionTargets404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets404JSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets404JSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44224,22 +46262,22 @@ func (t *GetMediaConnectionTargets404JSONResponseBody) MergeMediaConnectionError
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMediaConnectionTargets404JSONResponseBody as a ErrorResponse
-func (t GetMediaConnectionTargets404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the DiscoverMediaConnectionTargets404JSONResponseBody as a ErrorResponse
+func (t DiscoverMediaConnectionTargets404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMediaConnectionTargets404JSONResponseBody as the provided ErrorResponse
-func (t *GetMediaConnectionTargets404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets404JSONResponseBody as the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets404JSONResponseBody, using the provided ErrorResponse
-func (t *GetMediaConnectionTargets404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets404JSONResponseBody, using the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44250,32 +46288,32 @@ func (t *GetMediaConnectionTargets404JSONResponseBody) MergeErrorResponse(v Erro
 	return err
 }
 
-func (t GetMediaConnectionTargets404JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t DiscoverMediaConnectionTargets404JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMediaConnectionTargets404JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *DiscoverMediaConnectionTargets404JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsValidationErrorResponse returns the union data inside the GetMediaConnectionTargets422JSONResponseBody as a ValidationErrorResponse
-func (t GetMediaConnectionTargets422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
+// AsValidationErrorResponse returns the union data inside the DiscoverMediaConnectionTargets422JSONResponseBody as a ValidationErrorResponse
+func (t DiscoverMediaConnectionTargets422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
 	var body ValidationErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromValidationErrorResponse overwrites any union data inside the GetMediaConnectionTargets422JSONResponseBody as the provided ValidationErrorResponse
-func (t *GetMediaConnectionTargets422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
+// FromValidationErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets422JSONResponseBody as the provided ValidationErrorResponse
+func (t *DiscoverMediaConnectionTargets422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeValidationErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *GetMediaConnectionTargets422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
+// MergeValidationErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets422JSONResponseBody, using the provided ValidationErrorResponse
+func (t *DiscoverMediaConnectionTargets422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44286,22 +46324,22 @@ func (t *GetMediaConnectionTargets422JSONResponseBody) MergeValidationErrorRespo
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMediaConnectionTargets422JSONResponseBody as a ErrorResponse
-func (t GetMediaConnectionTargets422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the DiscoverMediaConnectionTargets422JSONResponseBody as a ErrorResponse
+func (t DiscoverMediaConnectionTargets422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMediaConnectionTargets422JSONResponseBody as the provided ErrorResponse
-func (t *GetMediaConnectionTargets422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets422JSONResponseBody as the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets422JSONResponseBody, using the provided ErrorResponse
-func (t *GetMediaConnectionTargets422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets422JSONResponseBody, using the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44312,32 +46350,32 @@ func (t *GetMediaConnectionTargets422JSONResponseBody) MergeErrorResponse(v Erro
 	return err
 }
 
-func (t GetMediaConnectionTargets422JSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t DiscoverMediaConnectionTargets422JSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMediaConnectionTargets422JSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *DiscoverMediaConnectionTargets422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMediaConnectionTargets4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMediaConnectionTargets4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the DiscoverMediaConnectionTargets4XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t DiscoverMediaConnectionTargets4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMediaConnectionTargets4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets4XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44348,22 +46386,22 @@ func (t *GetMediaConnectionTargets4XXJSONResponseBody) MergeMediaConnectionError
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMediaConnectionTargets4XXJSONResponseBody as a ErrorResponse
-func (t GetMediaConnectionTargets4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the DiscoverMediaConnectionTargets4XXJSONResponseBody as a ErrorResponse
+func (t DiscoverMediaConnectionTargets4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMediaConnectionTargets4XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMediaConnectionTargets4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets4XXJSONResponseBody as the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets4XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMediaConnectionTargets4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets4XXJSONResponseBody, using the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44374,32 +46412,32 @@ func (t *GetMediaConnectionTargets4XXJSONResponseBody) MergeErrorResponse(v Erro
 	return err
 }
 
-func (t GetMediaConnectionTargets4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t DiscoverMediaConnectionTargets4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMediaConnectionTargets4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *DiscoverMediaConnectionTargets4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsMediaConnectionErrorResponse returns the union data inside the GetMediaConnectionTargets5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t GetMediaConnectionTargets5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
+// AsMediaConnectionErrorResponse returns the union data inside the DiscoverMediaConnectionTargets5XXJSONResponseBody as a MediaConnectionErrorResponse
+func (t DiscoverMediaConnectionTargets5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
 	var body MediaConnectionErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromMediaConnectionErrorResponse overwrites any union data inside the GetMediaConnectionTargets5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// FromMediaConnectionErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets5XXJSONResponseBody as the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *GetMediaConnectionTargets5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
+// MergeMediaConnectionErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
+func (t *DiscoverMediaConnectionTargets5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44410,22 +46448,22 @@ func (t *GetMediaConnectionTargets5XXJSONResponseBody) MergeMediaConnectionError
 	return err
 }
 
-// AsErrorResponse returns the union data inside the GetMediaConnectionTargets5XXJSONResponseBody as a ErrorResponse
-func (t GetMediaConnectionTargets5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
+// AsErrorResponse returns the union data inside the DiscoverMediaConnectionTargets5XXJSONResponseBody as a ErrorResponse
+func (t DiscoverMediaConnectionTargets5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
 	var body ErrorResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromErrorResponse overwrites any union data inside the GetMediaConnectionTargets5XXJSONResponseBody as the provided ErrorResponse
-func (t *GetMediaConnectionTargets5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
+// FromErrorResponse overwrites any union data inside the DiscoverMediaConnectionTargets5XXJSONResponseBody as the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeErrorResponse performs a merge with any union data inside the GetMediaConnectionTargets5XXJSONResponseBody, using the provided ErrorResponse
-func (t *GetMediaConnectionTargets5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
+// MergeErrorResponse performs a merge with any union data inside the DiscoverMediaConnectionTargets5XXJSONResponseBody, using the provided ErrorResponse
+func (t *DiscoverMediaConnectionTargets5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44436,12 +46474,12 @@ func (t *GetMediaConnectionTargets5XXJSONResponseBody) MergeErrorResponse(v Erro
 	return err
 }
 
-func (t GetMediaConnectionTargets5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
+func (t DiscoverMediaConnectionTargets5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *GetMediaConnectionTargets5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
+func (t *DiscoverMediaConnectionTargets5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -46148,342 +48186,6 @@ func (t GetMetaAdRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *GetMetaAdRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsSessionEndedErrorResponse returns the union data inside the UpdateMetaAdStatusRoute401JSONResponseBody as a SessionEndedErrorResponse
-func (t UpdateMetaAdStatusRoute401JSONResponseBody) AsSessionEndedErrorResponse() (SessionEndedErrorResponse, error) {
-	var body SessionEndedErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromSessionEndedErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute401JSONResponseBody as the provided SessionEndedErrorResponse
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) FromSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeSessionEndedErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute401JSONResponseBody, using the provided SessionEndedErrorResponse
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) MergeSessionEndedErrorResponse(v SessionEndedErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdStatusRoute401JSONResponseBody as a MediaConnectionErrorResponse
-func (t UpdateMetaAdStatusRoute401JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute401JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute401JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the UpdateMetaAdStatusRoute401JSONResponseBody as a ErrorResponse
-func (t UpdateMetaAdStatusRoute401JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute401JSONResponseBody as the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute401JSONResponseBody, using the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateMetaAdStatusRoute401JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateMetaAdStatusRoute401JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as a MediaConnectionErrorResponse
-func (t UpdateMetaAdStatusRoute404JSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as a ErrorResponse
-func (t UpdateMetaAdStatusRoute404JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody as the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute404JSONResponseBody, using the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateMetaAdStatusRoute404JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateMetaAdStatusRoute404JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsValidationErrorResponse returns the union data inside the UpdateMetaAdStatusRoute422JSONResponseBody as a ValidationErrorResponse
-func (t UpdateMetaAdStatusRoute422JSONResponseBody) AsValidationErrorResponse() (ValidationErrorResponse, error) {
-	var body ValidationErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromValidationErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute422JSONResponseBody as the provided ValidationErrorResponse
-func (t *UpdateMetaAdStatusRoute422JSONResponseBody) FromValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeValidationErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute422JSONResponseBody, using the provided ValidationErrorResponse
-func (t *UpdateMetaAdStatusRoute422JSONResponseBody) MergeValidationErrorResponse(v ValidationErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the UpdateMetaAdStatusRoute422JSONResponseBody as a ErrorResponse
-func (t UpdateMetaAdStatusRoute422JSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute422JSONResponseBody as the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute422JSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute422JSONResponseBody, using the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute422JSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateMetaAdStatusRoute422JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateMetaAdStatusRoute422JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdStatusRoute4XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t UpdateMetaAdStatusRoute4XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute4XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute4XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute4XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute4XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the UpdateMetaAdStatusRoute4XXJSONResponseBody as a ErrorResponse
-func (t UpdateMetaAdStatusRoute4XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute4XXJSONResponseBody as the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute4XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute4XXJSONResponseBody, using the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute4XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateMetaAdStatusRoute4XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateMetaAdStatusRoute4XXJSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsMediaConnectionErrorResponse returns the union data inside the UpdateMetaAdStatusRoute5XXJSONResponseBody as a MediaConnectionErrorResponse
-func (t UpdateMetaAdStatusRoute5XXJSONResponseBody) AsMediaConnectionErrorResponse() (MediaConnectionErrorResponse, error) {
-	var body MediaConnectionErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMediaConnectionErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute5XXJSONResponseBody as the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute5XXJSONResponseBody) FromMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMediaConnectionErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute5XXJSONResponseBody, using the provided MediaConnectionErrorResponse
-func (t *UpdateMetaAdStatusRoute5XXJSONResponseBody) MergeMediaConnectionErrorResponse(v MediaConnectionErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsErrorResponse returns the union data inside the UpdateMetaAdStatusRoute5XXJSONResponseBody as a ErrorResponse
-func (t UpdateMetaAdStatusRoute5XXJSONResponseBody) AsErrorResponse() (ErrorResponse, error) {
-	var body ErrorResponse
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromErrorResponse overwrites any union data inside the UpdateMetaAdStatusRoute5XXJSONResponseBody as the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute5XXJSONResponseBody) FromErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeErrorResponse performs a merge with any union data inside the UpdateMetaAdStatusRoute5XXJSONResponseBody, using the provided ErrorResponse
-func (t *UpdateMetaAdStatusRoute5XXJSONResponseBody) MergeErrorResponse(v ErrorResponse) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateMetaAdStatusRoute5XXJSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateMetaAdStatusRoute5XXJSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -49086,6 +50788,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	CreateResource(ctx context.Context, body CreateResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PatchResourceWithBody performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request,
+	// with any type of body and a specified content type.
+	PatchResourceWithBody(ctx context.Context, resourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchResource performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request.
+	// Takes a body of the `application/json` content type.
+	PatchResource(ctx context.Context, resourceId string, body PatchResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListNodeAccess performs a GET /api/authz/resources/{resource_id}/access (the `ListNodeAccess` operationId) request.
 	ListNodeAccess(ctx context.Context, resourceId string, params *ListNodeAccessParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -49191,6 +50901,17 @@ type ClientInterface interface {
 	// RemoveTeamMember performs a DELETE /api/authz/teams/{team_id}/members/{user_uid} (the `RemoveTeamMember` operationId) request.
 	RemoveTeamMember(ctx context.Context, teamId string, userUid string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PatchTenantWithBody performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request,
+	// with any type of body and a specified content type.
+	PatchTenantWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchTenant performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request.
+	// Takes a body of the `application/json` content type.
+	PatchTenant(ctx context.Context, body PatchTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDefaultFields performs a GET /api/media-connections/default-fields (the `ListDefaultFields` operationId) request.
+	ListDefaultFields(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListExcelMediaCatalog performs a GET /api/media-connections/excel/media (the `ListExcelMediaCatalog` operationId) request.
 	ListExcelMediaCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -49291,6 +51012,9 @@ type ClientInterface interface {
 	// GetMediaConnectionAccounts performs a GET /api/resources/{resource_id}/media-connections/sessions/{session_id}/accounts (the `GetMediaConnectionAccounts` operationId) request.
 	GetMediaConnectionAccounts(ctx context.Context, resourceId string, sessionId string, params *GetMediaConnectionAccountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ExpandMediaConnectionRoot performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/accounts/{root}/expand (the `ExpandMediaConnectionRoot` operationId) request.
+	ExpandMediaConnectionRoot(ctx context.Context, resourceId string, sessionId string, root string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CompleteMediaConnectionSessionWithBody performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/complete (the `CompleteMediaConnectionSession` operationId) request,
 	// with any type of body and a specified content type.
 	CompleteMediaConnectionSessionWithBody(ctx context.Context, resourceId string, sessionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -49299,8 +51023,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	CompleteMediaConnectionSession(ctx context.Context, resourceId string, sessionId string, body CompleteMediaConnectionSessionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMediaConnectionTargets performs a GET /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets (the `GetMediaConnectionTargets` operationId) request.
-	GetMediaConnectionTargets(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// DiscoverMediaConnectionTargets performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/discover (the `DiscoverMediaConnectionTargets` operationId) request.
+	DiscoverMediaConnectionTargets(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddMediaConnectionManualTargetWithBody performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
 	// with any type of body and a specified content type.
@@ -49331,14 +51055,6 @@ type ClientInterface interface {
 
 	// GetMetaAdRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id} (the `GetMetaAdRoute` operationId) request.
 	GetMetaAdRoute(ctx context.Context, resourceId string, connId int, adId string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateMetaAdStatusRouteWithBody performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request,
-	// with any type of body and a specified content type.
-	UpdateMetaAdStatusRouteWithBody(ctx context.Context, resourceId string, connId int, adId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateMetaAdStatusRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request.
-	// Takes a body of the `application/json` content type.
-	UpdateMetaAdStatusRoute(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListConnectedMetaPagesRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages (the `ListConnectedMetaPagesRoute` operationId) request.
 	ListConnectedMetaPagesRoute(ctx context.Context, resourceId string, connId int, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -49893,6 +51609,34 @@ func (c *Client) CreateResource(ctx context.Context, body CreateResourceJSONRequ
 	return c.Client.Do(req)
 }
 
+// PatchResourceWithBody performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) PatchResourceWithBody(ctx context.Context, resourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchResourceRequestWithBody(c.Server, resourceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchResource performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) PatchResource(ctx context.Context, resourceId string, body PatchResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchResourceRequest(c.Server, resourceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListNodeAccess performs a GET /api/authz/resources/{resource_id}/access (the `ListNodeAccess` operationId) request.
 func (c *Client) ListNodeAccess(ctx context.Context, resourceId string, params *ListNodeAccessParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListNodeAccessRequest(c.Server, resourceId, params)
@@ -50288,6 +52032,47 @@ func (c *Client) AddTeamMember(ctx context.Context, teamId string, body AddTeamM
 // RemoveTeamMember performs a DELETE /api/authz/teams/{team_id}/members/{user_uid} (the `RemoveTeamMember` operationId) request.
 func (c *Client) RemoveTeamMember(ctx context.Context, teamId string, userUid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRemoveTeamMemberRequest(c.Server, teamId, userUid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchTenantWithBody performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) PatchTenantWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchTenantRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchTenant performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) PatchTenant(ctx context.Context, body PatchTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchTenantRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDefaultFields performs a GET /api/media-connections/default-fields (the `ListDefaultFields` operationId) request.
+func (c *Client) ListDefaultFields(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDefaultFieldsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -50708,6 +52493,19 @@ func (c *Client) GetMediaConnectionAccounts(ctx context.Context, resourceId stri
 	return c.Client.Do(req)
 }
 
+// ExpandMediaConnectionRoot performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/accounts/{root}/expand (the `ExpandMediaConnectionRoot` operationId) request.
+func (c *Client) ExpandMediaConnectionRoot(ctx context.Context, resourceId string, sessionId string, root string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExpandMediaConnectionRootRequest(c.Server, resourceId, sessionId, root)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CompleteMediaConnectionSessionWithBody performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/complete (the `CompleteMediaConnectionSession` operationId) request,
 // with any type of body and a specified content type.
 func (c *Client) CompleteMediaConnectionSessionWithBody(ctx context.Context, resourceId string, sessionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50736,9 +52534,9 @@ func (c *Client) CompleteMediaConnectionSession(ctx context.Context, resourceId 
 	return c.Client.Do(req)
 }
 
-// GetMediaConnectionTargets performs a GET /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets (the `GetMediaConnectionTargets` operationId) request.
-func (c *Client) GetMediaConnectionTargets(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMediaConnectionTargetsRequest(c.Server, resourceId, sessionId)
+// DiscoverMediaConnectionTargets performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/discover (the `DiscoverMediaConnectionTargets` operationId) request.
+func (c *Client) DiscoverMediaConnectionTargets(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDiscoverMediaConnectionTargetsRequest(c.Server, resourceId, sessionId)
 	if err != nil {
 		return nil, err
 	}
@@ -50849,34 +52647,6 @@ func (c *Client) UpdateMetaAdObjectStatusRoute(ctx context.Context, resourceId s
 // GetMetaAdRoute performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id} (the `GetMetaAdRoute` operationId) request.
 func (c *Client) GetMetaAdRoute(ctx context.Context, resourceId string, connId int, adId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMetaAdRouteRequest(c.Server, resourceId, connId, adId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateMetaAdStatusRouteWithBody performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request,
-// with any type of body and a specified content type.
-func (c *Client) UpdateMetaAdStatusRouteWithBody(ctx context.Context, resourceId string, connId int, adId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateMetaAdStatusRouteRequestWithBody(c.Server, resourceId, connId, adId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateMetaAdStatusRoute performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request.
-// Takes a body of the `application/json` content type.
-func (c *Client) UpdateMetaAdStatusRoute(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateMetaAdStatusRouteRequest(c.Server, resourceId, connId, adId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -52315,6 +54085,53 @@ func NewCreateResourceRequestWithBody(server string, contentType string, body io
 	return req, nil
 }
 
+// NewPatchResourceRequest calls the generic PatchResource builder with application/json body
+func NewPatchResourceRequest(server string, resourceId string, body PatchResourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchResourceRequestWithBody(server, resourceId, "application/json", bodyReader)
+}
+
+// NewPatchResourceRequestWithBody constructs an http.Request for the PatchResource method, with any body, and a specified content type
+func NewPatchResourceRequestWithBody(server string, resourceId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/authz/resources/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListNodeAccessRequest constructs an http.Request for the ListNodeAccess method
 func NewListNodeAccessRequest(server string, resourceId string, params *ListNodeAccessParams) (*http.Request, error) {
 	var err error
@@ -53306,6 +55123,73 @@ func NewRemoveTeamMemberRequest(server string, teamId string, userUid string) (*
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchTenantRequest calls the generic PatchTenant builder with application/json body
+func NewPatchTenantRequest(server string, body PatchTenantJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchTenantRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPatchTenantRequestWithBody constructs an http.Request for the PatchTenant method, with any body, and a specified content type
+func NewPatchTenantRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/authz/tenant")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDefaultFieldsRequest constructs an http.Request for the ListDefaultFields method
+func NewListDefaultFieldsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/media-connections/default-fields")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -54568,6 +56452,54 @@ func NewGetMediaConnectionAccountsRequest(server string, resourceId string, sess
 	return req, nil
 }
 
+// NewExpandMediaConnectionRootRequest constructs an http.Request for the ExpandMediaConnectionRoot method
+func NewExpandMediaConnectionRootRequest(server string, resourceId string, sessionId string, root string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "session_id", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "root", root, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/sessions/%s/accounts/%s/expand", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCompleteMediaConnectionSessionRequest calls the generic CompleteMediaConnectionSession builder with application/json body
 func NewCompleteMediaConnectionSessionRequest(server string, resourceId string, sessionId string, body CompleteMediaConnectionSessionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -54622,8 +56554,8 @@ func NewCompleteMediaConnectionSessionRequestWithBody(server string, resourceId 
 	return req, nil
 }
 
-// NewGetMediaConnectionTargetsRequest constructs an http.Request for the GetMediaConnectionTargets method
-func NewGetMediaConnectionTargetsRequest(server string, resourceId string, sessionId string) (*http.Request, error) {
+// NewDiscoverMediaConnectionTargetsRequest constructs an http.Request for the DiscoverMediaConnectionTargets method
+func NewDiscoverMediaConnectionTargetsRequest(server string, resourceId string, sessionId string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -54645,7 +56577,7 @@ func NewGetMediaConnectionTargetsRequest(server string, resourceId string, sessi
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/sessions/%s/targets", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/sessions/%s/discover", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -54655,7 +56587,7 @@ func NewGetMediaConnectionTargetsRequest(server string, resourceId string, sessi
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -54956,67 +56888,6 @@ func NewGetMetaAdRouteRequest(server string, resourceId string, connId int, adId
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewUpdateMetaAdStatusRouteRequest calls the generic UpdateMetaAdStatusRoute builder with application/json body
-func NewUpdateMetaAdStatusRouteRequest(server string, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateMetaAdStatusRouteRequestWithBody(server, resourceId, connId, adId, "application/json", bodyReader)
-}
-
-// NewUpdateMetaAdStatusRouteRequestWithBody constructs an http.Request for the UpdateMetaAdStatusRoute method, with any body, and a specified content type
-func NewUpdateMetaAdStatusRouteRequestWithBody(server string, resourceId string, connId int, adId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "resource_id", resourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "conn_id", connId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "ad_id", adId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/resources/%s/media-connections/%s/meta/ads/%s/status", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -55855,6 +57726,16 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	CreateResourceWithResponse(ctx context.Context, body CreateResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateResourceResult, error)
 
+	// PatchResourceWithBodyWithResponse performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PatchResourceWithBodyWithResponse(ctx context.Context, resourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchResourceResult, error)
+
+	// PatchResourceWithResponse performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	PatchResourceWithResponse(ctx context.Context, resourceId string, body PatchResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchResourceResult, error)
+
 	// ListNodeAccessWithResponse performs a GET /api/authz/resources/{resource_id}/access (the `ListNodeAccess` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -56005,6 +57886,21 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	RemoveTeamMemberWithResponse(ctx context.Context, teamId string, userUid string, reqEditors ...RequestEditorFn) (*RemoveTeamMemberResult, error)
+
+	// PatchTenantWithBodyWithResponse performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PatchTenantWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTenantResult, error)
+
+	// PatchTenantWithResponse performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	PatchTenantWithResponse(ctx context.Context, body PatchTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTenantResult, error)
+
+	// ListDefaultFieldsWithResponse performs a GET /api/media-connections/default-fields (the `ListDefaultFields` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListDefaultFieldsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDefaultFieldsResult, error)
 
 	// ListExcelMediaCatalogWithResponse performs a GET /api/media-connections/excel/media (the `ListExcelMediaCatalog` operationId) request.
 	//
@@ -56162,6 +58058,11 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetMediaConnectionAccountsWithResponse(ctx context.Context, resourceId string, sessionId string, params *GetMediaConnectionAccountsParams, reqEditors ...RequestEditorFn) (*GetMediaConnectionAccountsResult, error)
 
+	// ExpandMediaConnectionRootWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/accounts/{root}/expand (the `ExpandMediaConnectionRoot` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ExpandMediaConnectionRootWithResponse(ctx context.Context, resourceId string, sessionId string, root string, reqEditors ...RequestEditorFn) (*ExpandMediaConnectionRootResult, error)
+
 	// CompleteMediaConnectionSessionWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/complete (the `CompleteMediaConnectionSession` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -56172,10 +58073,10 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	CompleteMediaConnectionSessionWithResponse(ctx context.Context, resourceId string, sessionId string, body CompleteMediaConnectionSessionJSONRequestBody, reqEditors ...RequestEditorFn) (*CompleteMediaConnectionSessionResult, error)
 
-	// GetMediaConnectionTargetsWithResponse performs a GET /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets (the `GetMediaConnectionTargets` operationId) request.
+	// DiscoverMediaConnectionTargetsWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/discover (the `DiscoverMediaConnectionTargets` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetMediaConnectionTargetsWithResponse(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*GetMediaConnectionTargetsResult, error)
+	DiscoverMediaConnectionTargetsWithResponse(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*DiscoverMediaConnectionTargetsResult, error)
 
 	// AddMediaConnectionManualTargetWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
 	// with any type of body and a specified content type.
@@ -56216,16 +58117,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetMetaAdRouteWithResponse(ctx context.Context, resourceId string, connId int, adId string, reqEditors ...RequestEditorFn) (*GetMetaAdRouteResult, error)
-
-	// UpdateMetaAdStatusRouteWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request,
-	// with any type of body and a specified content type.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	UpdateMetaAdStatusRouteWithBodyWithResponse(ctx context.Context, resourceId string, connId int, adId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMetaAdStatusRouteResult, error)
-
-	// UpdateMetaAdStatusRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	UpdateMetaAdStatusRouteWithResponse(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMetaAdStatusRouteResult, error)
 
 	// ListConnectedMetaPagesRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages (the `ListConnectedMetaPagesRoute` operationId) request.
 	//
@@ -59055,6 +60946,110 @@ func (r CreateResourceResult) ContentType() string {
 	return ""
 }
 
+type PatchResourceResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResourceOutput
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ApprovalPendingOutput
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *PatchResource400JSONResponseBody
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PatchResource403JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *PatchResource404JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *PatchResource409JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *PatchResource422JSONResponseBody
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *InviteConflictErrorResponse
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorResponse
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchResourceResult) GetJSON200() *ResourceOutput {
+	return r.JSON200
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r PatchResourceResult) GetJSON202() *ApprovalPendingOutput {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PatchResourceResult) GetJSON400() *PatchResource400JSONResponseBody {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchResourceResult) GetJSON403() *PatchResource403JSONResponseBody {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PatchResourceResult) GetJSON404() *PatchResource404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchResourceResult) GetJSON409() *PatchResource409JSONResponseBody {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchResourceResult) GetJSON422() *PatchResource422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PatchResourceResult) GetJSON429() *InviteConflictErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PatchResourceResult) GetJSON4XX() *ErrorResponse {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PatchResourceResult) GetJSON5XX() *ErrorResponse {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchResourceResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchResourceResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchResourceResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchResourceResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListNodeAccessResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -61272,6 +63267,186 @@ func (r RemoveTeamMemberResult) ContentType() string {
 	return ""
 }
 
+type PatchTenantResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TenantOutput
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ApprovalPendingOutput
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *PatchTenant400JSONResponseBody
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PatchTenant403JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *PatchTenant404JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *PatchTenant409JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *PatchTenant422JSONResponseBody
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *InviteConflictErrorResponse
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ErrorResponse
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchTenantResult) GetJSON200() *TenantOutput {
+	return r.JSON200
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r PatchTenantResult) GetJSON202() *ApprovalPendingOutput {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PatchTenantResult) GetJSON400() *PatchTenant400JSONResponseBody {
+	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PatchTenantResult) GetJSON403() *PatchTenant403JSONResponseBody {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PatchTenantResult) GetJSON404() *PatchTenant404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchTenantResult) GetJSON409() *PatchTenant409JSONResponseBody {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchTenantResult) GetJSON422() *PatchTenant422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r PatchTenantResult) GetJSON429() *InviteConflictErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r PatchTenantResult) GetJSON4XX() *ErrorResponse {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r PatchTenantResult) GetJSON5XX() *ErrorResponse {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchTenantResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchTenantResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchTenantResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchTenantResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDefaultFieldsResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]DefaultFieldsItem
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ListDefaultFields401JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ListDefaultFields404JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ListDefaultFields422JSONResponseBody
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ListDefaultFields4XXJSONResponseBody
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ListDefaultFields5XXJSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDefaultFieldsResult) GetJSON200() *[]DefaultFieldsItem {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDefaultFieldsResult) GetJSON401() *ListDefaultFields401JSONResponseBody {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDefaultFieldsResult) GetJSON404() *ListDefaultFields404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListDefaultFieldsResult) GetJSON422() *ListDefaultFields422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ListDefaultFieldsResult) GetJSON4XX() *ListDefaultFields4XXJSONResponseBody {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ListDefaultFieldsResult) GetJSON5XX() *ListDefaultFields5XXJSONResponseBody {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDefaultFieldsResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDefaultFieldsResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDefaultFieldsResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDefaultFieldsResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListExcelMediaCatalogResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -63309,6 +65484,82 @@ func (r GetMediaConnectionAccountsResult) ContentType() string {
 	return ""
 }
 
+type ExpandMediaConnectionRootResult struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MediaConnectionRootExpansion
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ExpandMediaConnectionRoot401JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ExpandMediaConnectionRoot404JSONResponseBody
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ExpandMediaConnectionRoot422JSONResponseBody
+	// JSON4XX the response for an HTTP 4XX `application/json` response
+	JSON4XX *ExpandMediaConnectionRoot4XXJSONResponseBody
+	// JSON5XX the response for an HTTP 5XX `application/json` response
+	JSON5XX *ExpandMediaConnectionRoot5XXJSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ExpandMediaConnectionRootResult) GetJSON200() *MediaConnectionRootExpansion {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ExpandMediaConnectionRootResult) GetJSON401() *ExpandMediaConnectionRoot401JSONResponseBody {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ExpandMediaConnectionRootResult) GetJSON404() *ExpandMediaConnectionRoot404JSONResponseBody {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ExpandMediaConnectionRootResult) GetJSON422() *ExpandMediaConnectionRoot422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
+func (r ExpandMediaConnectionRootResult) GetJSON4XX() *ExpandMediaConnectionRoot4XXJSONResponseBody {
+	return r.JSON4XX
+}
+
+// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
+func (r ExpandMediaConnectionRootResult) GetJSON5XX() *ExpandMediaConnectionRoot5XXJSONResponseBody {
+	return r.JSON5XX
+}
+
+// GetBody returns the raw response body bytes
+func (r ExpandMediaConnectionRootResult) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExpandMediaConnectionRootResult) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExpandMediaConnectionRootResult) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExpandMediaConnectionRootResult) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CompleteMediaConnectionSessionResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -63385,60 +65636,60 @@ func (r CompleteMediaConnectionSessionResult) ContentType() string {
 	return ""
 }
 
-type GetMediaConnectionTargetsResult struct {
+type DiscoverMediaConnectionTargetsResult struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]MediaConnectionTarget
 	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *GetMediaConnectionTargets401JSONResponseBody
+	JSON401 *DiscoverMediaConnectionTargets401JSONResponseBody
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *GetMediaConnectionTargets404JSONResponseBody
+	JSON404 *DiscoverMediaConnectionTargets404JSONResponseBody
 	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *GetMediaConnectionTargets422JSONResponseBody
+	JSON422 *DiscoverMediaConnectionTargets422JSONResponseBody
 	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *GetMediaConnectionTargets4XXJSONResponseBody
+	JSON4XX *DiscoverMediaConnectionTargets4XXJSONResponseBody
 	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *GetMediaConnectionTargets5XXJSONResponseBody
+	JSON5XX *DiscoverMediaConnectionTargets5XXJSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMediaConnectionTargetsResult) GetJSON200() *[]MediaConnectionTarget {
+func (r DiscoverMediaConnectionTargetsResult) GetJSON200() *[]MediaConnectionTarget {
 	return r.JSON200
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetMediaConnectionTargetsResult) GetJSON401() *GetMediaConnectionTargets401JSONResponseBody {
+func (r DiscoverMediaConnectionTargetsResult) GetJSON401() *DiscoverMediaConnectionTargets401JSONResponseBody {
 	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetMediaConnectionTargetsResult) GetJSON404() *GetMediaConnectionTargets404JSONResponseBody {
+func (r DiscoverMediaConnectionTargetsResult) GetJSON404() *DiscoverMediaConnectionTargets404JSONResponseBody {
 	return r.JSON404
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMediaConnectionTargetsResult) GetJSON422() *GetMediaConnectionTargets422JSONResponseBody {
+func (r DiscoverMediaConnectionTargetsResult) GetJSON422() *DiscoverMediaConnectionTargets422JSONResponseBody {
 	return r.JSON422
 }
 
 // GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r GetMediaConnectionTargetsResult) GetJSON4XX() *GetMediaConnectionTargets4XXJSONResponseBody {
+func (r DiscoverMediaConnectionTargetsResult) GetJSON4XX() *DiscoverMediaConnectionTargets4XXJSONResponseBody {
 	return r.JSON4XX
 }
 
 // GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r GetMediaConnectionTargetsResult) GetJSON5XX() *GetMediaConnectionTargets5XXJSONResponseBody {
+func (r DiscoverMediaConnectionTargetsResult) GetJSON5XX() *DiscoverMediaConnectionTargets5XXJSONResponseBody {
 	return r.JSON5XX
 }
 
 // GetBody returns the raw response body bytes
-func (r GetMediaConnectionTargetsResult) GetBody() []byte {
+func (r DiscoverMediaConnectionTargetsResult) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetMediaConnectionTargetsResult) Status() string {
+func (r DiscoverMediaConnectionTargetsResult) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -63446,7 +65697,7 @@ func (r GetMediaConnectionTargetsResult) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetMediaConnectionTargetsResult) StatusCode() int {
+func (r DiscoverMediaConnectionTargetsResult) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -63454,7 +65705,7 @@ func (r GetMediaConnectionTargetsResult) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMediaConnectionTargetsResult) ContentType() string {
+func (r DiscoverMediaConnectionTargetsResult) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -63828,82 +66079,6 @@ func (r GetMetaAdRouteResult) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMetaAdRouteResult) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateMetaAdStatusRouteResult struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetaAdSummary
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *UpdateMetaAdStatusRoute401JSONResponseBody
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *UpdateMetaAdStatusRoute404JSONResponseBody
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *UpdateMetaAdStatusRoute422JSONResponseBody
-	// JSON4XX the response for an HTTP 4XX `application/json` response
-	JSON4XX *UpdateMetaAdStatusRoute4XXJSONResponseBody
-	// JSON5XX the response for an HTTP 5XX `application/json` response
-	JSON5XX *UpdateMetaAdStatusRoute5XXJSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateMetaAdStatusRouteResult) GetJSON200() *MetaAdSummary {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r UpdateMetaAdStatusRouteResult) GetJSON401() *UpdateMetaAdStatusRoute401JSONResponseBody {
-	return r.JSON401
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r UpdateMetaAdStatusRouteResult) GetJSON404() *UpdateMetaAdStatusRoute404JSONResponseBody {
-	return r.JSON404
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r UpdateMetaAdStatusRouteResult) GetJSON422() *UpdateMetaAdStatusRoute422JSONResponseBody {
-	return r.JSON422
-}
-
-// GetJSON4XX returns the response for an HTTP 4XX `application/json` response
-func (r UpdateMetaAdStatusRouteResult) GetJSON4XX() *UpdateMetaAdStatusRoute4XXJSONResponseBody {
-	return r.JSON4XX
-}
-
-// GetJSON5XX returns the response for an HTTP 5XX `application/json` response
-func (r UpdateMetaAdStatusRouteResult) GetJSON5XX() *UpdateMetaAdStatusRoute5XXJSONResponseBody {
-	return r.JSON5XX
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateMetaAdStatusRouteResult) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateMetaAdStatusRouteResult) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateMetaAdStatusRouteResult) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateMetaAdStatusRouteResult) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -64986,6 +67161,28 @@ func (c *ClientWithResponses) CreateResourceWithResponse(ctx context.Context, bo
 	return ParseCreateResourceResult(rsp)
 }
 
+// PatchResourceWithBodyWithResponse performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PatchResourceWithBodyWithResponse(ctx context.Context, resourceId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchResourceResult, error) {
+	rsp, err := c.PatchResourceWithBody(ctx, resourceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchResourceResult(rsp)
+}
+
+// PatchResourceWithResponse performs a PATCH /api/authz/resources/{resource_id} (the `PatchResource` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PatchResourceWithResponse(ctx context.Context, resourceId string, body PatchResourceJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchResourceResult, error) {
+	rsp, err := c.PatchResource(ctx, resourceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchResourceResult(rsp)
+}
+
 // ListNodeAccessWithResponse performs a GET /api/authz/resources/{resource_id}/access (the `ListNodeAccess` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -65315,6 +67512,39 @@ func (c *ClientWithResponses) RemoveTeamMemberWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseRemoveTeamMemberResult(rsp)
+}
+
+// PatchTenantWithBodyWithResponse performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PatchTenantWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTenantResult, error) {
+	rsp, err := c.PatchTenantWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTenantResult(rsp)
+}
+
+// PatchTenantWithResponse performs a PATCH /api/authz/tenant (the `PatchTenant` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PatchTenantWithResponse(ctx context.Context, body PatchTenantJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTenantResult, error) {
+	rsp, err := c.PatchTenant(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTenantResult(rsp)
+}
+
+// ListDefaultFieldsWithResponse performs a GET /api/media-connections/default-fields (the `ListDefaultFields` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListDefaultFieldsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDefaultFieldsResult, error) {
+	rsp, err := c.ListDefaultFields(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDefaultFieldsResult(rsp)
 }
 
 // ListExcelMediaCatalogWithResponse performs a GET /api/media-connections/excel/media (the `ListExcelMediaCatalog` operationId) request.
@@ -65659,6 +67889,17 @@ func (c *ClientWithResponses) GetMediaConnectionAccountsWithResponse(ctx context
 	return ParseGetMediaConnectionAccountsResult(rsp)
 }
 
+// ExpandMediaConnectionRootWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/accounts/{root}/expand (the `ExpandMediaConnectionRoot` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ExpandMediaConnectionRootWithResponse(ctx context.Context, resourceId string, sessionId string, root string, reqEditors ...RequestEditorFn) (*ExpandMediaConnectionRootResult, error) {
+	rsp, err := c.ExpandMediaConnectionRoot(ctx, resourceId, sessionId, root, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExpandMediaConnectionRootResult(rsp)
+}
+
 // CompleteMediaConnectionSessionWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/complete (the `CompleteMediaConnectionSession` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -65681,15 +67922,15 @@ func (c *ClientWithResponses) CompleteMediaConnectionSessionWithResponse(ctx con
 	return ParseCompleteMediaConnectionSessionResult(rsp)
 }
 
-// GetMediaConnectionTargetsWithResponse performs a GET /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets (the `GetMediaConnectionTargets` operationId) request.
+// DiscoverMediaConnectionTargetsWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/discover (the `DiscoverMediaConnectionTargets` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetMediaConnectionTargetsWithResponse(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*GetMediaConnectionTargetsResult, error) {
-	rsp, err := c.GetMediaConnectionTargets(ctx, resourceId, sessionId, reqEditors...)
+func (c *ClientWithResponses) DiscoverMediaConnectionTargetsWithResponse(ctx context.Context, resourceId string, sessionId string, reqEditors ...RequestEditorFn) (*DiscoverMediaConnectionTargetsResult, error) {
+	rsp, err := c.DiscoverMediaConnectionTargets(ctx, resourceId, sessionId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetMediaConnectionTargetsResult(rsp)
+	return ParseDiscoverMediaConnectionTargetsResult(rsp)
 }
 
 // AddMediaConnectionManualTargetWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/sessions/{session_id}/targets/manual (the `AddMediaConnectionManualTarget` operationId) request,
@@ -65778,28 +68019,6 @@ func (c *ClientWithResponses) GetMetaAdRouteWithResponse(ctx context.Context, re
 		return nil, err
 	}
 	return ParseGetMetaAdRouteResult(rsp)
-}
-
-// UpdateMetaAdStatusRouteWithBodyWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request,
-// with any type of body and a specified content type.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) UpdateMetaAdStatusRouteWithBodyWithResponse(ctx context.Context, resourceId string, connId int, adId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMetaAdStatusRouteResult, error) {
-	rsp, err := c.UpdateMetaAdStatusRouteWithBody(ctx, resourceId, connId, adId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateMetaAdStatusRouteResult(rsp)
-}
-
-// UpdateMetaAdStatusRouteWithResponse performs a POST /api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status (the `UpdateMetaAdStatusRoute` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) UpdateMetaAdStatusRouteWithResponse(ctx context.Context, resourceId string, connId int, adId string, body UpdateMetaAdStatusRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMetaAdStatusRouteResult, error) {
-	rsp, err := c.UpdateMetaAdStatusRoute(ctx, resourceId, connId, adId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateMetaAdStatusRouteResult(rsp)
 }
 
 // ListConnectedMetaPagesRouteWithResponse performs a GET /api/resources/{resource_id}/media-connections/{conn_id}/meta/pages (the `ListConnectedMetaPagesRoute` operationId) request.
@@ -68284,6 +70503,95 @@ func ParseCreateResourceResult(rsp *http.Response) (*CreateResourceResult, error
 	return response, nil
 }
 
+// ParsePatchResourceResult parses an HTTP response from a PatchResourceWithResponse call
+func ParsePatchResourceResult(rsp *http.Response) (*PatchResourceResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchResourceResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResourceOutput
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ApprovalPendingOutput
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest PatchResource400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PatchResource403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest PatchResource404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest PatchResource409JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest PatchResource422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest InviteConflictErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListNodeAccessResult parses an HTTP response from a ListNodeAccessWithResponse call
 func ParseListNodeAccessResult(rsp *http.Response) (*ListNodeAccessResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -70168,6 +72476,156 @@ func ParseRemoveTeamMemberResult(rsp *http.Response) (*RemoveTeamMemberResult, e
 	return response, nil
 }
 
+// ParsePatchTenantResult parses an HTTP response from a PatchTenantWithResponse call
+func ParsePatchTenantResult(rsp *http.Response) (*PatchTenantResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchTenantResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TenantOutput
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ApprovalPendingOutput
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest PatchTenant400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PatchTenant403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest PatchTenant404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest PatchTenant409JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest PatchTenant422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest InviteConflictErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDefaultFieldsResult parses an HTTP response from a ListDefaultFieldsWithResponse call
+func ParseListDefaultFieldsResult(rsp *http.Response) (*ListDefaultFieldsResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDefaultFieldsResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []DefaultFieldsItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ListDefaultFields401JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ListDefaultFields404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ListDefaultFields422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ListDefaultFields4XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ListDefaultFields5XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListExcelMediaCatalogResult parses an HTTP response from a ListExcelMediaCatalogWithResponse call
 func ParseListExcelMediaCatalogResult(rsp *http.Response) (*ListExcelMediaCatalogResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71788,6 +74246,67 @@ func ParseGetMediaConnectionAccountsResult(rsp *http.Response) (*GetMediaConnect
 	return response, nil
 }
 
+// ParseExpandMediaConnectionRootResult parses an HTTP response from a ExpandMediaConnectionRootWithResponse call
+func ParseExpandMediaConnectionRootResult(rsp *http.Response) (*ExpandMediaConnectionRootResult, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExpandMediaConnectionRootResult{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MediaConnectionRootExpansion
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ExpandMediaConnectionRoot401JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ExpandMediaConnectionRoot404JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ExpandMediaConnectionRoot422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
+		var dest ExpandMediaConnectionRoot4XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON4XX = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
+		var dest ExpandMediaConnectionRoot5XXJSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON5XX = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCompleteMediaConnectionSessionResult parses an HTTP response from a CompleteMediaConnectionSessionWithResponse call
 func ParseCompleteMediaConnectionSessionResult(rsp *http.Response) (*CompleteMediaConnectionSessionResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -71849,15 +74368,15 @@ func ParseCompleteMediaConnectionSessionResult(rsp *http.Response) (*CompleteMed
 	return response, nil
 }
 
-// ParseGetMediaConnectionTargetsResult parses an HTTP response from a GetMediaConnectionTargetsWithResponse call
-func ParseGetMediaConnectionTargetsResult(rsp *http.Response) (*GetMediaConnectionTargetsResult, error) {
+// ParseDiscoverMediaConnectionTargetsResult parses an HTTP response from a DiscoverMediaConnectionTargetsWithResponse call
+func ParseDiscoverMediaConnectionTargetsResult(rsp *http.Response) (*DiscoverMediaConnectionTargetsResult, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetMediaConnectionTargetsResult{
+	response := &DiscoverMediaConnectionTargetsResult{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -71871,35 +74390,35 @@ func ParseGetMediaConnectionTargetsResult(rsp *http.Response) (*GetMediaConnecti
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest GetMediaConnectionTargets401JSONResponseBody
+		var dest DiscoverMediaConnectionTargets401JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest GetMediaConnectionTargets404JSONResponseBody
+		var dest DiscoverMediaConnectionTargets404JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest GetMediaConnectionTargets422JSONResponseBody
+		var dest DiscoverMediaConnectionTargets422JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest GetMediaConnectionTargets4XXJSONResponseBody
+		var dest DiscoverMediaConnectionTargets4XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON4XX = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest GetMediaConnectionTargets5XXJSONResponseBody
+		var dest DiscoverMediaConnectionTargets5XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -72201,67 +74720,6 @@ func ParseGetMetaAdRouteResult(rsp *http.Response) (*GetMetaAdRouteResult, error
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
 		var dest GetMetaAdRoute5XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON5XX = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateMetaAdStatusRouteResult parses an HTTP response from a UpdateMetaAdStatusRouteWithResponse call
-func ParseUpdateMetaAdStatusRouteResult(rsp *http.Response) (*UpdateMetaAdStatusRouteResult, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateMetaAdStatusRouteResult{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetaAdSummary
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest UpdateMetaAdStatusRoute401JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest UpdateMetaAdStatusRoute404JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest UpdateMetaAdStatusRoute422JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 4:
-		var dest UpdateMetaAdStatusRoute4XXJSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON4XX = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode/100 == 5:
-		var dest UpdateMetaAdStatusRoute5XXJSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

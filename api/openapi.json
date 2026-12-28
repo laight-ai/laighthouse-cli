@@ -1341,6 +1341,36 @@
         "title": "DataUploadSource",
         "type": "object"
       },
+      "DefaultFieldsItem": {
+        "properties": {
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "api",
+              "excel"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "media": {
+            "title": "Media",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media",
+          "kind",
+          "fields"
+        ],
+        "title": "DefaultFieldsItem",
+        "type": "object"
+      },
       "Entitlement": {
         "enum": [
           "report_enabled",
@@ -1355,7 +1385,7 @@
           "ad_analysis_enabled",
           "taxonomy_enabled",
           "ad_control_enabled",
-          "dv360_connector_enabled"
+          "toss_ads_connector_enabled"
         ],
         "title": "Entitlement",
         "type": "string"
@@ -3015,6 +3045,24 @@
         "title": "MediaConnectionResponse",
         "type": "object"
       },
+      "MediaConnectionRootExpansion": {
+        "properties": {
+          "state": {
+            "enum": [
+              "expanding",
+              "loaded",
+              "truncated"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "MediaConnectionRootExpansion",
+        "type": "object"
+      },
       "MediaConnectionSessionCompleteInput": {
         "properties": {
           "collect_schedule": {
@@ -3060,6 +3108,19 @@
       },
       "MediaConnectionStartInput": {
         "properties": {
+          "ad_account_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ad Account Id"
+          },
           "calendar_timezone": {
             "anyOf": [
               {
@@ -3287,7 +3348,8 @@
           "ai_presentation_enabled",
           "media_integration_enabled",
           "target_setting_enabled",
-          "messenger_alert_enabled"
+          "messenger_alert_enabled",
+          "mcp_redesign_enabled"
         ],
         "title": "MenuFlag",
         "type": "string"
@@ -3521,74 +3583,6 @@
           "insights"
         ],
         "title": "MetaAdResponse",
-        "type": "object"
-      },
-      "MetaAdStatusRequest": {
-        "properties": {
-          "status": {
-            "enum": [
-              "ACTIVE",
-              "PAUSED"
-            ],
-            "title": "Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "status"
-        ],
-        "title": "MetaAdStatusRequest",
-        "type": "object"
-      },
-      "MetaAdSummary": {
-        "properties": {
-          "account_id": {
-            "title": "Account Id",
-            "type": "string"
-          },
-          "ad_id": {
-            "title": "Ad Id",
-            "type": "string"
-          },
-          "effective_status": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Effective Status"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Name"
-          },
-          "status": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Status"
-          }
-        },
-        "required": [
-          "ad_id",
-          "account_id"
-        ],
-        "title": "MetaAdSummary",
         "type": "object"
       },
       "MetaAvailablePageResponse": {
@@ -4012,6 +4006,32 @@
         "title": "PatchReportPublishOutput",
         "type": "object"
       },
+      "PatchResourceInput": {
+        "additionalProperties": false,
+        "properties": {
+          "approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalFilingInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "PatchResourceInput",
+        "type": "object"
+      },
       "PatchResourceSettingsInput": {
         "additionalProperties": false,
         "properties": {
@@ -4145,6 +4165,32 @@
           }
         },
         "title": "PatchRoleInput",
+        "type": "object"
+      },
+      "PatchTenantInput": {
+        "additionalProperties": false,
+        "properties": {
+          "approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalFilingInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "PatchTenantInput",
         "type": "object"
       },
       "PeerBindingOutput": {
@@ -5770,6 +5816,24 @@
           "acting"
         ],
         "title": "TenantMembershipOutput",
+        "type": "object"
+      },
+      "TenantOutput": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "name"
+        ],
+        "title": "TenantOutput",
         "type": "object"
       },
       "UiBundle": {
@@ -11371,6 +11435,211 @@
         ]
       }
     },
+    "/api/authz/resources/{resource_id}": {
+      "patch": {
+        "operationId": "patch_resource",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchResourceInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceOutput"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalPendingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/GrantErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/StorageErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LogoErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ApproverDesignationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 400 Patch Resource"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/GrantErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 403 Patch Resource"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 Patch Resource"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ApproverDesignationRequiredErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LockoutErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LevelInUseErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteConflictErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/StorageErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 409 Patch Resource"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 Patch Resource"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteConflictErrorResponse"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "authz"
+        ]
+      }
+    },
     "/api/authz/resources/{resource_id}/access": {
       "get": {
         "operationId": "list_node_access",
@@ -15766,6 +16035,319 @@
         ]
       }
     },
+    "/api/authz/tenant": {
+      "patch": {
+        "operationId": "patch_tenant",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchTenantInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantOutput"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalPendingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/GrantErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/StorageErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LogoErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ApproverDesignationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 400 Patch Tenant"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/GrantErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 403 Patch Tenant"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/BindingBatchErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 Patch Tenant"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ApproverDesignationRequiredErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LockoutErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LevelInUseErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/InviteConflictErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/StorageErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 409 Patch Tenant"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 Patch Tenant"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteConflictErrorResponse"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "authz"
+        ]
+      }
+    },
+    "/api/media-connections/default-fields": {
+      "get": {
+        "operationId": "list_default_fields",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DefaultFieldsItem"
+                  },
+                  "title": "Response List Default Fields",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 401 List Default Fields"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 List Default Fields"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 List Default Fields"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 4Xx List Default Fields"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 5Xx List Default Fields"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "media-connections"
+        ]
+      }
+    },
     "/api/media-connections/excel/media": {
       "get": {
         "operationId": "list_excel_media_catalog",
@@ -18965,6 +19547,150 @@
         ]
       }
     },
+    "/api/resources/{resource_id}/media-connections/sessions/{session_id}/accounts/{root}/expand": {
+      "post": {
+        "operationId": "expand_media_connection_root",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "root",
+            "required": true,
+            "schema": {
+              "title": "Root",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "resource_id",
+            "required": true,
+            "schema": {
+              "title": "Resource Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaConnectionRootExpansion"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 401 Expand Media Connection Root"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 404 Expand Media Connection Root"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 422 Expand Media Connection Root"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 4Xx Expand Media Connection Root"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ],
+                  "title": "Response 5Xx Expand Media Connection Root"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          },
+          {
+            "AccessTokenCookie": []
+          }
+        ],
+        "tags": [
+          "media-connections"
+        ]
+      }
+    },
     "/api/resources/{resource_id}/media-connections/sessions/{session_id}/complete": {
       "post": {
         "operationId": "complete_media_connection_session",
@@ -19110,9 +19836,9 @@
         ]
       }
     },
-    "/api/resources/{resource_id}/media-connections/sessions/{session_id}/targets": {
-      "get": {
-        "operationId": "get_media_connection_targets",
+    "/api/resources/{resource_id}/media-connections/sessions/{session_id}/discover": {
+      "post": {
+        "operationId": "discover_media_connection_targets",
         "parameters": [
           {
             "in": "path",
@@ -19141,7 +19867,7 @@
                   "items": {
                     "$ref": "#/components/schemas/MediaConnectionTarget"
                   },
-                  "title": "Response Get Media Connection Targets",
+                  "title": "Response Discover Media Connection Targets",
                   "type": "array"
                 }
               }
@@ -19162,7 +19888,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 401 Get Media Connection Targets"
+                  "title": "Response 401 Discover Media Connection Targets"
                 }
               }
             }
@@ -19179,7 +19905,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 404 Get Media Connection Targets"
+                  "title": "Response 404 Discover Media Connection Targets"
                 }
               }
             }
@@ -19196,7 +19922,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 422 Get Media Connection Targets"
+                  "title": "Response 422 Discover Media Connection Targets"
                 }
               }
             }
@@ -19213,7 +19939,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 4Xx Get Media Connection Targets"
+                  "title": "Response 4Xx Discover Media Connection Targets"
                 }
               }
             }
@@ -19230,7 +19956,7 @@
                       "$ref": "#/components/schemas/ErrorResponse"
                     }
                   ],
-                  "title": "Response 5Xx Get Media Connection Targets"
+                  "title": "Response 5Xx Discover Media Connection Targets"
                 }
               }
             }
@@ -19975,161 +20701,6 @@
                     }
                   ],
                   "title": "Response 5Xx Get Meta Ad Route"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerToken": []
-          },
-          {
-            "AccessTokenCookie": []
-          }
-        ],
-        "tags": [
-          "media-connections"
-        ]
-      }
-    },
-    "/api/resources/{resource_id}/media-connections/{conn_id}/meta/ads/{ad_id}/status": {
-      "post": {
-        "operationId": "update_meta_ad_status_route",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "conn_id",
-            "required": true,
-            "schema": {
-              "title": "Conn Id",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "path",
-            "name": "ad_id",
-            "required": true,
-            "schema": {
-              "pattern": "^\\d+$",
-              "title": "Ad Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "resource_id",
-            "required": true,
-            "schema": {
-              "title": "Resource Id",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MetaAdStatusRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetaAdSummary"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SessionEndedErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 401 Update Meta Ad Status Route"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 404 Update Meta Ad Status Route"
-                }
-              }
-            }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/ValidationErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 422 Update Meta Ad Status Route"
-                }
-              }
-            }
-          },
-          "4XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 4Xx Update Meta Ad Status Route"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/MediaConnectionErrorResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    }
-                  ],
-                  "title": "Response 5Xx Update Meta Ad Status Route"
                 }
               }
             }
