@@ -159,7 +159,7 @@ func excelConnections(ctx context.Context, c *api.ClientWithResponses, brandID s
 	}
 	var excel []api.MediaConnectionResponse
 	for _, mc := range *resp.JSON200 {
-		if mc.Kind == api.Excel {
+		if mc.Kind == api.MediaConnectionResponseKindExcel {
 			excel = append(excel, mc)
 		}
 	}
