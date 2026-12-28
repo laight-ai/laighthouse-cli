@@ -62,7 +62,7 @@ laighthouse-cli whoami --json          # 로그인 상태, 소속 조직, 기본
 | 역할 만들기 | `roles create <이름> -p <키,키> --dry-run` → 확인 후 `--dry-run` 빼고 실행 | 내가 조직 전체에서 가진 키만 줄 수 있음 |
 | 역할 바꾸기 | `roles update <역할> [--name 새이름] [-p 키,...] --dry-run` | `-p`는 **추가가 아니라 통째 교체**. 기존 키를 `roles show`로 읽고 합쳐서 넘김 |
 | 역할 지우기 | `roles delete <역할> --dry-run` | 그 역할을 가진 멤버·팀이 있으면 실패 |
-| 브랜드·그룹 이름 바꾸기 | `brands rename <노드> <새 이름> --dry-run` → 확인 후 `--dry-run` 빼고 실행 | 노드 깊이에 맞는 `level1~3.update` 필요. 조직 이름(트리 맨 위)은 못 바꿈. `--brand`·`LAIGHTHOUSE_BRAND`에 옛 이름을 적어 둔 스크립트는 고쳐야 함 |
+| 브랜드·그룹 이름 바꾸기 | `brands rename <노드> <새 이름> --dry-run` → 확인 후 `--dry-run` 빼고 실행 | 노드 깊이에 맞는 `level1~3.update` 필요. 조직 이름(트리 맨 위)은 못 바꿈. `--brand`·`LAIGHTHOUSE_BRAND`에 옛 이름을 적어 둔 스크립트는 그 브랜드를 못 찾거나 옛 이름이 들어간 다른 브랜드를 고를 수 있어, 새 이름이나 ID로 고쳐야 함 |
 | 파일 업로드 | `upload <파일> --brand <B> [--connection <매체>] [--date YYYY-MM-DD] --wait` | .xlsx/.csv, 50MB 이하 |
 
 - 초대 범위 플래그가 버전에 따라 다릅니다. v0.5.0부터 `--scope <노드 이름|ID>`이고, 그 전에는 `--brand`였습니다. `invite --help`로 확인하고 씁니다.
