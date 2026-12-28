@@ -36,7 +36,8 @@ type fakeBackend struct {
 	noMembership    bool // 소속 조직이 없어 /api/authz/me와 내 권한 조회가 403
 	myPermsHTML     bool // 내 권한 조회가 200인데 JSON이 아닌 본문
 	memberPermsHTML bool // 멤버 권한 조회가 200인데 JSON이 아닌 본문
-	needApprover    bool // 결재 정책이 승인자 지정을 요구해 approval 없는 초대가 409
+	needApprover    bool // 결재 정책이 승인자 지정을 요구해 approval 없는 초대·이름 변경이 409
+	renamePending   bool // 이름 변경이 결재 대기(202)
 	badApprover     bool // approval이 있는 초대가 400 approver_designation
 	brandOnlyPerms  bool // 내 권한이 브랜드 범위뿐이고 조직 전체 권한이 없음
 	acting          bool // /api/authz/me가 대행 중인 조직을 돌려줌
@@ -233,8 +234,28 @@ func setup(t *testing.T) *fakeBackend {
 		fmt.Fprint(w, `{"levels":[],"items":[{"id":"g1","depth":0,"parent_id":null,"name":"그룹1","status":"active"},
 			{"id":"b1","depth":1,"parent_id":"g1","name":"브랜드A","status":"active"},
 			{"id":"g9","depth":0,"parent_id":null,"name":"그룹1","status":"archived"},
+			{"id":"b9","depth":1,"parent_id":"g1","name":"옛 브랜드","status":"archived"},
 			{"id":"e1","depth":1,"parent_id":"g1","name":"기타","status":"active"},
 			{"id":"e2","depth":0,"parent_id":null,"name":"기타","status":"active"}]}`)
+	})
+	handle("PATCH /api/authz/resources/{id}", func(w http.ResponseWriter, r *http.Request, body []byte) {
+		var in struct {
+			Name     string
+			Approval any
+		}
+		_ = json.Unmarshal(body, &in)
+		if f.needApprover && in.Approval == nil {
+			w.WriteHeader(409)
+			fmt.Fprint(w, `{"detail":"approvers must be designated","reason":"approver_designation_required","required_approvals":1,"min_designated":1,
+				"candidates":[{"uid":"u2","name":"이","email":"lee@x.com"}]}`)
+			return
+		}
+		if f.renamePending {
+			w.WriteHeader(202)
+			fmt.Fprint(w, `{"approval_request_id":"ap1","status":"pending"}`)
+			return
+		}
+		fmt.Fprintf(w, `{"id":%q,"depth":1,"parent_id":"g1","name":%q,"status":"active","storage":null}`, r.PathValue("id"), strings.TrimSpace(in.Name))
 	})
 	handle("GET /api/authz/resources/{id}/access", func(w http.ResponseWriter, _ *http.Request, _ []byte) {
 		fmt.Fprint(w, `{"items":[

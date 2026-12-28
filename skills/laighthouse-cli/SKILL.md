@@ -1,6 +1,6 @@
 ---
 name: laighthouse-cli
-description: laighthouse 서비스(app.laight.ai)를 터미널의 laighthouse-cli로 다룬다. 로그인 확인, 브랜드 목록·기본 브랜드, 조직 트리, 멤버·권한 조회, 초대 보내기·취소, 역할 만들기·바꾸기, 팀, 보고서 목록, 엑셀/CSV 업로드와 처리 상태, 전용 명령이 없는 API 호출에 쓴다. "laighthouse-cli", "라이트하우스 CLI", "멤버 초대해줘", "역할 만들어줘", "이 사람 권한 확인", "엑셀 업로드해줘", "업로드 상태", "보고서 목록" 같은 요청이면 이 스킬을 쓴다. 성과 데이터 조회나 보고서 생성에는 쓰지 않는다.
+description: laighthouse 서비스(app.laight.ai)를 터미널의 laighthouse-cli로 다룬다. 로그인 확인, 브랜드 목록·기본 브랜드, 조직 트리, 브랜드·그룹 이름 바꾸기, 멤버·권한 조회, 초대 보내기·취소, 역할 만들기·바꾸기, 팀, 보고서 목록, 엑셀/CSV 업로드와 처리 상태, 전용 명령이 없는 API 호출에 쓴다. "laighthouse-cli", "라이트하우스 CLI", "멤버 초대해줘", "역할 만들어줘", "브랜드 이름 바꿔줘", "이 사람 권한 확인", "엑셀 업로드해줘", "업로드 상태", "보고서 목록" 같은 요청이면 이 스킬을 쓴다. 성과 데이터 조회나 보고서 생성에는 쓰지 않는다.
 ---
 
 # laighthouse-cli
@@ -29,7 +29,7 @@ laighthouse-cli whoami --json          # 로그인 상태, 소속 조직, 기본
 ## 대상 지정
 
 - 브랜드·멤버는 ID 대신 이름이나 이메일 **일부**로 지정할 수 있습니다. 여러 개에 맞으면 실패하므로 그때는 ID를 씁니다.
-- 역할은 이름 **전체**나 ID로 지정합니다.
+- 역할과 `brands rename`의 노드는 이름 **전체**나 ID로 지정합니다.
 - 브랜드가 필요한 명령(`reports`, `upload`, `brands access`)은 `--brand` → `LAIGHTHOUSE_BRAND` → `brands use`로 정한 기본값 순서로 브랜드를 고릅니다. 사용자가 브랜드를 말했으면 기본값에 기대지 말고 `--brand`를 붙입니다. `brands use`는 사용자의 로컬 설정을 바꾸므로 부탁받았을 때만 씁니다.
 - 목록은 기본 50개만 옵니다. 전부 필요하면 `--all`을 붙입니다.
 
@@ -62,10 +62,13 @@ laighthouse-cli whoami --json          # 로그인 상태, 소속 조직, 기본
 | 역할 만들기 | `roles create <이름> -p <키,키> --dry-run` → 확인 후 `--dry-run` 빼고 실행 | 내가 조직 전체에서 가진 키만 줄 수 있음 |
 | 역할 바꾸기 | `roles update <역할> [--name 새이름] [-p 키,...] --dry-run` | `-p`는 **추가가 아니라 통째 교체**. 기존 키를 `roles show`로 읽고 합쳐서 넘김 |
 | 역할 지우기 | `roles delete <역할> --dry-run` | 그 역할을 가진 멤버·팀이 있으면 실패 |
+| 브랜드·그룹 이름 바꾸기 | `brands rename <노드> <새 이름> --dry-run` → 확인 후 `--dry-run` 빼고 실행 | 노드 깊이에 맞는 `level1~3.update` 필요. 조직 이름(트리 맨 위)은 못 바꿈. `--brand`·`LAIGHTHOUSE_BRAND`에 옛 이름을 적어 둔 스크립트는 고쳐야 함 |
 | 파일 업로드 | `upload <파일> --brand <B> [--connection <매체>] [--date YYYY-MM-DD] --wait` | .xlsx/.csv, 50MB 이하 |
 
 - 초대 범위 플래그가 버전에 따라 다릅니다. v0.5.0부터 `--scope <노드 이름|ID>`이고, 그 전에는 `--brand`였습니다. `invite --help`로 확인하고 씁니다.
 - 결재 정책에 걸리면 바로 실행되지 않고 결재 대기가 됩니다. 승인자를 골라야 하는 정책이면 오류 메시지에 후보가 나오니, 사용자에게 고르게 한 뒤 `--approver <이메일>`을 붙여 다시 실행합니다.
+- `brands rename --json` 결과에 `approval_request_id`가 있으면 결재 대기라 이름은 아직 바뀌지 않았습니다. 결재 화면에 새 이름이 보이지 않을 수 있으니, 결재자에게 새 이름을 따로 알리라고 사용자에게 안내합니다.
+- `brands rename` 응답의 `storage`는 늘 `null`입니다. 저장 공간이 없다는 뜻이 아닙니다.
 
 ## 업로드 흐름
 

@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -16,13 +17,13 @@ import (
 func newBrandsCmd(g *Env) *cobra.Command {
 	return NounCmd(func() *cobra.Command { return newBrandsListCmd(g) },
 		"brands", []string{"brand"},
-		"브랜드 목록, 기본 브랜드 지정, 조직 트리",
+		"브랜드 목록, 기본 브랜드 지정, 조직 트리, 이름 바꾸기",
 		`내 계정이 접근할 수 있는 브랜드(광고주)를 봅니다. 웹의 브랜드 선택과 같은 목록입니다.
 GET /api/resources
 
 보고서·업로드 명령은 브랜드가 필요합니다. '`+binName+` brands use <이름>'으로 기본 브랜드를
 정해 두면 매번 --brand를 붙이지 않아도 됩니다. 목록의 * 표시가 기본 브랜드입니다.`,
-		newBrandsUseCmd(g), newBrandsTreeCmd(g), newBrandsAccessCmd(g))
+		newBrandsUseCmd(g), newBrandsTreeCmd(g), newBrandsAccessCmd(g), newBrandsRenameCmd(g))
 }
 
 func newBrandsListCmd(g *Env) *cobra.Command {
@@ -283,6 +284,125 @@ GET /api/authz/resources/{resource_id}/access
 	}
 	cf.Bind(cmd)
 	return cmd
+}
+
+func newBrandsRenameCmd(g *Env) *cobra.Command {
+	var (
+		approvers []string
+		dryRun    bool
+	)
+	cmd := &cobra.Command{
+		Use:   "rename <노드> <새 이름>",
+		Short: "브랜드나 그룹의 이름 바꾸기",
+		Long: `조직 트리('brands tree')에서 브랜드나 그 위 그룹 등 노드 하나의 이름을 바꿉니다.
+PATCH /api/authz/resources/{resource_id}
+
+노드는 이름 전체나 ID로 지정합니다. 같은 이름이 여럿이거나 보관된 노드면 ID를 쓰세요.
+트리 맨 위 노드의 이름은 조직 이름이라 이 명령으로 바꿀 수 없습니다.
+같은 이름의 노드가 이미 있어도 막지 않습니다. 새 이름의 앞뒤 공백은 서버가 뗍니다.
+--brand나 LAIGHTHOUSE_BRAND에 옛 이름을 적어 둔 스크립트는 그 브랜드를 찾지 못하게 되니 함께 고치세요.
+'brands use'로 정한 기본 브랜드는 ID로 저장되어 그대로 동작합니다.
+
+결재 정책이 걸려 있으면 결재 대기가 되고, 승인돼야 이름이 바뀝니다(--json이면 approval_request_id가 나옵니다).
+승인자를 직접 골라야 하는 정책이면 --approver로 정합니다. 빠뜨리면 고를 수 있는 후보를 보여 줍니다.
+확인 없이 바로 바꾸므로, 보낼 요청을 먼저 보려면 --dry-run을 붙이세요.
+필요 권한: 그 노드의 level1.update, level2.update, level3.update 중 노드 깊이에 맞는 것`,
+		Example: `  ` + binName + ` brands rename 브랜드A "브랜드 에이" --dry-run
+  ` + binName + ` brands rename 브랜드A "브랜드 에이" --approver boss@example.com`,
+		Args: cobra.ExactArgs(2),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			name := args[1]
+			if strings.TrimSpace(name) == "" {
+				return errors.New("새 이름이 비어 있습니다")
+			}
+			ctx := cmd.Context()
+			c, err := g.apiClient()
+			if err != nil {
+				return err
+			}
+			tree, err := c.ListResourcesWithResponse(ctx)
+			if err != nil {
+				return err
+			}
+			if err := CheckStatus(tree.HTTPResponse, tree.Body); err != nil {
+				return err
+			}
+			if tree.JSON200 == nil {
+				return fmt.Errorf("리소스 트리 응답을 읽지 못했습니다 (HTTP %d)", tree.StatusCode())
+			}
+			node, err := pickExactNode(tree.JSON200.Items, args[0])
+			if err != nil {
+				return err
+			}
+			if node.Depth == 0 {
+				return fmt.Errorf("%s(%s)는 트리 맨 위 노드라 이름이 곧 조직 이름입니다. 이 명령으로는 바꿀 수 없습니다", node.Name, node.Id)
+			}
+			body := api.PatchResourceInput{Name: name}
+			if len(approvers) > 0 {
+				uids, err := resolveApprovers(ctx, c, approvers)
+				if err != nil {
+					return err
+				}
+				body.Approval = &api.ApprovalFilingInput{ApproverUids: uids}
+			}
+			if dryRun {
+				return g.printDryRun(cmd, writeRequest{
+					summary: fmt.Sprintf("이름을 바꿉니다: %s(%s) → %q", node.Name, node.Id, name),
+					method:  "PATCH", path: "/api/authz/resources/" + node.Id, body: body,
+				})
+			}
+			resp, err := c.PatchResourceWithResponse(ctx, node.Id, body)
+			if err != nil {
+				return err
+			}
+			if d := approverDesignation(resp.HTTPResponse, resp.Body); d != nil {
+				return approverCandidatesError(d)
+			}
+			if err := CheckStatus(resp.HTTPResponse, resp.Body); err != nil {
+				return err
+			}
+			w := cmd.OutOrStdout()
+			if p := resp.JSON202; p != nil {
+				if g.json {
+					return g.out.JSONValue(p)
+				}
+				fmt.Fprintf(w, "결재 대기 중입니다. %s(%s)의 이름은 아직 그대로이고, 승인되면 %q(으)로 바뀝니다 (결재 요청 %s)\n"+
+					"결재 화면에 새 이름이 보이지 않을 수 있으니 결재자에게 새 이름을 따로 알려 주세요.\n",
+					node.Name, node.Id, name, p.ApprovalRequestId)
+				return nil
+			}
+			if resp.JSON200 == nil {
+				return fmt.Errorf("이름 변경 응답을 읽지 못했습니다 (HTTP %d)", resp.StatusCode())
+			}
+			// 이름은 이미 바뀌었으므로 로컬 설정을 고치지 못해도 실패로 끝내지 않는다.
+			if err := g.renameDefaultBrand(node.Id, resp.JSON200.Name); err != nil {
+				fmt.Fprintf(cmd.ErrOrStderr(), "이름은 바뀌었지만 저장된 기본 브랜드의 이름을 고치지 못했습니다: %v\n", err)
+			}
+			if g.json {
+				return g.out.JSONValue(resp.JSON200)
+			}
+			fmt.Fprintf(w, "이름을 바꿨습니다: %s → %s (ID %s)\n", node.Name, resp.JSON200.Name, node.Id)
+			return nil
+		},
+	}
+	cmd.Flags().StringArrayVar(&approvers, "approver", nil, "결재 승인자 이메일 또는 UID (여러 번 지정 가능. 정책이 승인자 지정을 요구할 때)")
+	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "보낼 요청만 보여 주고 실행하지 않음")
+	return cmd
+}
+
+// renameDefaultBrand는 id가 지금 기본 브랜드면 저장된 이름을 name으로 고친다. 'brands use'와 whoami가
+// 서버에 묻지 않고 저장된 이름을 보여 주기 때문이다.
+func (g *Env) renameDefaultBrand(id, name string) error {
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	b, ok := cfg.DefaultBrandIn(g.scopeName(), g.env)
+	if !ok || b.ID != id || b.Name == name {
+		return nil
+	}
+	cfg.SetDefaultBrandIn(g.scopeName(), g.env, config.Brand{ID: id, Name: name})
+	return cfg.Save()
 }
 
 // pickNode는 ID나 이름으로 트리 노드를 고른다. ID는 보관된 노드도 받지만, 이름으로는
