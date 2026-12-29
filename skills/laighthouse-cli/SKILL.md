@@ -21,6 +21,7 @@ description: laighthouse 서비스(app.laight.ai)를 터미널의 laighthouse-cl
 laighthouse-cli whoami --json          # 로그인 상태, 소속 조직, 기본 브랜드
 ```
 
+- `tenant.customer_type`은 조직의 유형입니다: `advertiser`(광고주), `agency`(대행사). `null`이면 운영 테넌트이거나 아직 분류하지 않은 고객입니다. 둘은 `tenant.tenant_kind`로 구분합니다.
 - `세션이 만료됐습니다` / `login을 먼저 실행하세요` → 로그인은 브라우저 승인이 필요해 에이전트가 끝낼 수 없습니다. 사용자에게 `! laighthouse-cli login`을 직접 치라고 안내하고 기다립니다.
 - 사용자가 비밀번호 로그인을 원하고 비밀번호를 환경변수로 줬다면: `echo "$LAIGHTHOUSE_PASSWORD" | laighthouse-cli login --username <이메일> --password-stdin`. 비밀번호를 명령줄 인자나 파일에 적지 않습니다.
 - `토큰 갱신 실패: ... no such host` → 네트워크(VPN 등) 문제입니다. 다시 로그인해도 안 풀립니다.

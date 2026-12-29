@@ -133,3 +133,24 @@ func TestWhoamiWithoutPermissionsSkipsLookup(t *testing.T) {
 		t.Fatalf("permissions 키가 없어야 하는데: %s", out)
 	}
 }
+
+// 조직의 유형은 값이 있을 때만 한 줄로 보여 준다. --json은 null도 그대로 낸다.
+func TestWhoamiShowsCustomerType(t *testing.T) {
+	f := setup(t)
+	for value, want := range map[string]string{"advertiser": "유형:   광고주\n", "agency": "유형:   대행사\n", "new_type": "유형:   new_type\n"} {
+		f.customerType = value
+		if out, err := run(t, f, "whoami"); err != nil || !strings.Contains(out, want) {
+			t.Errorf("%s: %q가 있어야 하는데 %q %v", value, want, out, err)
+		}
+		if out, err := run(t, f, "--json", "whoami"); err != nil || !strings.Contains(out, `"customer_type": "`+value+`"`) {
+			t.Errorf("%s: --json은 서버 값을 그대로 내야 하는데 %q %v", value, out, err)
+		}
+	}
+	f.customerType = ""
+	if out, err := run(t, f, "whoami"); err != nil || strings.Contains(out, "유형:") {
+		t.Errorf("분류하지 않은 조직이면 유형 줄이 없어야 하는데 %q %v", out, err)
+	}
+	if out, err := run(t, f, "--json", "whoami"); err != nil || !strings.Contains(out, `"customer_type": null`) {
+		t.Errorf("--json은 null을 내야 하는데 %q %v", out, err)
+	}
+}

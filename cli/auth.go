@@ -199,6 +199,8 @@ type tenantMembership struct {
 	Kind       string `json:"kind"`
 	TenantKind string `json:"tenant_kind"`
 	Acting     bool   `json:"acting"`
+	// CustomerType은 고객 조직의 유형(advertiser, agency)이다. 운영 테넌트이거나 아직 분류하지 않았으면 nil.
+	CustomerType *string `json:"customer_type"`
 }
 
 func newWhoamiCmd(g *Env) *cobra.Command {
@@ -207,6 +209,7 @@ func newWhoamiCmd(g *Env) *cobra.Command {
 		Use:   "whoami",
 		Short: "로그인한 계정, 소속 조직, 기본 브랜드 확인",
 		Long: `로그인한 계정(이메일, 이름, 역할)과 소속 조직(테넌트), 'brands use'로 정한 기본 브랜드를 보여 줍니다.
+조직이 광고주나 대행사로 분류돼 있으면 그 유형도 보여 줍니다(--json은 tenant.customer_type).
 토큰이 만료됐으면 갱신을 시도하므로 로그인 상태 점검에도 쓸 수 있습니다.
 
 --permissions를 주면 내가 가진 권한 키를 범위(조직 전체 또는 브랜드)별로 함께 보여 줍니다.
@@ -280,6 +283,9 @@ GET /api/authz/me/permissions`,
 					kind += ", 대행 중"
 				}
 				fmt.Fprintf(w, "조직:   %s [%s] (%s)\n", tenant.Name, tenant.TenantID, kind)
+				if t := Deref(tenant.CustomerType); t != "" {
+					fmt.Fprintf(w, "유형:   %s\n", customerTypeLabel(t))
+				}
 			}
 			if brand == nil {
 				fmt.Fprintln(w, "브랜드: 기본 브랜드 없음 ('"+binName+" brands use <이름>'으로 지정)")
@@ -297,6 +303,17 @@ GET /api/authz/me/permissions`,
 	}
 	cmd.Flags().BoolVar(&withPermissions, "permissions", false, "내가 가진 권한 키를 범위별로 함께 표시")
 	return cmd
+}
+
+// customerTypeLabel은 고객 조직의 유형을 화면에 쓸 말로 바꾼다. 모르는 값은 그대로 보여 준다.
+func customerTypeLabel(t string) string {
+	switch t {
+	case "advertiser":
+		return "광고주"
+	case "agency":
+		return "대행사"
+	}
+	return t
 }
 
 // fetchTenant는 소속 조직을 조회한다. 403은 "소속 조직 없음"이므로 nil을 돌려준다.
