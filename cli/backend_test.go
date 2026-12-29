@@ -30,17 +30,18 @@ type fakeBackend struct {
 	srv             *httptest.Server
 	mu              sync.Mutex
 	reqs            []recorded
-	noCLIClient     bool // 인증 서비스에 CLI 클라이언트가 아직 등록되지 않은 환경
-	teamsForbidden  bool // 팀 목록이 403
-	membersFail     bool // 멤버 목록이 500
-	noMembership    bool // 소속 조직이 없어 /api/authz/me와 내 권한 조회가 403
-	myPermsHTML     bool // 내 권한 조회가 200인데 JSON이 아닌 본문
-	memberPermsHTML bool // 멤버 권한 조회가 200인데 JSON이 아닌 본문
-	needApprover    bool // 결재 정책이 승인자 지정을 요구해 approval 없는 초대·이름 변경이 409
-	renamePending   bool // 이름 변경이 결재 대기(202)
-	badApprover     bool // approval이 있는 초대가 400 approver_designation
-	brandOnlyPerms  bool // 내 권한이 브랜드 범위뿐이고 조직 전체 권한이 없음
-	acting          bool // /api/authz/me가 대행 중인 조직을 돌려줌
+	noCLIClient     bool   // 인증 서비스에 CLI 클라이언트가 아직 등록되지 않은 환경
+	teamsForbidden  bool   // 팀 목록이 403
+	membersFail     bool   // 멤버 목록이 500
+	noMembership    bool   // 소속 조직이 없어 /api/authz/me와 내 권한 조회가 403
+	myPermsHTML     bool   // 내 권한 조회가 200인데 JSON이 아닌 본문
+	memberPermsHTML bool   // 멤버 권한 조회가 200인데 JSON이 아닌 본문
+	needApprover    bool   // 결재 정책이 승인자 지정을 요구해 approval 없는 초대·이름 변경이 409
+	renamePending   bool   // 이름 변경이 결재 대기(202)
+	badApprover     bool   // approval이 있는 초대가 400 approver_designation
+	brandOnlyPerms  bool   // 내 권한이 브랜드 범위뿐이고 조직 전체 권한이 없음
+	acting          bool   // /api/authz/me가 대행 중인 조직을 돌려줌
+	customerType    string // /api/authz/me의 customer_type. 비우면 null
 }
 
 type recorded struct {
@@ -217,7 +218,11 @@ func setup(t *testing.T) *fakeBackend {
 			fmt.Fprint(w, `{"detail":"Access denied"}`)
 			return
 		}
-		fmt.Fprintf(w, `{"tenant_id":"t1","name":"라이트","kind":"member","tenant_kind":"customer","acting":%t}`, f.acting)
+		customerType := "null"
+		if f.customerType != "" {
+			customerType = fmt.Sprintf("%q", f.customerType)
+		}
+		fmt.Fprintf(w, `{"tenant_id":"t1","name":"라이트","kind":"member","tenant_kind":"customer","acting":%t,"customer_type":%s}`, f.acting, customerType)
 	})
 	mux.HandleFunc("POST /auth/oauth/device_authorization", func(w http.ResponseWriter, _ *http.Request) {
 		if f.noCLIClient {
